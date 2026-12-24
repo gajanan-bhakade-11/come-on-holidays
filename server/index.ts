@@ -1287,6 +1287,7 @@ void safeJsonParse;
 console.log(`[server] COME ON HOLIDAYS API running on http://localhost:${PORT}`);
 
 export default {
+  hostname: "0.0.0.0",
   port: PORT,
   fetch: app.fetch,
 };
