@@ -1,0 +1,183 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #0b1b32;
+  --color-navy-light: #13294b;
+  --color-navy-muted: #1e375d;
+  --color-gold: #c8a45d;
+  --color-gold-dark: #9a7734;
+  --color-gold-soft: #e6d3a7;
+  --color-ivory: #faf8f4;
+  --color-sand: #f2ede3;
+  --color-ink: #1c2431;
+  --color-slate-muted: #5a6577;
+
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--color-ivory);
+    color: var(--color-ink);
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-serif);
+  }
+}
+
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-gold-dark);
+}
+
+.eyebrow-light {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: #0b1b32;
+  color: #faf8f4;
+  padding: 0.82rem 1.75rem;
+  border-radius: 9999px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  transition: all 0.25s ease;
+  cursor: pointer;
+}
+.btn-primary:hover {
+  background-color: #162f54;
+  transform: translateY(-1px);
+  box-shadow: 0 12px 24px -10px rgba(11, 27, 50, 0.4);
+}
+.btn-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-gold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: #c8a45d;
+  color: #0b1b32;
+  padding: 0.82rem 1.75rem;
+  border-radius: 9999px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  transition: all 0.25s ease;
+  cursor: pointer;
+}
+.btn-gold:hover {
+  background-color: #d6b672;
+  transform: translateY(-1px);
+  box-shadow: 0 12px 24px -10px rgba(200, 164, 93, 0.5);
+}
+
+.btn-outline-light {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 1px solid rgba(250, 248, 244, 0.55);
+  color: #faf8f4;
+  padding: 0.82rem 1.75rem;
+  border-radius: 9999px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  backdrop-filter: blur(8px);
+  transition: all 0.25s ease;
+  cursor: pointer;
+}
+.btn-outline-light:hover {
+  background-color: rgba(250, 248, 244, 0.14);
+  border-color: #faf8f4;
+}
+
+.btn-outline-navy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 1px solid #0b1b32;
+  color: #0b1b32;
+  padding: 0.72rem 1.4rem;
+  border-radius: 9999px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  transition: all 0.25s ease;
+  cursor: pointer;
+}
+.btn-outline-navy:hover {
+  background-color: #0b1b32;
+  color: #faf8f4;
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #f2ede3;
+}
+::-webkit-scrollbar-thumb {
+  background: #c6bfae;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #0b1b32;
+}
+
+/* Very subtle cinematic Ken Burns zoom for hero slideshow (6s display + 1.5s crossfade) */
+@keyframes kenBurnsZoom {
+  0% {
+    transform: scale(1.0);
+  }
+  100% {
+    transform: scale(1.055);
+  }
+}
+
+.hero-ken-burns {
+  animation: kenBurnsZoom 7.5s ease-out forwards;
+  will-change: transform;
+}
+
+.hero-ken-burns-paused {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-ken-burns {
+    animation: none !important;
+    transform: none !important;
+  }
+}
