@@ -66,37 +66,97 @@ export function AnimatedCounter({
   );
 }
 
+/**
+ * Official Comeon Holidays Brand Logo
+ * Strictly preserves official logo colors (#02a8fc sky blue wordmark, #fc0202 swoosh,
+ * #000000 airplane & compass) and aspect ratio. On dark surfaces it sits inside a clean
+ * pure-white badge so logo colors are never modified or distorted.
+ */
 export function BrandLogo({ light = false }: { light?: boolean }) {
   return (
-    <div className="flex items-center gap-3 select-none">
-      <div
-        className={`relative flex h-10 w-10 items-center justify-center rounded-xl border ${
-          light
-            ? "border-[#F5B94C]/55 bg-gradient-to-br from-[#F5B94C]/22 to-[#FF9B54]/10 shadow-[0_0_18px_-4px_rgba(245,185,76,0.45)]"
-            : "border-[#F5B94C]/45 bg-[#071B35]"
-        }`}
+    <div
+      className={`inline-flex items-center gap-2 select-none ${
+        light ? "rounded-xl bg-white px-2.5 py-1.5 shadow-[0_6px_18px_-8px_rgba(0,0,0,0.4)]" : ""
+      }`}
+    >
+      <svg
+        viewBox="0 0 184 58"
+        className="h-8 w-auto sm:h-9"
+        role="img"
+        aria-label="Comeon Holidays – Latur"
       >
-        <svg viewBox="0 0 36 36" className="h-6 w-6" fill="none" aria-hidden="true">
-          <path d="M18 5L29 28H23.2L18 17.5L12.8 28H7L18 5Z" fill="#F5B94C" />
-          <circle cx="18" cy="28" r="2.6" fill="#FFFFFF" />
-        </svg>
-      </div>
-      <div className="flex flex-col leading-none">
-        <span
-          className={`font-serif text-[1.16rem] font-semibold tracking-[0.06em] ${
-            light ? "text-white" : "text-[#071B35]"
-          }`}
+        {/* Red curved dynamic swoosh + sky-blue secondary wave */}
+        <path
+          d="M34 10 C18 14 7 26 10 39 C13 50 28 53 45 45 C30 48 18 45 15 36 C12 27 19 16 34 10 Z"
+          fill="#fc0202"
+        />
+        <path
+          d="M35 16 C22 20 15 30 19 39 C23 46 34 48 48 41 C37 44 27 42 23 36 C19 29 24 21 35 16 Z"
+          fill="#02a8fc"
+        />
+        {/* Crisp black airplane flying upward-right along the arc */}
+        <g transform="translate(26,5) rotate(-26)">
+          <path
+            d="M0 4.2 L5.5 3.4 L8.5 0 L10 0 L8 3.2 L12.5 2.8 L14 1.2 L15 1.2 L14.2 3.8 L15 6.4 L14 6.4 L12.5 4.8 L8 4.4 L10 7.6 L8.5 7.6 L5.5 4.2 Z"
+            fill="#000000"
+          />
+        </g>
+
+        {/* Bold rounded lowercase "come" in official #02a8fc */}
+        <text
+          x="120"
+          y="39"
+          textAnchor="end"
+          fill="#02a8fc"
+          fontFamily="'Questrial', Arial, sans-serif"
+          fontSize="30"
+          stroke="#02a8fc"
+          strokeWidth="1.2"
+          letterSpacing="-0.8"
         >
-          COME ON HOLIDAYS
-        </span>
-        <span
-          className={`mt-1 text-[0.58rem] font-bold uppercase tracking-[0.26em] ${
-            light ? "text-[#F5B94C]" : "text-[#B07F20]"
-          }`}
+          come
+        </text>
+
+        {/* Compass icon replacing the 'o' in "on" */}
+        <g transform="translate(137, 29)">
+          <circle cx="0" cy="0" r="13.5" fill="#FFFFFF" stroke="#000000" strokeWidth="2.3" />
+          <circle cx="0" cy="0" r="10.4" fill="none" stroke="#000000" strokeWidth="0.65" />
+          <text x="0" y="-5.9" textAnchor="middle" fontSize="4.4" fontWeight="700" fill="#000000" fontFamily="sans-serif">N</text>
+          <text x="0" y="9.1" textAnchor="middle" fontSize="4.4" fontWeight="700" fill="#000000" fontFamily="sans-serif">S</text>
+          <text x="7.3" y="1.5" textAnchor="middle" fontSize="4.4" fontWeight="700" fill="#000000" fontFamily="sans-serif">E</text>
+          <text x="-7.3" y="1.5" textAnchor="middle" fontSize="4.4" fontWeight="700" fill="#000000" fontFamily="sans-serif">W</text>
+          <g transform="rotate(28)">
+            <path d="M0 -7 L2 0 L0 1.1 L-2 0 Z" fill="#fc0202" />
+            <path d="M0 7 L2 0 L0 -1.1 L-2 0 Z" fill="#000000" />
+          </g>
+          <circle cx="0" cy="0" r="1.3" fill="#0A2E6D" />
+        </g>
+
+        {/* Bold 'n' in official #02a8fc */}
+        <text
+          x="154"
+          y="39"
+          fill="#02a8fc"
+          fontFamily="'Questrial', Arial, sans-serif"
+          fontSize="30"
+          stroke="#02a8fc"
+          strokeWidth="1.2"
         >
-          Latur · Curated Travel
-        </span>
-      </div>
+          n
+        </text>
+
+        {/* Compact official descriptor */}
+        <text
+          x="45"
+          y="53"
+          fill="#0A2E6D"
+          fontFamily="'Questrial', sans-serif"
+          fontSize="8.2"
+          letterSpacing="3.2"
+        >
+          HOLIDAYS · LATUR
+        </text>
+      </svg>
     </div>
   );
 }

@@ -12,7 +12,7 @@ export function TiltCard3D({
   children,
   className = "",
   maxTilt = 8,
-  glareColor = "rgba(245, 185, 76, 0.22)",
+  glareColor = "rgba(2, 168, 252, 0.22)",
   elevation = 6,
 }: TiltCard3DProps) {
   const cardRef = useRef<HTMLDivElement>(null);

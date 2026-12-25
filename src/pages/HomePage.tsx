@@ -276,7 +276,7 @@ export function HomePage() {
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
   useEffect(() => {
-    document.title = "COME ON HOLIDAYS – Latur | The World Is Yours To Explore";
+    document.title = "Comeon Holidays – Your Journey, Our Passion! | Travel Agency in Latur";
     api.getReviews(true).then(setReviews).catch(() => {});
     api.getGallery().then(setGallery).catch(() => {});
   }, []);
@@ -351,11 +351,11 @@ export function HomePage() {
   }, [lightboxIndex, filteredGallery.length]);
 
   return (
-    <div ref={rootRef} className="bg-[#F8F9FC]">
+    <div ref={rootRef} className="bg-[#FFFFFF]">
       {/* =====================================================================
           SECTION 1: 3D INTERACTIVE HERO — VISUAL CENTERPIECE
       ====================================================================== */}
-      <section className="relative flex min-h-screen flex-col justify-between overflow-hidden bg-[#071B35] pb-12 pt-28 text-white sm:pb-14 sm:pt-32">
+      <section className="relative flex min-h-screen flex-col justify-between overflow-hidden bg-[#0A2E6D] pb-12 pt-28 text-white sm:pb-14 sm:pt-32">
         {/* Ambient Cinematic Photography Backdrop with Deep Navy/Sunset Tint */}
         <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
           {HERO_SLIDES.map((slide, idx) => (
@@ -369,31 +369,35 @@ export function HomePage() {
               }`}
             />
           ))}
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_72%_42%,rgba(245,185,76,0.16)_0%,rgba(11,37,69,0.72)_45%,#071B35_82%)]" />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#071B35]/78 via-transparent to-[#071B35]" />
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_72%_42%,rgba(2,168,252,0.18)_0%,rgba(10,46,109,0.74)_45%,#0A2E6D_84%)]" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#0A2E6D]/78 via-transparent to-[#0A2E6D]" />
           {/* Soft atmospheric glow orbs */}
-          <div className="absolute -left-24 top-20 h-72 w-72 rounded-full bg-[#FF9B54]/12 blur-[120px]" />
-          <div className="absolute right-10 top-1/4 h-96 w-96 rounded-full bg-[#F5B94C]/12 blur-[140px]" />
+          <div className="absolute -left-24 top-20 h-72 w-72 rounded-full bg-[#fc0202]/12 blur-[120px]" />
+          <div className="absolute right-10 top-1/4 h-96 w-96 rounded-full bg-[#02a8fc]/12 blur-[140px]" />
         </div>
 
         {/* Main Hero Split Grid: Copy Left + Interactive 3D Earth & Floating Cards Right */}
         <div className="relative z-10 mx-auto my-auto grid w-full max-w-7xl grid-cols-1 items-center gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:gap-6 lg:px-8">
           {/* Left Copy Column */}
           <div className="lg:col-span-6">
-            <p className="gsap-hero-enter eyebrow-light mb-5 inline-flex items-center gap-2 rounded-full border border-[#F5B94C]/40 bg-[#0B2545]/65 px-4 py-1.5 backdrop-blur-md">
-              <Sparkles className="h-3.5 w-3.5 text-[#F5B94C]" />
+            <p className="gsap-hero-enter eyebrow-light mb-5 inline-flex items-center gap-2 rounded-full border border-[#02a8fc]/40 bg-[#0A2E6D]/65 px-4 py-1.5 backdrop-blur-md">
+              <Sparkles className="h-3.5 w-3.5 text-[#02a8fc]" />
               {settings.years_experience}+ Years · Signal, Latur · {settings.google_rating}/5 Google Rating
             </p>
 
-            <h1 className="gsap-hero-enter font-serif text-[2.95rem] font-medium leading-[1.02] tracking-tight text-white drop-shadow-[0_6px_30px_rgba(0,0,0,0.5)] sm:text-6xl lg:text-[4.65rem]">
+            <h1 className="gsap-hero-enter font-serif text-[2.95rem] font-medium leading-[1.03] tracking-tight text-white drop-shadow-[0_6px_30px_rgba(0,0,0,0.45)] sm:text-6xl lg:text-[4.65rem]">
               THE WORLD IS{" "}
-              <span className="bg-gradient-to-r from-[#F5B94C] via-[#FFD88A] to-[#FF9B54] bg-clip-text text-transparent">
+              <span className="text-[#87CEEB]">
                 YOURS
               </span>{" "}
               TO EXPLORE
             </h1>
 
-            <p className="gsap-hero-enter mt-5 max-w-xl text-base leading-relaxed text-white/86 sm:text-lg">
+            <p className="gsap-hero-enter font-script mt-3 text-3xl text-[#87CEEB] drop-shadow-[0_2px_12px_rgba(0,0,0,0.45)] sm:text-4xl">
+              Comeon Holidays – Your Journey, Our Passion!
+            </p>
+
+            <p className="gsap-hero-enter mt-4 max-w-xl text-base leading-relaxed text-white/88 sm:text-lg">
               Discover breathtaking destinations, create unforgettable memories.
             </p>
 
@@ -407,7 +411,7 @@ export function HomePage() {
               </a>
               <Link
                 to="/budget-planner"
-                className="inline-flex items-center gap-1.5 px-2 py-2 text-xs font-semibold text-[#F5B94C] transition hover:text-[#FF9B54]"
+                className="inline-flex items-center gap-1.5 px-2 py-2 text-xs font-semibold text-[#02a8fc] transition hover:text-[#fc0202]"
               >
                 <Calculator className="h-4 w-4" />
                 Budget Planner →
@@ -417,7 +421,7 @@ export function HomePage() {
             {/* Compact live stats row */}
             <div className="gsap-hero-enter mt-9 flex flex-wrap items-center gap-6 border-t border-white/12 pt-6 text-xs text-white/75">
               <div>
-                <span className="block font-serif text-2xl font-semibold text-[#F5B94C]">
+                <span className="block font-serif text-2xl font-semibold text-[#02a8fc]">
                   {destinations.length || 23}+
                 </span>
                 <span>Destinations</span>
@@ -429,7 +433,7 @@ export function HomePage() {
                 <span>Experience</span>
               </div>
               <div>
-                <span className="flex items-center gap-1 font-serif text-2xl font-semibold text-[#FF9B54]">
+                <span className="flex items-center gap-1 font-serif text-2xl font-semibold text-[#fc0202]">
                   {settings.google_rating}
                   <Star className="h-4 w-4 fill-current" />
                 </span>
@@ -437,7 +441,7 @@ export function HomePage() {
               </div>
               <Link
                 to="/explorer"
-                className="ml-auto inline-flex items-center gap-1.5 rounded-full border border-[#F5B94C]/40 bg-[#F5B94C]/10 px-3.5 py-1.5 text-[0.72rem] font-semibold text-[#F5B94C] transition hover:bg-[#F5B94C]/20"
+                className="ml-auto inline-flex items-center gap-1.5 rounded-full border border-[#02a8fc]/40 bg-[#02a8fc]/10 px-3.5 py-1.5 text-[0.72rem] font-semibold text-[#02a8fc] transition hover:bg-[#02a8fc]/20"
               >
                 <Globe2 className="h-3.5 w-3.5" />
                 Full 3D World Map
@@ -450,7 +454,7 @@ export function HomePage() {
             <Suspense
               fallback={
                 <div className="flex h-[340px] items-center justify-center sm:h-[460px] lg:h-[560px]">
-                  <div className="h-12 w-12 animate-spin rounded-full border-2 border-[#F5B94C] border-t-transparent" />
+                  <div className="h-12 w-12 animate-spin rounded-full border-2 border-[#02a8fc] border-t-transparent" />
                 </div>
               }
             >
@@ -464,7 +468,7 @@ export function HomePage() {
                 to={card.to}
                 onMouseEnter={() => setFocusCoords(card.coords)}
                 onMouseLeave={() => setFocusCoords(null)}
-                className={`absolute z-20 w-44 items-center gap-2.5 rounded-2xl border border-[#F5B94C]/40 bg-[#071B35]/80 p-2 shadow-[0_18px_40px_-10px_rgba(0,0,0,0.65)] backdrop-blur-xl transition-all duration-300 hover:scale-105 hover:border-[#F5B94C] ${card.position}`}
+                className={`absolute z-20 w-44 items-center gap-2.5 rounded-2xl border border-[#02a8fc]/40 bg-[#0A2E6D]/80 p-2 shadow-[0_18px_40px_-10px_rgba(0,0,0,0.65)] backdrop-blur-xl transition-all duration-300 hover:scale-105 hover:border-[#02a8fc] ${card.position}`}
               >
                 <img
                   src={card.image}
@@ -472,7 +476,7 @@ export function HomePage() {
                   className="h-12 w-12 shrink-0 rounded-xl object-cover"
                 />
                 <div className="min-w-0">
-                  <p className="text-[0.58rem] font-bold uppercase tracking-[0.16em] text-[#FF9B54]">
+                  <p className="text-[0.58rem] font-bold uppercase tracking-[0.16em] text-[#fc0202]">
                     {card.tag}
                   </p>
                   <p className="truncate font-serif text-base font-semibold leading-tight text-white">
@@ -493,11 +497,11 @@ export function HomePage() {
         <div className="relative z-10 mx-auto mt-10 w-full max-w-7xl px-4 sm:px-6 lg:px-8">
           <form
             onSubmit={handleHeroSearch}
-            className="gsap-hero-enter rounded-3xl border border-[#F5B94C]/32 bg-[#0B2545]/75 p-3.5 shadow-[0_24px_64px_-20px_rgba(0,0,0,0.65)] backdrop-blur-xl sm:p-4"
+            className="gsap-hero-enter rounded-3xl border border-[#02a8fc]/32 bg-[#0A2E6D]/75 p-3.5 shadow-[0_24px_64px_-20px_rgba(0,0,0,0.65)] backdrop-blur-xl sm:p-4"
           >
             <div className="grid grid-cols-1 gap-3 md:grid-cols-12 md:items-end">
               <div className="md:col-span-4">
-                <label className="mb-1.5 flex items-center gap-1.5 px-2 text-[0.66rem] font-bold uppercase tracking-[0.16em] text-[#F5B94C]">
+                <label className="mb-1.5 flex items-center gap-1.5 px-2 text-[0.66rem] font-bold uppercase tracking-[0.16em] text-[#02a8fc]">
                   <MapPin className="h-3 w-3" /> Select Destination
                 </label>
                 <input
@@ -506,7 +510,7 @@ export function HomePage() {
                   placeholder="Paris, Switzerland, Kashmir, Goa, Dubai..."
                   value={heroSearch.destination}
                   onChange={(e) => setHeroSearch({ ...heroSearch, destination: e.target.value })}
-                  className="w-full rounded-xl border border-white/15 bg-white/10 px-3.5 py-2.5 text-sm font-medium text-white placeholder-white/50 focus:border-[#F5B94C] focus:outline-none focus:ring-2 focus:ring-[#F5B94C]/30"
+                  className="w-full rounded-xl border border-white/15 bg-white/10 px-3.5 py-2.5 text-sm font-medium text-white placeholder-white/50 focus:border-[#02a8fc] focus:outline-none focus:ring-2 focus:ring-[#02a8fc]/30"
                 />
                 <datalist id="hero-dest-list">
                   {destinations.map((d) => (
@@ -516,13 +520,13 @@ export function HomePage() {
               </div>
 
               <div className="md:col-span-2">
-                <label className="mb-1.5 flex items-center gap-1.5 px-2 text-[0.66rem] font-bold uppercase tracking-[0.16em] text-[#F5B94C]">
+                <label className="mb-1.5 flex items-center gap-1.5 px-2 text-[0.66rem] font-bold uppercase tracking-[0.16em] text-[#02a8fc]">
                   <Globe2 className="h-3 w-3" /> Region
                 </label>
                 <select
                   value={heroSearch.region}
                   onChange={(e) => setHeroSearch({ ...heroSearch, region: e.target.value })}
-                  className="w-full rounded-xl border border-white/15 bg-[#071B35] px-3 py-2.5 text-sm font-medium text-white focus:border-[#F5B94C] focus:outline-none"
+                  className="w-full rounded-xl border border-white/15 bg-[#0A2E6D] px-3 py-2.5 text-sm font-medium text-white focus:border-[#02a8fc] focus:outline-none"
                 >
                   <option value="all">All Regions</option>
                   <option value="india">India</option>
@@ -531,25 +535,25 @@ export function HomePage() {
               </div>
 
               <div className="md:col-span-2">
-                <label className="mb-1.5 flex items-center gap-1.5 px-2 text-[0.66rem] font-bold uppercase tracking-[0.16em] text-[#F5B94C]">
+                <label className="mb-1.5 flex items-center gap-1.5 px-2 text-[0.66rem] font-bold uppercase tracking-[0.16em] text-[#02a8fc]">
                   <Calendar className="h-3 w-3" /> Travel Date
                 </label>
                 <input
                   type="date"
                   value={heroSearch.date}
                   onChange={(e) => setHeroSearch({ ...heroSearch, date: e.target.value })}
-                  className="w-full rounded-xl border border-white/15 bg-white/10 px-3 py-2.5 text-sm font-medium text-white [color-scheme:dark] focus:border-[#F5B94C] focus:outline-none"
+                  className="w-full rounded-xl border border-white/15 bg-white/10 px-3 py-2.5 text-sm font-medium text-white [color-scheme:dark] focus:border-[#02a8fc] focus:outline-none"
                 />
               </div>
 
               <div className="md:col-span-2">
-                <label className="mb-1.5 flex items-center gap-1.5 px-2 text-[0.66rem] font-bold uppercase tracking-[0.16em] text-[#F5B94C]">
+                <label className="mb-1.5 flex items-center gap-1.5 px-2 text-[0.66rem] font-bold uppercase tracking-[0.16em] text-[#02a8fc]">
                   <Users className="h-3 w-3" /> Travelers
                 </label>
                 <select
                   value={heroSearch.travellers}
                   onChange={(e) => setHeroSearch({ ...heroSearch, travellers: e.target.value })}
-                  className="w-full rounded-xl border border-white/15 bg-[#071B35] px-3 py-2.5 text-sm font-medium text-white focus:border-[#F5B94C] focus:outline-none"
+                  className="w-full rounded-xl border border-white/15 bg-[#0A2E6D] px-3 py-2.5 text-sm font-medium text-white focus:border-[#02a8fc] focus:outline-none"
                 >
                   {[1, 2, 3, 4, 5, 6, 8, 10, 15, 20].map((n) => (
                     <option key={n} value={n}>
@@ -581,13 +585,13 @@ export function HomePage() {
         <div className="gsap-reveal-item flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
             <p className="eyebrow">Popular Destinations</p>
-            <h2 className="mt-2 font-serif text-4xl font-medium tracking-tight text-[#071B35] sm:text-5xl">
+            <h2 className="mt-2 font-serif text-4xl font-medium tracking-tight text-[#0A2E6D] sm:text-5xl">
               India &amp; The World, In Stunning Detail
             </h2>
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
-            <div className="inline-flex rounded-full border border-[#D7DFEC] bg-[#EEF2F8] p-1">
+            <div className="inline-flex rounded-full border border-[#C5E1F8] bg-[#F0F7FE] p-1">
               {(
                 [
                   { id: "all", label: `All (${destinations.length})` },
@@ -607,8 +611,8 @@ export function HomePage() {
                   onClick={() => setDestTab(tab.id)}
                   className={`rounded-full px-4 py-2 text-xs font-semibold uppercase tracking-[0.12em] transition cursor-pointer ${
                     destTab === tab.id
-                      ? "bg-[#071B35] text-[#F5B94C] shadow-sm"
-                      : "text-[#071B35] hover:text-[#B07F20]"
+                      ? "bg-[#0A2E6D] text-[#02a8fc] shadow-sm"
+                      : "text-[#0A2E6D] hover:text-[#02a8fc]"
                   }`}
                 >
                   {tab.label}
@@ -626,7 +630,7 @@ export function HomePage() {
               <TiltCard3D key={dest.id} className="gsap-reveal-item rounded-2xl" maxTilt={8}>
                 <Link
                   to={`/destinations/${dest.slug}`}
-                  className="glow-border-hover group relative flex h-[22rem] flex-col justify-end overflow-hidden rounded-2xl border border-[#DCE3EE] bg-[#071B35] shadow-md"
+                  className="glow-border-hover group relative flex h-[22rem] flex-col justify-end overflow-hidden rounded-2xl border border-[#D2E7FA] bg-[#0A2E6D] shadow-md"
                 >
                   <img
                     src={dest.image_url}
@@ -634,10 +638,10 @@ export function HomePage() {
                     loading="lazy"
                     className="absolute inset-0 h-full w-full object-cover transition duration-700 ease-out group-hover:scale-110"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#071B35]/94 via-[#071B35]/30 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0A2E6D]/94 via-[#0A2E6D]/30 to-transparent" />
                   <div className="relative z-10 p-5">
                     <div className="flex items-center justify-between gap-2">
-                      <p className="text-[0.64rem] font-bold uppercase tracking-[0.18em] text-[#F5B94C]">
+                      <p className="text-[0.64rem] font-bold uppercase tracking-[0.18em] text-[#02a8fc]">
                         {dest.country}
                       </p>
                       <span className="rounded-full bg-white/15 px-2.5 py-0.5 text-[0.62rem] font-semibold text-white backdrop-blur-sm">
@@ -650,7 +654,7 @@ export function HomePage() {
                     <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-white/78">
                       {dest.tagline || dest.description}
                     </p>
-                    <span className="mt-3.5 inline-flex items-center gap-1.5 text-xs font-semibold text-[#F5B94C] transition group-hover:gap-2.5 group-hover:text-[#FF9B54]">
+                    <span className="mt-3.5 inline-flex items-center gap-1.5 text-xs font-semibold text-[#02a8fc] transition group-hover:gap-2.5 group-hover:text-[#fc0202]">
                       Explore Destination <ArrowRight className="h-3.5 w-3.5" />
                     </span>
                   </div>
@@ -664,7 +668,7 @@ export function HomePage() {
       {/* =====================================================================
           SECTION 3: EXPLORE INDIA (DARK MIDNIGHT SHOWCASE)
       ====================================================================== */}
-      <section className="gsap-reveal-section bg-[#071B35] py-20 text-white lg:py-24">
+      <section className="gsap-reveal-section bg-[#0A2E6D] py-20 text-white lg:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="gsap-reveal-item flex flex-col justify-between gap-4 md:flex-row md:items-end">
             <div>
@@ -675,7 +679,7 @@ export function HomePage() {
             </div>
             <Link
               to="/tours?region=india"
-              className="inline-flex items-center gap-2 text-sm font-semibold text-[#F5B94C] hover:text-[#FF9B54]"
+              className="inline-flex items-center gap-2 text-sm font-semibold text-[#02a8fc] hover:text-[#fc0202]"
             >
               All India Packages <ArrowRight className="h-4 w-4" />
             </Link>
@@ -692,7 +696,7 @@ export function HomePage() {
               >
                 <Link
                   to={`/destinations/${item.slug}`}
-                  className="glow-border-hover group relative block h-80 overflow-hidden rounded-2xl border border-white/12 bg-[#0B2545]"
+                  className="glow-border-hover group relative block h-80 overflow-hidden rounded-2xl border border-white/12 bg-[#0A2E6D]"
                 >
                   <img
                     src={item.image}
@@ -700,9 +704,9 @@ export function HomePage() {
                     loading="lazy"
                     className="h-full w-full object-cover transition duration-700 group-hover:scale-108"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#071B35]/92 via-[#071B35]/28 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0A2E6D]/92 via-[#0A2E6D]/28 to-transparent" />
                   <div className="absolute inset-x-0 bottom-0 p-6">
-                    <p className="text-[0.66rem] font-bold uppercase tracking-[0.18em] text-[#FF9B54]">
+                    <p className="text-[0.66rem] font-bold uppercase tracking-[0.18em] text-[#fc0202]">
                       India
                     </p>
                     <h3 className="mt-1 font-serif text-3xl font-medium">{item.name}</h3>
@@ -722,13 +726,13 @@ export function HomePage() {
         <div className="gsap-reveal-item flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div>
             <p className="eyebrow">Across The Globe</p>
-            <h2 className="mt-2 font-serif text-4xl font-medium text-[#071B35] sm:text-5xl">
+            <h2 className="mt-2 font-serif text-4xl font-medium text-[#0A2E6D] sm:text-5xl">
               International Destinations
             </h2>
           </div>
           <Link
             to="/tours?region=international"
-            className="inline-flex items-center gap-2 text-sm font-semibold text-[#071B35] hover:text-[#B07F20]"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-[#0A2E6D] hover:text-[#02a8fc]"
           >
             Browse All International Tours <ArrowRight className="h-4 w-4" />
           </Link>
@@ -745,7 +749,7 @@ export function HomePage() {
             >
               <Link
                 to={card.to}
-                className="glow-border-hover group relative block h-72 overflow-hidden rounded-2xl border border-[#DCE3EE] bg-[#071B35] sm:h-80"
+                className="glow-border-hover group relative block h-72 overflow-hidden rounded-2xl border border-[#D2E7FA] bg-[#0A2E6D] sm:h-80"
               >
                 <img
                   src={card.image}
@@ -753,14 +757,14 @@ export function HomePage() {
                   loading="lazy"
                   className="h-full w-full object-cover transition duration-700 ease-out group-hover:scale-108"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#071B35]/88 via-[#071B35]/20 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0A2E6D]/88 via-[#0A2E6D]/20 to-transparent" />
                 <div className="absolute inset-x-0 bottom-0 p-6">
-                  <p className="text-[0.66rem] font-bold uppercase tracking-[0.18em] text-[#F5B94C]">
+                  <p className="text-[0.66rem] font-bold uppercase tracking-[0.18em] text-[#02a8fc]">
                     {card.sub}
                   </p>
                   <div className="mt-1 flex items-center justify-between">
                     <h3 className="font-serif text-3xl font-medium text-white">{card.name}</h3>
-                    <span className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/30 text-white transition group-hover:border-[#F5B94C] group-hover:bg-gradient-to-r group-hover:from-[#F5B94C] group-hover:to-[#FF9B54] group-hover:text-[#071B35]">
+                    <span className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/30 text-white transition group-hover:border-[#02a8fc] group-hover:bg-[#02a8fc] group-hover:text-white">
                       <ArrowRight className="h-4 w-4" />
                     </span>
                   </div>
@@ -774,14 +778,14 @@ export function HomePage() {
       {/* =====================================================================
           SECTION 5: FEATURED TOUR PACKAGES
       ====================================================================== */}
-      <section className="gsap-reveal-section bg-[#EEF2F8]/85 py-20 lg:py-24">
+      <section className="gsap-reveal-section bg-[#F0F7FE]/85 py-20 lg:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <FadeIn className="text-center">
             <p className="eyebrow">Signature Itineraries</p>
-            <h2 className="mt-2 font-serif text-4xl font-medium text-[#071B35] sm:text-5xl">
+            <h2 className="mt-2 font-serif text-4xl font-medium text-[#0A2E6D] sm:text-5xl">
               Featured Tour Packages
             </h2>
-            <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-[#526179] sm:text-base">
+            <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-[#2D4A6F] sm:text-base">
               Every journey can be tailored to your dates, group size, and hotel preference. Quotes are prepared transparently with no hidden surprises.
             </p>
           </FadeIn>
@@ -794,8 +798,8 @@ export function HomePage() {
                 onClick={() => setActiveFilter(f.id)}
                 className={`rounded-full px-4 py-2 text-xs font-semibold transition cursor-pointer ${
                   activeFilter === f.id
-                    ? "bg-[#071B35] text-[#F5B94C] shadow-md"
-                    : "border border-[#D1DAEA] bg-white text-[#071B35] hover:border-[#F5B94C]"
+                    ? "bg-[#0A2E6D] text-[#02a8fc] shadow-md"
+                    : "border border-[#C5E1F8] bg-white text-[#0A2E6D] hover:border-[#02a8fc]"
                 }`}
               >
                 {f.label}
@@ -812,11 +816,11 @@ export function HomePage() {
               ))}
             </div>
           ) : (
-            <div className="mt-10 rounded-3xl border border-[#DCE3EE] bg-white p-12 text-center">
-              <p className="font-serif text-2xl text-[#071B35]">
+            <div className="mt-10 rounded-3xl border border-[#D2E7FA] bg-white p-12 text-center">
+              <p className="font-serif text-2xl text-[#0A2E6D]">
                 No packages match this filter right now.
               </p>
-              <p className="mt-2 text-sm text-[#526179]">
+              <p className="mt-2 text-sm text-[#2D4A6F]">
                 Contact our team to craft a custom itinerary for your travel style.
               </p>
               <Link to="/custom-holidays" className="btn-primary mt-5">
@@ -837,12 +841,12 @@ export function HomePage() {
       {/* =====================================================================
           INTERACTIVE 3D WORLD MAP SPOTLIGHT BRIDGE
       ====================================================================== */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#071B35] via-[#0B2545] to-[#071B35] py-16 text-white">
-        <div className="pointer-events-none absolute -right-20 top-0 h-80 w-80 rounded-full bg-[#F5B94C]/12 blur-[120px]" />
+      <section className="relative overflow-hidden bg-gradient-to-br from-[#0A2E6D] via-[#0A2E6D] to-[#0A2E6D] py-16 text-white">
+        <div className="pointer-events-none absolute -right-20 top-0 h-80 w-80 rounded-full bg-[#02a8fc]/12 blur-[120px]" />
         <div className="relative mx-auto flex max-w-7xl flex-col items-start justify-between gap-8 px-4 sm:px-6 md:flex-row md:items-center lg:px-8">
           <div className="max-w-2xl">
             <p className="eyebrow-light inline-flex items-center gap-2">
-              <Globe2 className="h-3.5 w-3.5 text-[#F5B94C]" />
+              <Globe2 className="h-3.5 w-3.5 text-[#02a8fc]" />
               Interactive 3D Destination Explorer
             </p>
             <h2 className="mt-2 font-serif text-3xl font-medium sm:text-4xl lg:text-5xl">
@@ -862,40 +866,40 @@ export function HomePage() {
       {/* =====================================================================
           SECTION 6: WHY CHOOSE US
       ====================================================================== */}
-      <section className="gsap-reveal-section border-y border-[#E2E8F2] bg-white py-20 lg:py-24">
+      <section className="gsap-reveal-section border-y border-[#D2E7FA] bg-white py-20 lg:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <FadeIn className="text-center">
             <p className="eyebrow">Trust &amp; Experience</p>
-            <h2 className="mt-2 font-serif text-4xl font-medium text-[#071B35] sm:text-5xl">
+            <h2 className="mt-2 font-serif text-4xl font-medium text-[#0A2E6D] sm:text-5xl">
               Why Choose Us?
             </h2>
           </FadeIn>
 
           <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-3">
             <TiltCard3D className="gsap-reveal-item rounded-3xl" maxTilt={6}>
-              <div className="glow-border-hover rounded-3xl border border-[#DCE3EE] bg-gradient-to-br from-[#071B35] to-[#0B2545] p-8 text-center text-white shadow-lg">
-                <p className="font-serif text-5xl font-semibold text-[#F5B94C] sm:text-6xl">
+              <div className="glow-border-hover rounded-3xl border border-[#D2E7FA] bg-gradient-to-br from-[#0A2E6D] to-[#0A2E6D] p-8 text-center text-white shadow-lg">
+                <p className="font-serif text-5xl font-semibold text-[#02a8fc] sm:text-6xl">
                   <AnimatedCounter target={Number(settings.years_experience) || 13} suffix="+" />
                 </p>
-                <p className="mt-2 text-xs font-bold uppercase tracking-[0.18em] text-[#FF9B54]">
+                <p className="mt-2 text-xs font-bold uppercase tracking-[0.18em] text-[#fc0202]">
                   Years of Experience
                 </p>
                 <p className="mt-1 text-xs text-white/70">Serving Latur &amp; Marathwada travellers</p>
               </div>
             </TiltCard3D>
             <TiltCard3D className="gsap-reveal-item rounded-3xl" maxTilt={6}>
-              <div className="glow-border-hover rounded-3xl border border-[#DCE3EE] bg-gradient-to-br from-[#071B35] to-[#0B2545] p-8 text-center text-white shadow-lg">
-                <p className="font-serif text-5xl font-semibold text-[#F5B94C] sm:text-6xl">
+              <div className="glow-border-hover rounded-3xl border border-[#D2E7FA] bg-gradient-to-br from-[#0A2E6D] to-[#0A2E6D] p-8 text-center text-white shadow-lg">
+                <p className="font-serif text-5xl font-semibold text-[#02a8fc] sm:text-6xl">
                   <AnimatedCounter
                     target={Number(settings.google_rating) || 4.7}
                     decimals={1}
                     suffix="/5"
                   />
                 </p>
-                <p className="mt-2 text-xs font-bold uppercase tracking-[0.18em] text-[#FF9B54]">
+                <p className="mt-2 text-xs font-bold uppercase tracking-[0.18em] text-[#fc0202]">
                   Google Rating
                 </p>
-                <div className="mt-1.5 flex justify-center gap-0.5 text-[#F5B94C]">
+                <div className="mt-1.5 flex justify-center gap-0.5 text-[#02a8fc]">
                   {[1, 2, 3, 4, 5].map((n) => (
                     <Star key={n} className="h-3.5 w-3.5 fill-current" />
                   ))}
@@ -903,11 +907,11 @@ export function HomePage() {
               </div>
             </TiltCard3D>
             <TiltCard3D className="gsap-reveal-item rounded-3xl" maxTilt={6}>
-              <div className="glow-border-hover rounded-3xl border border-[#DCE3EE] bg-gradient-to-br from-[#071B35] to-[#0B2545] p-8 text-center text-white shadow-lg">
-                <p className="font-serif text-5xl font-semibold text-[#F5B94C] sm:text-6xl">
+              <div className="glow-border-hover rounded-3xl border border-[#D2E7FA] bg-gradient-to-br from-[#0A2E6D] to-[#0A2E6D] p-8 text-center text-white shadow-lg">
+                <p className="font-serif text-5xl font-semibold text-[#02a8fc] sm:text-6xl">
                   <AnimatedCounter target={Number(settings.google_review_count) || 158} suffix="+" />
                 </p>
-                <p className="mt-2 text-xs font-bold uppercase tracking-[0.18em] text-[#FF9B54]">
+                <p className="mt-2 text-xs font-bold uppercase tracking-[0.18em] text-[#fc0202]">
                   Verified Google Reviews
                 </p>
                 <p className="mt-1 text-xs text-white/70">Real feedback from happy families &amp; groups</p>
@@ -940,13 +944,13 @@ export function HomePage() {
             ].map((item) => (
               <div
                 key={item.title}
-                className="gsap-reveal-item glow-border-hover rounded-2xl border border-[#E2E8F2] bg-[#F8F9FC] p-6"
+                className="gsap-reveal-item glow-border-hover rounded-2xl border border-[#D2E7FA] bg-[#FFFFFF] p-6"
               >
-                <div className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-[#071B35] to-[#0B2545] text-[#F5B94C]">
+                <div className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-[#0A2E6D] to-[#0A2E6D] text-[#02a8fc]">
                   <item.icon className="h-5 w-5" />
                 </div>
-                <h3 className="font-serif text-xl font-semibold text-[#071B35]">{item.title}</h3>
-                <p className="mt-2 text-xs leading-relaxed text-[#526179]">{item.text}</p>
+                <h3 className="font-serif text-xl font-semibold text-[#0A2E6D]">{item.title}</h3>
+                <p className="mt-2 text-xs leading-relaxed text-[#2D4A6F]">{item.text}</p>
               </div>
             ))}
           </div>
@@ -959,7 +963,7 @@ export function HomePage() {
       <section className="gsap-reveal-section mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-24">
         <FadeIn className="text-center">
           <p className="eyebrow">Tailored To You</p>
-          <h2 className="mt-2 font-serif text-4xl font-medium text-[#071B35] sm:text-5xl">
+          <h2 className="mt-2 font-serif text-4xl font-medium text-[#0A2E6D] sm:text-5xl">
             Travel Experiences
           </h2>
         </FadeIn>
@@ -975,9 +979,9 @@ export function HomePage() {
             >
               <Link
                 to={style.to}
-                className="glow-border-hover group block h-full overflow-hidden rounded-2xl border border-[#DCE3EE] bg-white shadow-sm"
+                className="glow-border-hover group block h-full overflow-hidden rounded-2xl border border-[#D2E7FA] bg-white shadow-sm"
               >
-                <div className="aspect-[16/10] overflow-hidden bg-[#071B35]">
+                <div className="aspect-[16/10] overflow-hidden bg-[#0A2E6D]">
                   <img
                     src={style.image}
                     alt={style.title}
@@ -986,12 +990,12 @@ export function HomePage() {
                   />
                 </div>
                 <div className="p-5">
-                  <h3 className="font-serif text-2xl font-semibold text-[#071B35] group-hover:text-[#B07F20]">
+                  <h3 className="font-serif text-2xl font-semibold text-[#0A2E6D] group-hover:text-[#02a8fc]">
                     {style.title}
                   </h3>
-                  <p className="mt-1.5 text-xs leading-relaxed text-[#526179]">{style.desc}</p>
-                  <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-[#071B35]">
-                    Explore Style <ArrowRight className="h-3.5 w-3.5 text-[#FF9B54]" />
+                  <p className="mt-1.5 text-xs leading-relaxed text-[#2D4A6F]">{style.desc}</p>
+                  <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-[#0A2E6D]">
+                    Explore Style <ArrowRight className="h-3.5 w-3.5 text-[#fc0202]" />
                   </span>
                 </div>
               </Link>
@@ -1003,12 +1007,12 @@ export function HomePage() {
       {/* =====================================================================
           SECTION 8: CUSTOMER TESTIMONIALS (VERIFIED GOOGLE REVIEWS)
       ====================================================================== */}
-      <section className="gsap-reveal-section bg-[#EEF2F8]/80 py-20 lg:py-24">
+      <section className="gsap-reveal-section bg-[#F0F7FE]/80 py-20 lg:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="gsap-reveal-item flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
             <div>
               <p className="eyebrow">Real Voices · Google Reviews</p>
-              <h2 className="mt-2 font-serif text-4xl font-medium text-[#071B35] sm:text-5xl">
+              <h2 className="mt-2 font-serif text-4xl font-medium text-[#0A2E6D] sm:text-5xl">
                 Customer Testimonials
               </h2>
             </div>
@@ -1018,7 +1022,7 @@ export function HomePage() {
               rel="noreferrer"
               className="btn-outline-navy text-xs"
             >
-              <Award className="h-3.5 w-3.5 text-[#B07F20]" />
+              <Award className="h-3.5 w-3.5 text-[#02a8fc]" />
               Read All Reviews on Google
               <ExternalLink className="h-3 w-3" />
             </a>
@@ -1028,24 +1032,24 @@ export function HomePage() {
             {reviews.slice(0, 6).map((r) => (
               <article
                 key={r.id}
-                className="gsap-reveal-item glow-border-hover flex flex-col rounded-2xl border border-[#DCE3EE] bg-white p-6 shadow-sm"
+                className="gsap-reveal-item glow-border-hover flex flex-col rounded-2xl border border-[#D2E7FA] bg-white p-6 shadow-sm"
               >
                 <div className="flex items-center justify-between">
-                  <div className="flex gap-0.5 text-[#F5B94C]">
+                  <div className="flex gap-0.5 text-[#02a8fc]">
                     {Array.from({ length: r.rating }).map((_, i) => (
                       <Star key={i} className="h-4 w-4 fill-current" />
                     ))}
                   </div>
-                  <span className="rounded-full bg-[#EEF2F8] px-2.5 py-0.5 text-[0.65rem] font-semibold uppercase tracking-wider text-[#071B35]">
+                  <span className="rounded-full bg-[#F0F7FE] px-2.5 py-0.5 text-[0.65rem] font-semibold uppercase tracking-wider text-[#0A2E6D]">
                     {r.source}
                   </span>
                 </div>
-                <p className="mt-4 flex-1 text-sm leading-relaxed text-[#132033]">“{r.comment}”</p>
-                <div className="mt-5 border-t border-[#E9EDF5] pt-4">
-                  <p className="font-serif text-lg font-semibold text-[#071B35]">
+                <p className="mt-4 flex-1 text-sm leading-relaxed text-[#000000]">“{r.comment}”</p>
+                <div className="mt-5 border-t border-[#E3F1FC] pt-4">
+                  <p className="font-serif text-lg font-semibold text-[#0A2E6D]">
                     {r.customer_name}
                   </p>
-                  <p className="text-xs text-[#526179]">
+                  <p className="text-xs text-[#2D4A6F]">
                     {[r.trip_label, r.review_date].filter(Boolean).join(" · ")}
                   </p>
                 </div>
@@ -1062,7 +1066,7 @@ export function HomePage() {
         <div className="gsap-reveal-item flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div>
             <p className="eyebrow">Visual Inspiration</p>
-            <h2 className="mt-2 font-serif text-4xl font-medium text-[#071B35] sm:text-5xl">
+            <h2 className="mt-2 font-serif text-4xl font-medium text-[#0A2E6D] sm:text-5xl">
               Travel Gallery
             </h2>
           </div>
@@ -1081,8 +1085,8 @@ export function HomePage() {
                 onClick={() => setGalleryFilter(cat.id)}
                 className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition cursor-pointer ${
                   galleryFilter === cat.id
-                    ? "bg-[#071B35] text-[#F5B94C]"
-                    : "border border-[#D1DAEA] bg-white text-[#071B35] hover:border-[#F5B94C]"
+                    ? "bg-[#0A2E6D] text-[#02a8fc]"
+                    : "border border-[#C5E1F8] bg-white text-[#0A2E6D] hover:border-[#02a8fc]"
                 }`}
               >
                 {cat.label}
@@ -1097,7 +1101,7 @@ export function HomePage() {
               key={item.id}
               type="button"
               onClick={() => setLightboxIndex(idx)}
-              className="gsap-reveal-item glow-border-hover group relative aspect-[4/3] overflow-hidden rounded-2xl border border-[#DCE3EE] bg-[#071B35] text-left cursor-pointer"
+              className="gsap-reveal-item glow-border-hover group relative aspect-[4/3] overflow-hidden rounded-2xl border border-[#D2E7FA] bg-[#0A2E6D] text-left cursor-pointer"
             >
               <img
                 src={item.image_url}
@@ -1105,10 +1109,10 @@ export function HomePage() {
                 loading="lazy"
                 className="h-full w-full object-cover transition duration-700 group-hover:scale-108"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#071B35]/85 via-transparent to-transparent opacity-0 transition duration-300 group-hover:opacity-100" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0A2E6D]/85 via-transparent to-transparent opacity-0 transition duration-300 group-hover:opacity-100" />
               <div className="absolute bottom-3 left-3.5 right-3.5 translate-y-2 opacity-0 transition duration-300 group-hover:translate-y-0 group-hover:opacity-100">
                 <p className="font-serif text-lg font-medium text-white">{item.title}</p>
-                <p className="text-[0.68rem] uppercase tracking-wider text-[#F5B94C]">
+                <p className="text-[0.68rem] uppercase tracking-wider text-[#02a8fc]">
                   {item.location}
                 </p>
               </div>
@@ -1124,7 +1128,7 @@ export function HomePage() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[80] flex items-center justify-center bg-[#071B35]/94 p-4 backdrop-blur-md"
+            className="fixed inset-0 z-[80] flex items-center justify-center bg-[#0A2E6D]/94 p-4 backdrop-blur-md"
             onClick={() => setLightboxIndex(null)}
           >
             <button
@@ -1144,7 +1148,7 @@ export function HomePage() {
                 );
               }}
               aria-label="Previous image"
-              className="absolute left-4 top-1/2 -translate-y-1/2 rounded-full border border-white/25 bg-[#071B35]/60 p-2.5 text-white hover:bg-white/15 cursor-pointer"
+              className="absolute left-4 top-1/2 -translate-y-1/2 rounded-full border border-white/25 bg-[#0A2E6D]/60 p-2.5 text-white hover:bg-white/15 cursor-pointer"
             >
               <ChevronLeft className="h-5 w-5" />
             </button>
@@ -1155,7 +1159,7 @@ export function HomePage() {
                 setLightboxIndex((lightboxIndex + 1) % filteredGallery.length);
               }}
               aria-label="Next image"
-              className="absolute right-4 top-1/2 -translate-y-1/2 rounded-full border border-white/25 bg-[#071B35]/60 p-2.5 text-white hover:bg-white/15 cursor-pointer"
+              className="absolute right-4 top-1/2 -translate-y-1/2 rounded-full border border-white/25 bg-[#0A2E6D]/60 p-2.5 text-white hover:bg-white/15 cursor-pointer"
             >
               <ChevronRight className="h-5 w-5" />
             </button>
@@ -1169,7 +1173,7 @@ export function HomePage() {
               <h3 className="mt-4 font-serif text-2xl text-white">
                 {filteredGallery[lightboxIndex].title}
               </h3>
-              <p className="text-xs uppercase tracking-[0.2em] text-[#F5B94C]">
+              <p className="text-xs uppercase tracking-[0.2em] text-[#02a8fc]">
                 {filteredGallery[lightboxIndex].location}
               </p>
             </div>
@@ -1181,13 +1185,13 @@ export function HomePage() {
           SECTION 10: CONTACT & INQUIRY SECTION
       ====================================================================== */}
       <section id="plan-holiday" className="mx-auto max-w-7xl px-4 pb-24 pt-6 sm:px-6 lg:px-8">
-        <div className="overflow-hidden rounded-[2rem] border border-[#F5B94C]/28 bg-gradient-to-br from-[#071B35] via-[#0B2545] to-[#071B35] shadow-2xl lg:grid lg:grid-cols-12">
+        <div className="overflow-hidden rounded-[2rem] border border-[#02a8fc]/28 bg-gradient-to-br from-[#0A2E6D] via-[#0A2E6D] to-[#0A2E6D] shadow-2xl lg:grid lg:grid-cols-12">
           <div className="relative flex flex-col justify-between p-8 sm:p-12 lg:col-span-5">
             <div>
               <p className="eyebrow-light">Contact &amp; Inquiry</p>
               <h2 className="mt-3 font-serif text-4xl font-medium leading-tight text-white sm:text-5xl">
                 LET&apos;S PLAN YOUR NEXT{" "}
-                <span className="text-[#F5B94C]">ADVENTURE.</span>
+                <span className="text-[#02a8fc]">ADVENTURE.</span>
               </h2>
               <p className="mt-4 text-sm leading-relaxed text-white/78">
                 Tell us where you dream of going. Whether it&apos;s a family trip to Kashmir, a Swiss honeymoon, or a group departure to Europe, our experienced Latur team prepares a clear, customized itinerary for you.
@@ -1196,11 +1200,11 @@ export function HomePage() {
 
             <div className="mt-10 space-y-4 border-t border-white/12 pt-6 text-sm text-white/82">
               <div className="flex items-start gap-3">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#F5B94C]" />
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#02a8fc]" />
                 <span>{settings.address}</span>
               </div>
               <div className="flex items-center gap-3">
-                <Star className="h-4 w-4 shrink-0 text-[#FF9B54]" />
+                <Star className="h-4 w-4 shrink-0 text-[#fc0202]" />
                 <span>
                   {settings.google_rating}/5 rating from {settings.google_review_count}+ Google reviews
                 </span>
@@ -1208,7 +1212,7 @@ export function HomePage() {
             </div>
           </div>
 
-          <div className="bg-[#0B2545]/72 p-8 sm:p-12 lg:col-span-7">
+          <div className="bg-[#0A2E6D]/72 p-8 sm:p-12 lg:col-span-7">
             <EnquiryForm source="homepage_plan_form" dark submitLabel="Get My Holiday Plan" />
           </div>
         </div>

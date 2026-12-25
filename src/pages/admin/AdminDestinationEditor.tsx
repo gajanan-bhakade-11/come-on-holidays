@@ -118,18 +118,18 @@ export function AdminDestinationEditor({ initial, onClose, onSaved }: Props) {
     }
   };
 
-  const inp = "w-full rounded-xl border border-[#DED6C6] bg-white px-3 py-2 text-xs text-[#1C2431] focus:border-[#0B1B32] focus:outline-none";
-  const lbl = "mb-1 block text-[0.65rem] font-bold uppercase tracking-wider text-[#5A6577]";
+  const inp = "w-full rounded-xl border border-[#C5E1F8] bg-white px-3 py-2 text-xs text-[#000000] focus:border-[#0A2E6D] focus:outline-none";
+  const lbl = "mb-1 block text-[0.65rem] font-bold uppercase tracking-wider text-[#2D4A6F]";
 
   return (
-    <div className="fixed inset-0 z-[90] flex items-center justify-center bg-[#0B1B32]/75 p-4 backdrop-blur-sm">
-      <div className="flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-3xl border border-[#E6DFD2] bg-[#FAF8F4] shadow-2xl">
-        <div className="flex items-center justify-between border-b border-[#E6DFD2] bg-white px-6 py-4">
-          <h3 className="font-serif text-2xl font-semibold text-[#0B1B32]">Edit Destination: {initial.name}</h3>
-          <button type="button" onClick={onClose} className="rounded-full p-2 hover:bg-[#F2EDE3] cursor-pointer"><X className="h-4 w-4" /></button>
+    <div className="fixed inset-0 z-[90] flex items-center justify-center bg-[#0A2E6D]/75 p-4 backdrop-blur-sm">
+      <div className="flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-3xl border border-[#D2E7FA] bg-[#FFFFFF] shadow-2xl">
+        <div className="flex items-center justify-between border-b border-[#D2E7FA] bg-white px-6 py-4">
+          <h3 className="font-serif text-2xl font-semibold text-[#0A2E6D]">Edit Destination: {initial.name}</h3>
+          <button type="button" onClick={onClose} className="rounded-full p-2 hover:bg-[#F0F7FE] cursor-pointer"><X className="h-4 w-4" /></button>
         </div>
 
-        <div className="flex gap-1 overflow-x-auto border-b border-[#E6DFD2] bg-white px-6 py-2">
+        <div className="flex gap-1 overflow-x-auto border-b border-[#D2E7FA] bg-white px-6 py-2">
           {[
             { id: "basics", label: "Basics & SEO" },
             { id: "attractions", label: `Attractions (${attractions.length})` },
@@ -142,7 +142,7 @@ export function AdminDestinationEditor({ initial, onClose, onSaved }: Props) {
               type="button"
               onClick={() => setTab(t.id as any)}
               className={`whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-semibold cursor-pointer ${
-                tab === t.id ? "bg-[#0B1B32] text-[#FAF8F4]" : "bg-[#F2EDE3] text-[#0B1B32]"
+                tab === t.id ? "bg-[#0A2E6D] text-[#FFFFFF]" : "bg-[#F0F7FE] text-[#0A2E6D]"
               }`}
             >
               {t.label}
@@ -167,7 +167,7 @@ export function AdminDestinationEditor({ initial, onClose, onSaved }: Props) {
                 <label className={lbl}>Hero Image</label>
                 <div className="flex gap-2">
                   <input required className={inp} value={form.image_url} onChange={(e) => setForm({ ...form, image_url: e.target.value })} />
-                  <label className="inline-flex cursor-pointer items-center gap-1 rounded-xl border border-[#DED6C6] bg-white px-3 text-xs font-semibold hover:bg-[#F2EDE3]">
+                  <label className="inline-flex cursor-pointer items-center gap-1 rounded-xl border border-[#C5E1F8] bg-white px-3 text-xs font-semibold hover:bg-[#F0F7FE]">
                     {uploading ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Upload className="h-3.5 w-3.5" />} Upload
                     <input type="file" accept="image/*" className="hidden" onChange={(e) => e.target.files?.[0] && upload(e.target.files[0], (url) => setForm((p) => ({ ...p, image_url: url })))} />
                   </label>
@@ -195,11 +195,11 @@ export function AdminDestinationEditor({ initial, onClose, onSaved }: Props) {
 
           {tab === "attractions" && (
             <div className="space-y-3">
-              <button type="button" onClick={() => setAttractions((p) => [...p, { name: "", location: "", description: "", why_visit: "", image_url: form.image_url }])} className="inline-flex items-center gap-1 rounded-full bg-[#0B1B32] px-3 py-1.5 text-xs font-semibold text-white cursor-pointer">
+              <button type="button" onClick={() => setAttractions((p) => [...p, { name: "", location: "", description: "", why_visit: "", image_url: form.image_url }])} className="inline-flex items-center gap-1 rounded-full bg-[#0A2E6D] px-3 py-1.5 text-xs font-semibold text-white cursor-pointer">
                 <Plus className="h-3.5 w-3.5" /> Add Attraction
               </button>
               {attractions.map((a, idx) => (
-                <div key={idx} className="space-y-2 rounded-2xl border border-[#E6DFD2] bg-white p-4">
+                <div key={idx} className="space-y-2 rounded-2xl border border-[#D2E7FA] bg-white p-4">
                   <div className="flex gap-2">
                     <input className={inp} placeholder="Attraction name" value={a.name} onChange={(e) => setAttractions((p) => p.map((x, i) => (i === idx ? { ...x, name: e.target.value } : x)))} />
                     <input className={inp} placeholder="Location" value={a.location} onChange={(e) => setAttractions((p) => p.map((x, i) => (i === idx ? { ...x, location: e.target.value } : x)))} />
@@ -220,10 +220,10 @@ export function AdminDestinationEditor({ initial, onClose, onSaved }: Props) {
               <div className="space-y-2">
                 <div className="flex items-center justify-between">
                   <p className={lbl}>Gallery Photos &amp; Videos</p>
-                  <button type="button" onClick={() => setGallery((p) => [...p, { url: "", alt: form.name, caption: "", type: "image" }])} className="inline-flex items-center gap-1 rounded-full bg-[#0B1B32] px-3 py-1 text-[0.68rem] font-semibold text-white cursor-pointer"><Plus className="h-3 w-3" /> Add Media</button>
+                  <button type="button" onClick={() => setGallery((p) => [...p, { url: "", alt: form.name, caption: "", type: "image" }])} className="inline-flex items-center gap-1 rounded-full bg-[#0A2E6D] px-3 py-1 text-[0.68rem] font-semibold text-white cursor-pointer"><Plus className="h-3 w-3" /> Add Media</button>
                 </div>
                 {gallery.map((g, i) => (
-                  <div key={i} className="grid grid-cols-12 gap-2 rounded-xl border border-[#E6DFD2] bg-white p-2.5">
+                  <div key={i} className="grid grid-cols-12 gap-2 rounded-xl border border-[#D2E7FA] bg-white p-2.5">
                     <select className={`${inp} col-span-2`} value={g.type || "image"} onChange={(e) => setGallery((p) => p.map((x, j) => (j === i ? { ...x, type: e.target.value as any } : x)))}><option value="image">Image</option><option value="video">Video</option></select>
                     <input className={`${inp} col-span-5`} placeholder="Media URL" value={g.url} onChange={(e) => setGallery((p) => p.map((x, j) => (j === i ? { ...x, url: e.target.value } : x)))} />
                     <input className={`${inp} col-span-4`} placeholder="Caption" value={g.caption || ""} onChange={(e) => setGallery((p) => p.map((x, j) => (j === i ? { ...x, caption: e.target.value } : x)))} />
@@ -235,10 +235,10 @@ export function AdminDestinationEditor({ initial, onClose, onSaved }: Props) {
               <div className="space-y-2">
                 <div className="flex items-center justify-between">
                   <p className={lbl}>Hotels / Stay Categories</p>
-                  <button type="button" onClick={() => setHotels((p) => [...p, { name: "", category: "3★ – 4★ Equivalent", location: "", meal_plan: "Daily Breakfast", facilities: [] }])} className="inline-flex items-center gap-1 rounded-full border border-[#0B1B32] px-3 py-1 text-[0.68rem] font-semibold text-[#0B1B32] cursor-pointer"><Plus className="h-3 w-3" /> Add Stay</button>
+                  <button type="button" onClick={() => setHotels((p) => [...p, { name: "", category: "3★ – 4★ Equivalent", location: "", meal_plan: "Daily Breakfast", facilities: [] }])} className="inline-flex items-center gap-1 rounded-full border border-[#0A2E6D] px-3 py-1 text-[0.68rem] font-semibold text-[#0A2E6D] cursor-pointer"><Plus className="h-3 w-3" /> Add Stay</button>
                 </div>
                 {hotels.map((h, i) => (
-                  <div key={i} className="space-y-2 rounded-xl border border-[#E6DFD2] bg-white p-3">
+                  <div key={i} className="space-y-2 rounded-xl border border-[#D2E7FA] bg-white p-3">
                     <div className="flex gap-2">
                       <input className={inp} placeholder="Stay name / category label" value={h.name} onChange={(e) => setHotels((p) => p.map((x, j) => (j === i ? { ...x, name: e.target.value } : x)))} />
                       <input className={inp} placeholder="Tier (e.g. 4★ Resort)" value={h.category} onChange={(e) => setHotels((p) => p.map((x, j) => (j === i ? { ...x, category: e.target.value } : x)))} />
@@ -272,9 +272,9 @@ export function AdminDestinationEditor({ initial, onClose, onSaved }: Props) {
 
           {tab === "faqs" && (
             <div className="space-y-3">
-              <button type="button" onClick={() => setFaqs((p) => [...p, { question: "", answer: "" }])} className="inline-flex items-center gap-1 rounded-full bg-[#0B1B32] px-3 py-1.5 text-xs font-semibold text-white cursor-pointer"><Plus className="h-3.5 w-3.5" /> Add FAQ</button>
+              <button type="button" onClick={() => setFaqs((p) => [...p, { question: "", answer: "" }])} className="inline-flex items-center gap-1 rounded-full bg-[#0A2E6D] px-3 py-1.5 text-xs font-semibold text-white cursor-pointer"><Plus className="h-3.5 w-3.5" /> Add FAQ</button>
               {faqs.map((f, i) => (
-                <div key={i} className="space-y-2 rounded-xl border border-[#E6DFD2] bg-white p-3">
+                <div key={i} className="space-y-2 rounded-xl border border-[#D2E7FA] bg-white p-3">
                   <div className="flex gap-2">
                     <input className={inp} placeholder="Question" value={f.question} onChange={(e) => setFaqs((p) => p.map((x, j) => (j === i ? { ...x, question: e.target.value } : x)))} />
                     <button type="button" onClick={() => setFaqs((p) => p.filter((_, j) => j !== i))} className="text-red-500 cursor-pointer"><Trash2 className="h-4 w-4" /></button>
@@ -285,7 +285,7 @@ export function AdminDestinationEditor({ initial, onClose, onSaved }: Props) {
             </div>
           )}
 
-          <div className="flex justify-end gap-3 border-t border-[#E6DFD2] pt-4">
+          <div className="flex justify-end gap-3 border-t border-[#D2E7FA] pt-4">
             <button type="button" onClick={onClose} className="btn-outline-navy text-xs">Cancel</button>
             <button type="submit" disabled={saving} className="btn-primary text-xs">
               {saving && <Loader2 className="h-3.5 w-3.5 animate-spin" />}

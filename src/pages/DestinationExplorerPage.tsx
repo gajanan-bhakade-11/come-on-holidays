@@ -137,20 +137,20 @@ export function DestinationExplorerPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#071B35] pt-24 pb-20 text-white">
+    <div className="min-h-screen bg-[#0A2E6D] pt-24 pb-20 text-white">
       {/* Subtle Top Atmospheric Gradient */}
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Heading & Controls */}
         <div className="flex flex-col gap-6 pb-8 pt-6 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <p className="eyebrow-light inline-flex items-center gap-2">
-              <Sparkles className="h-3.5 w-3.5 text-[#C8A45D]" />
+              <Sparkles className="h-3.5 w-3.5 text-[#02a8fc]" />
               YOUR JOURNEY STARTS HERE
             </p>
-            <h1 className="mt-2 font-serif text-5xl font-medium tracking-tight text-[#FAF8F4] sm:text-6xl">
+            <h1 className="mt-2 font-serif text-5xl font-medium tracking-tight text-[#FFFFFF] sm:text-6xl">
               EXPLORE THE WORLD
             </h1>
-            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#FAF8F4]/76 sm:text-base">
+            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#FFFFFF]/76 sm:text-base">
               From breathtaking Indian landscapes to extraordinary international escapes, discover your next journey with COME ON HOLIDAYS.
             </p>
           </div>
@@ -158,7 +158,7 @@ export function DestinationExplorerPage() {
           {/* Search & Region Filter Bar */}
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
             <div className="relative">
-              <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#C8A45D]" />
+              <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#02a8fc]" />
               <input
                 type="text"
                 value={searchQuery}
@@ -167,7 +167,7 @@ export function DestinationExplorerPage() {
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search country, city, or attraction..."
                 aria-label="Search destinations"
-                className="w-full rounded-full border border-white/20 bg-white/10 py-2.5 pl-10 pr-8 text-xs font-medium text-white placeholder-white/55 backdrop-blur-md focus:border-[#C8A45D] focus:outline-none sm:w-64"
+                className="w-full rounded-full border border-white/20 bg-white/10 py-2.5 pl-10 pr-8 text-xs font-medium text-white placeholder-white/55 backdrop-blur-md focus:border-[#02a8fc] focus:outline-none sm:w-64"
               />
               {searchQuery && (
                 <button
@@ -181,7 +181,7 @@ export function DestinationExplorerPage() {
               )}
 
               {searchFocused && searchResults.length > 0 && (
-                <div className="absolute left-0 right-0 top-[calc(100%+8px)] z-40 overflow-hidden rounded-2xl border border-[#C8A45D]/40 bg-[#0B1B32]/96 shadow-2xl backdrop-blur-xl">
+                <div className="absolute left-0 right-0 top-[calc(100%+8px)] z-40 overflow-hidden rounded-2xl border border-[#02a8fc]/40 bg-[#0A2E6D]/96 shadow-2xl backdrop-blur-xl">
                   {searchResults.map((res) => (
                     <button
                       key={res.id}
@@ -195,11 +195,11 @@ export function DestinationExplorerPage() {
                       <img src={res.image_url} alt={res.name} className="h-8 w-10 rounded-lg object-cover" />
                       <div className="min-w-0 flex-1">
                         <p className="truncate font-serif text-base font-semibold text-white">{res.name}</p>
-                        <p className="truncate text-[0.65rem] uppercase tracking-wider text-[#C8A45D]">
+                        <p className="truncate text-[0.65rem] uppercase tracking-wider text-[#02a8fc]">
                           {res.country} · {res.region}
                         </p>
                       </div>
-                      <ArrowRight className="h-3.5 w-3.5 text-[#C8A45D]" />
+                      <ArrowRight className="h-3.5 w-3.5 text-[#02a8fc]" />
                     </button>
                   ))}
                 </div>
@@ -218,7 +218,7 @@ export function DestinationExplorerPage() {
                   onClick={() => handleFilterChange(f.id)}
                   className={`whitespace-nowrap rounded-full px-3.5 py-2 text-xs font-semibold transition cursor-pointer ${
                     filter === f.id
-                      ? "bg-gradient-to-r from-[#F5B94C] to-[#FF9B54] text-[#071B35] shadow-sm"
+                      ? "bg-[#fc0202] hover:bg-[#02a8fc] text-white shadow-sm"
                       : "text-white/80 hover:text-white"
                   }`}
                 >
@@ -254,7 +254,7 @@ export function DestinationExplorerPage() {
                     type="button"
                     onClick={() => triggerZoom("in")}
                     aria-label="Zoom in"
-                    className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-white/20 bg-[#0B1B32]/85 text-[#FAF8F4] backdrop-blur transition hover:border-[#C8A45D] hover:text-[#C8A45D] cursor-pointer"
+                    className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-white/20 bg-[#0A2E6D]/85 text-[#FFFFFF] backdrop-blur transition hover:border-[#02a8fc] hover:text-[#02a8fc] cursor-pointer"
                   >
                     <Plus className="h-4 w-4" />
                   </button>
@@ -262,7 +262,7 @@ export function DestinationExplorerPage() {
                     type="button"
                     onClick={() => triggerZoom("out")}
                     aria-label="Zoom out"
-                    className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-white/20 bg-[#0B1B32]/85 text-[#FAF8F4] backdrop-blur transition hover:border-[#C8A45D] hover:text-[#C8A45D] cursor-pointer"
+                    className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-white/20 bg-[#0A2E6D]/85 text-[#FFFFFF] backdrop-blur transition hover:border-[#02a8fc] hover:text-[#02a8fc] cursor-pointer"
                   >
                     <Minus className="h-4 w-4" />
                   </button>
@@ -270,16 +270,16 @@ export function DestinationExplorerPage() {
                     type="button"
                     onClick={() => triggerZoom("reset")}
                     aria-label="Reset globe view"
-                    className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-white/20 bg-[#0B1B32]/85 text-[#FAF8F4] backdrop-blur transition hover:border-[#C8A45D] hover:text-[#C8A45D] cursor-pointer"
+                    className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-white/20 bg-[#0A2E6D]/85 text-[#FFFFFF] backdrop-blur transition hover:border-[#02a8fc] hover:text-[#02a8fc] cursor-pointer"
                   >
                     <RotateCcw className="h-3.5 w-3.5" />
                   </button>
                 </div>
 
                 {/* Subtle Interaction Hint */}
-                <div className="mt-3 flex flex-wrap items-center justify-between gap-2 px-1 text-[0.72rem] text-[#FAF8F4]/65">
+                <div className="mt-3 flex flex-wrap items-center justify-between gap-2 px-1 text-[0.72rem] text-[#FFFFFF]/65">
                   <span className="inline-flex items-center gap-2">
-                    <Globe2 className="h-3.5 w-3.5 text-[#C8A45D]" />
+                    <Globe2 className="h-3.5 w-3.5 text-[#02a8fc]" />
                     Drag to rotate · Scroll or pinch to zoom · Click any gold pin or country
                   </span>
                   <span>{filteredDestinations.length} active destinations</span>
@@ -287,10 +287,10 @@ export function DestinationExplorerPage() {
               </>
             ) : (
               /* Graceful Non-WebGL Fallback */
-              <div className="rounded-3xl border border-[#C8A45D]/40 bg-[#0D213D] p-8 text-center">
-                <Globe2 className="mx-auto h-12 w-12 text-[#C8A45D]" />
+              <div className="rounded-3xl border border-[#02a8fc]/40 bg-[#0A2E6D] p-8 text-center">
+                <Globe2 className="mx-auto h-12 w-12 text-[#02a8fc]" />
                 <h2 className="mt-3 font-serif text-3xl text-white">Interactive Destination Directory</h2>
-                <p className="mx-auto mt-2 max-w-md text-xs text-[#FAF8F4]/75">
+                <p className="mx-auto mt-2 max-w-md text-xs text-[#FFFFFF]/75">
                   3D WebGL rendering isn&apos;t supported on this device, so browse all {filteredDestinations.length} destinations directly below.
                 </p>
                 <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3">
@@ -301,12 +301,12 @@ export function DestinationExplorerPage() {
                       onClick={() => handleSelectDest(d)}
                       className={`rounded-2xl border p-3 text-left transition cursor-pointer ${
                         activeDest?.slug === d.slug
-                          ? "border-[#C8A45D] bg-[#C8A45D]/20 text-white"
-                          : "border-white/15 bg-white/5 text-[#FAF8F4]/85"
+                          ? "border-[#02a8fc] bg-[#02a8fc]/20 text-white"
+                          : "border-white/15 bg-white/5 text-[#FFFFFF]/85"
                       }`}
                     >
                       <p className="font-serif text-lg font-semibold">{d.name}</p>
-                      <p className="text-[0.65rem] uppercase text-[#C8A45D]">{d.country}</p>
+                      <p className="text-[0.65rem] uppercase text-[#02a8fc]">{d.country}</p>
                     </button>
                   ))}
                 </div>
@@ -333,11 +333,11 @@ export function DestinationExplorerPage() {
                       onClick={() => handleSelectDest(d)}
                       className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition cursor-pointer ${
                         selected
-                          ? "bg-[#C8A45D] text-[#0B1B32] shadow-[0_0_16px_rgba(200,164,93,0.4)]"
-                          : "border border-white/15 bg-white/8 text-[#FAF8F4]/85 hover:border-[#C8A45D]/60 hover:text-white"
+                          ? "bg-[#02a8fc] text-white shadow-[0_0_16px_rgba(2,168,252,0.4)]"
+                          : "border border-white/15 bg-white/8 text-[#FFFFFF]/85 hover:border-[#02a8fc]/60 hover:text-white"
                       }`}
                     >
-                      <MapPin className={`h-3 w-3 ${selected ? "text-[#0B1B32]" : "text-[#C8A45D]"}`} />
+                      <MapPin className={`h-3 w-3 ${selected ? "text-[#0A2E6D]" : "text-[#02a8fc]"}`} />
                       {d.name}
                     </button>
                   );
@@ -349,12 +349,12 @@ export function DestinationExplorerPage() {
           {/* RIGHT: GLASSMORPHISM DESTINATION & PACKAGE PANEL */}
           <aside className="xl:col-span-5">
             {otherCountryName ? (
-              <div className="rounded-3xl border border-[#C8A45D]/35 bg-white/8 p-7 backdrop-blur-xl shadow-2xl">
+              <div className="rounded-3xl border border-[#02a8fc]/35 bg-white/8 p-7 backdrop-blur-xl shadow-2xl">
                 <p className="eyebrow-light">Custom Global Travel</p>
                 <h2 className="mt-2 font-serif text-4xl font-semibold text-white">
                   {otherCountryName}
                 </h2>
-                <p className="mt-3 text-sm leading-relaxed text-[#FAF8F4]/80">
+                <p className="mt-3 text-sm leading-relaxed text-[#FFFFFF]/80">
                   We don&apos;t list a pre-set package for <strong>{otherCountryName}</strong> yet, but COME ON HOLIDAYS crafts personalized international holidays, flights, hotels, and visa guidance worldwide from Latur.
                 </p>
                 <div className="mt-6 space-y-2.5">
@@ -370,7 +370,7 @@ export function DestinationExplorerPage() {
                     to={`/budget-planner?destination=${encodeURIComponent(otherCountryName)}&region=international`}
                     className="btn-outline-light w-full"
                   >
-                    <Calculator className="h-4 w-4 text-[#C8A45D]" />
+                    <Calculator className="h-4 w-4 text-[#02a8fc]" />
                     Estimate Budget
                   </Link>
                   <a
@@ -390,42 +390,42 @@ export function DestinationExplorerPage() {
             ) : activeDest ? (
               <div className="overflow-hidden rounded-3xl border border-white/15 bg-white/8 backdrop-blur-xl shadow-2xl">
                 {/* Destination Photo Header */}
-                <div className="relative h-56 overflow-hidden bg-[#0B1B32]">
+                <div className="relative h-56 overflow-hidden bg-[#0A2E6D]">
                   <img
                     src={activeDest.image_url}
                     alt={`${activeDest.name}, ${activeDest.country}`}
                     loading="lazy"
                     className="h-full w-full object-cover"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0B1B32] via-[#0B1B32]/38 to-transparent" />
-                  <span className="absolute left-5 top-4 rounded-full bg-[#C8A45D] px-3 py-1 text-[0.64rem] font-bold uppercase tracking-[0.16em] text-[#0B1B32]">
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0A2E6D] via-[#0A2E6D]/38 to-transparent" />
+                  <span className="absolute left-5 top-4 rounded-full bg-[#02a8fc] px-3 py-1 text-[0.64rem] font-bold uppercase tracking-[0.16em] text-white">
                     {activeDest.region === "india" ? "India" : "International"} · {activeDest.country}
                   </span>
                   <div className="absolute inset-x-5 bottom-4">
                     <h2 className="font-serif text-4xl font-semibold text-white">
                       {activeDest.name}
                     </h2>
-                    <p className="mt-0.5 text-xs text-[#E6D3A7]">{activeDest.tagline}</p>
+                    <p className="mt-0.5 text-xs text-[#87CEEB]">{activeDest.tagline}</p>
                   </div>
                 </div>
 
                 {/* Info Body */}
                 <div className="space-y-5 p-5 sm:p-6">
-                  <p className="text-xs leading-relaxed text-[#FAF8F4]/82">
+                  <p className="text-xs leading-relaxed text-[#FFFFFF]/82">
                     {activeDest.description}
                   </p>
 
                   {/* Best Time & Duration */}
-                  <div className="grid grid-cols-2 gap-3 rounded-2xl border border-white/10 bg-[#0B1B32]/55 p-3.5 text-xs">
+                  <div className="grid grid-cols-2 gap-3 rounded-2xl border border-white/10 bg-[#0A2E6D]/55 p-3.5 text-xs">
                     <div className="flex items-start gap-2">
-                      <Calendar className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#C8A45D]" />
+                      <Calendar className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#02a8fc]" />
                       <div>
                         <span className="block text-[0.6rem] uppercase tracking-wider text-white/55">Best Time</span>
                         <span className="font-semibold text-white">{activeDest.best_time || "Year-round"}</span>
                       </div>
                     </div>
                     <div className="flex items-start gap-2">
-                      <Clock className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#C8A45D]" />
+                      <Clock className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#02a8fc]" />
                       <div>
                         <span className="block text-[0.6rem] uppercase tracking-wider text-white/55">Ideal Stay</span>
                         <span className="font-semibold text-white">{activeDest.ideal_duration || "5–7 Days"}</span>
@@ -446,9 +446,9 @@ export function DestinationExplorerPage() {
                         ).slice(0, 6).map((label) => (
                           <span
                             key={label}
-                            className="inline-flex items-center gap-1 rounded-full border border-[#C8A45D]/35 bg-[#C8A45D]/12 px-2.5 py-1 text-[0.68rem] font-medium text-[#E6D3A7]"
+                            className="inline-flex items-center gap-1 rounded-full border border-[#02a8fc]/35 bg-[#02a8fc]/12 px-2.5 py-1 text-[0.68rem] font-medium text-[#87CEEB]"
                           >
-                            <CheckCircle2 className="h-2.5 w-2.5 text-[#C8A45D]" />
+                            <CheckCircle2 className="h-2.5 w-2.5 text-[#02a8fc]" />
                             {label}
                           </span>
                         ))}
@@ -486,7 +486,7 @@ export function DestinationExplorerPage() {
                           return (
                             <article
                               key={t.id}
-                              className="overflow-hidden rounded-2xl border border-white/12 bg-[#0B1B32]/70 p-3"
+                              className="overflow-hidden rounded-2xl border border-white/12 bg-[#0A2E6D]/70 p-3"
                             >
                               <div className="flex gap-3">
                                 <img
@@ -499,7 +499,7 @@ export function DestinationExplorerPage() {
                                   <h3 className="truncate font-serif text-lg font-semibold text-white">
                                     {t.title}
                                   </h3>
-                                  <p className="text-[0.68rem] text-[#C8A45D]">
+                                  <p className="text-[0.68rem] text-[#02a8fc]">
                                     {t.duration_label} · <strong className="text-white">{formatIndianPrice(t.starting_price, t.currency)}</strong>
                                   </p>
                                   <p className="mt-1 line-clamp-2 text-[0.7rem] text-white/70">
@@ -510,14 +510,14 @@ export function DestinationExplorerPage() {
 
                               {t.inclusions?.length > 0 && (
                                 <p className="mt-2 truncate border-t border-white/8 pt-2 text-[0.66rem] text-white/65">
-                                  <strong className="text-[#E6D3A7]">Includes:</strong> {t.inclusions.slice(0, 3).join(" · ")}
+                                  <strong className="text-[#87CEEB]">Includes:</strong> {t.inclusions.slice(0, 3).join(" · ")}
                                 </p>
                               )}
 
                               <div className="mt-2.5 flex gap-2">
                                 <Link
                                   to={`/tours/${t.slug}`}
-                                  className="flex-1 rounded-full border border-white/25 py-1.5 text-center text-[0.68rem] font-semibold text-white hover:border-[#C8A45D] hover:text-[#C8A45D]"
+                                  className="flex-1 rounded-full border border-white/25 py-1.5 text-center text-[0.68rem] font-semibold text-white hover:border-[#02a8fc] hover:text-[#02a8fc]"
                                 >
                                   View Details
                                 </Link>
@@ -536,8 +536,8 @@ export function DestinationExplorerPage() {
                         })}
                       </div>
                     ) : (
-                      <div className="rounded-2xl border border-white/12 bg-[#0B1B32]/60 p-5 text-center">
-                        <Compass className="mx-auto h-7 w-7 text-[#C8A45D]" />
+                      <div className="rounded-2xl border border-white/12 bg-[#0A2E6D]/60 p-5 text-center">
+                        <Compass className="mx-auto h-7 w-7 text-[#02a8fc]" />
                         <p className="mt-2 font-serif text-xl text-white">Packages coming soon</p>
                         <p className="mt-1 text-xs text-white/70">
                           Ready-made {activeDest.name} packages are being added. Enquire now for a custom quotation from our Latur team.

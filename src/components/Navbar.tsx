@@ -107,11 +107,11 @@ export function Navbar() {
     `inline-flex items-center gap-1 whitespace-nowrap text-[0.83rem] font-medium tracking-[0.02em] transition-colors py-2 ${
       solidNav
         ? active
-          ? "text-[#F5B94C]"
-          : "text-white/88 hover:text-[#F5B94C]"
+          ? "text-[#02a8fc]"
+          : "text-white/88 hover:text-[#02a8fc]"
         : active
-        ? "text-[#F5B94C]"
-        : "text-white/92 hover:text-[#F5B94C]"
+        ? "text-[#02a8fc]"
+        : "text-white/92 hover:text-[#02a8fc]"
     }`;
 
   return (
@@ -120,8 +120,8 @@ export function Navbar() {
         onMouseLeave={() => setOpenMenu(null)}
         className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
           solidNav
-            ? "border-b border-[#F5B94C]/18 bg-[#071B35]/92 py-3 shadow-[0_12px_40px_-14px_rgba(0,0,0,0.6)] backdrop-blur-xl"
-            : "bg-gradient-to-b from-[#071B35]/85 via-[#071B35]/40 to-transparent py-4"
+            ? "border-b border-[#02a8fc]/18 bg-[#0A2E6D]/92 py-3 shadow-[0_12px_40px_-14px_rgba(0,0,0,0.6)] backdrop-blur-xl"
+            : "bg-gradient-to-b from-[#0A2E6D]/85 via-[#0A2E6D]/40 to-transparent py-4"
         }`}
       >
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
@@ -142,7 +142,7 @@ export function Navbar() {
                 className={`${navItemClass(location.search.includes("region=india"))} cursor-pointer`}
               >
                 India
-                <ChevronDown className={`h-3.5 w-3.5 transition-transform ${openMenu === "india" ? "rotate-180 text-[#F5B94C]" : ""}`} />
+                <ChevronDown className={`h-3.5 w-3.5 transition-transform ${openMenu === "india" ? "rotate-180 text-[#02a8fc]" : ""}`} />
               </button>
               <AnimatePresence>
                 {openMenu === "india" && (
@@ -151,11 +151,11 @@ export function Navbar() {
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, y: 6, scale: 0.98 }}
                     transition={{ duration: 0.18 }}
-                    className="absolute left-0 top-full mt-2 w-[360px] rounded-2xl border border-[#F5B94C]/28 bg-[#071B35]/96 p-4 shadow-2xl backdrop-blur-xl"
+                    className="absolute left-0 top-full mt-2 w-[360px] rounded-2xl border border-[#02a8fc]/28 bg-[#0A2E6D]/96 p-4 shadow-2xl backdrop-blur-xl"
                   >
                     <div className="mb-2.5 flex items-center justify-between border-b border-white/10 pb-2">
                       <span className="eyebrow-light">Explore India</span>
-                      <Link to="/tours?region=india" className="text-[0.7rem] font-semibold text-white/80 hover:text-[#F5B94C]">
+                      <Link to="/tours?region=india" className="text-[0.7rem] font-semibold text-white/80 hover:text-[#02a8fc]">
                         All India Tours →
                       </Link>
                     </div>
@@ -164,7 +164,7 @@ export function Navbar() {
                         <Link
                           key={d.id}
                           to={`/destinations/${d.slug}`}
-                          className="flex items-center gap-2.5 rounded-xl p-2 text-xs text-white/88 transition hover:bg-white/10 hover:text-[#F5B94C]"
+                          className="flex items-center gap-2.5 rounded-xl p-2 text-xs text-white/88 transition hover:bg-white/10 hover:text-[#02a8fc]"
                         >
                           <img src={d.image_url} alt={d.name} className="h-8 w-8 rounded-lg object-cover" />
                           <span className="truncate font-medium">{d.name}</span>
@@ -184,7 +184,7 @@ export function Navbar() {
                 className={`${navItemClass(location.search.includes("region=international"))} cursor-pointer`}
               >
                 International
-                <ChevronDown className={`h-3.5 w-3.5 transition-transform ${openMenu === "international" ? "rotate-180 text-[#F5B94C]" : ""}`} />
+                <ChevronDown className={`h-3.5 w-3.5 transition-transform ${openMenu === "international" ? "rotate-180 text-[#02a8fc]" : ""}`} />
               </button>
               <AnimatePresence>
                 {openMenu === "international" && (
@@ -193,11 +193,11 @@ export function Navbar() {
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, y: 6, scale: 0.98 }}
                     transition={{ duration: 0.18 }}
-                    className="absolute left-0 top-full mt-2 w-[380px] rounded-2xl border border-[#F5B94C]/28 bg-[#071B35]/96 p-4 shadow-2xl backdrop-blur-xl"
+                    className="absolute left-0 top-full mt-2 w-[380px] rounded-2xl border border-[#02a8fc]/28 bg-[#0A2E6D]/96 p-4 shadow-2xl backdrop-blur-xl"
                   >
                     <div className="mb-2.5 flex items-center justify-between border-b border-white/10 pb-2">
                       <span className="eyebrow-light">World Destinations</span>
-                      <Link to="/tours?region=international" className="text-[0.7rem] font-semibold text-white/80 hover:text-[#F5B94C]">
+                      <Link to="/tours?region=international" className="text-[0.7rem] font-semibold text-white/80 hover:text-[#02a8fc]">
                         All International →
                       </Link>
                     </div>
@@ -206,7 +206,7 @@ export function Navbar() {
                         <Link
                           key={d.id}
                           to={`/destinations/${d.slug}`}
-                          className="flex items-center gap-2.5 rounded-xl p-2 text-xs text-white/88 transition hover:bg-white/10 hover:text-[#F5B94C]"
+                          className="flex items-center gap-2.5 rounded-xl p-2 text-xs text-white/88 transition hover:bg-white/10 hover:text-[#02a8fc]"
                         >
                           <img src={d.image_url} alt={d.name} className="h-8 w-8 rounded-lg object-cover" />
                           <span className="truncate font-medium">{d.name}</span>
@@ -231,7 +231,7 @@ export function Navbar() {
                 )} cursor-pointer`}
               >
                 Tours
-                <ChevronDown className={`h-3.5 w-3.5 transition-transform ${openMenu === "tours" ? "rotate-180 text-[#F5B94C]" : ""}`} />
+                <ChevronDown className={`h-3.5 w-3.5 transition-transform ${openMenu === "tours" ? "rotate-180 text-[#02a8fc]" : ""}`} />
               </button>
               <AnimatePresence>
                 {openMenu === "tours" && (
@@ -240,7 +240,7 @@ export function Navbar() {
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, y: 6, scale: 0.98 }}
                     transition={{ duration: 0.18 }}
-                    className="absolute left-0 top-full mt-2 w-64 rounded-2xl border border-[#F5B94C]/28 bg-[#071B35]/96 p-2.5 shadow-2xl backdrop-blur-xl"
+                    className="absolute left-0 top-full mt-2 w-64 rounded-2xl border border-[#02a8fc]/28 bg-[#0A2E6D]/96 p-2.5 shadow-2xl backdrop-blur-xl"
                   >
                     {[
                       { to: "/tours", label: "All Tour Packages", sub: "Filter domestic & world" },
@@ -255,7 +255,7 @@ export function Navbar() {
                         className="block rounded-xl px-3.5 py-2.5 transition hover:bg-white/10"
                       >
                         <span className="block text-xs font-semibold text-white">{link.label}</span>
-                        <span className="block text-[0.68rem] text-[#F5B94C]/80">{link.sub}</span>
+                        <span className="block text-[0.68rem] text-[#02a8fc]/80">{link.sub}</span>
                       </Link>
                     ))}
                   </motion.div>
@@ -276,7 +276,7 @@ export function Navbar() {
               type="button"
               onClick={() => setSearchOpen(true)}
               aria-label="Search destinations and tours"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/22 bg-white/5 text-white transition hover:border-[#F5B94C] hover:text-[#F5B94C] cursor-pointer"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/22 bg-white/5 text-white transition hover:border-[#02a8fc] hover:text-[#02a8fc] cursor-pointer"
             >
               <Search className="h-4 w-4" />
             </button>
@@ -289,16 +289,16 @@ export function Navbar() {
               target="_blank"
               rel="noreferrer"
               aria-label="Chat on WhatsApp"
-              className="hidden items-center gap-1.5 rounded-full border border-white/22 bg-white/8 px-3.5 py-2.5 text-[0.76rem] font-semibold text-white transition hover:border-[#F5B94C] hover:text-[#F5B94C] md:inline-flex"
+              className="hidden items-center gap-1.5 rounded-full border border-white/22 bg-white/8 px-3.5 py-2.5 text-[0.76rem] font-semibold text-white transition hover:border-[#02a8fc] hover:text-[#02a8fc] md:inline-flex"
             >
-              <MessageCircle className="h-3.5 w-3.5 text-[#F5B94C]" />
+              <MessageCircle className="h-3.5 w-3.5 text-[#02a8fc]" />
               <span>WhatsApp</span>
             </a>
 
             <button
               type="button"
               onClick={handlePlanTrip}
-              className="hidden items-center gap-1.5 rounded-full bg-gradient-to-r from-[#F5B94C] to-[#FF9B54] px-4 py-2.5 text-[0.78rem] font-bold text-[#071B35] shadow-[0_8px_24px_-8px_rgba(245,185,76,0.55)] transition hover:scale-[1.03] sm:inline-flex cursor-pointer"
+              className="hidden items-center gap-1.5 rounded-full bg-[#fc0202] hover:bg-[#02a8fc] px-4 py-2.5 text-[0.78rem] font-bold text-white shadow-[0_8px_24px_-8px_rgba(2,168,252,0.55)] transition hover:scale-[1.03] sm:inline-flex cursor-pointer"
             >
               <Sparkles className="h-3.5 w-3.5" />
               <span>Plan Your Trip</span>
@@ -325,14 +325,14 @@ export function Navbar() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setMobileOpen(false)}
-              className="fixed inset-0 z-50 bg-[#071B35]/70 backdrop-blur-sm xl:hidden"
+              className="fixed inset-0 z-50 bg-[#0A2E6D]/70 backdrop-blur-sm xl:hidden"
             />
             <motion.aside
               initial={{ x: "100%" }}
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
               transition={{ type: "tween", duration: 0.28 }}
-              className="fixed inset-y-0 right-0 z-50 flex w-[86vw] max-w-sm flex-col border-l border-[#F5B94C]/20 bg-[#071B35] p-6 text-white shadow-2xl xl:hidden"
+              className="fixed inset-y-0 right-0 z-50 flex w-[86vw] max-w-sm flex-col border-l border-[#02a8fc]/20 bg-[#0A2E6D] p-6 text-white shadow-2xl xl:hidden"
             >
               <div className="flex items-center justify-between border-b border-white/10 pb-5">
                 <BrandLogo light />
@@ -346,7 +346,7 @@ export function Navbar() {
                 </button>
               </div>
               <nav className="mt-5 flex flex-1 flex-col gap-1 overflow-y-auto">
-                <Link to="/" className="rounded-xl px-4 py-3 text-base font-medium hover:bg-white/8 hover:text-[#F5B94C]">
+                <Link to="/" className="rounded-xl px-4 py-3 text-base font-medium hover:bg-white/8 hover:text-[#02a8fc]">
                   Home
                 </Link>
 
@@ -358,11 +358,11 @@ export function Navbar() {
                     className="flex w-full items-center justify-between rounded-xl px-4 py-3 text-base font-medium hover:bg-white/8 cursor-pointer"
                   >
                     <span>India</span>
-                    <ChevronDown className={`h-4 w-4 transition ${mobileExpand === "india" ? "rotate-180 text-[#F5B94C]" : ""}`} />
+                    <ChevronDown className={`h-4 w-4 transition ${mobileExpand === "india" ? "rotate-180 text-[#02a8fc]" : ""}`} />
                   </button>
                   {mobileExpand === "india" && (
-                    <div className="mb-2 ml-4 space-y-1 border-l border-[#F5B94C]/30 pl-3">
-                      <Link to="/tours?region=india" className="block py-1.5 text-sm text-[#F5B94C]">All India Tours</Link>
+                    <div className="mb-2 ml-4 space-y-1 border-l border-[#02a8fc]/30 pl-3">
+                      <Link to="/tours?region=india" className="block py-1.5 text-sm text-[#02a8fc]">All India Tours</Link>
                       {indiaDests.map((d) => (
                         <Link key={d.id} to={`/destinations/${d.slug}`} className="block py-1.5 text-sm text-white/80 hover:text-white">
                           {d.name}
@@ -380,11 +380,11 @@ export function Navbar() {
                     className="flex w-full items-center justify-between rounded-xl px-4 py-3 text-base font-medium hover:bg-white/8 cursor-pointer"
                   >
                     <span>International</span>
-                    <ChevronDown className={`h-4 w-4 transition ${mobileExpand === "international" ? "rotate-180 text-[#F5B94C]" : ""}`} />
+                    <ChevronDown className={`h-4 w-4 transition ${mobileExpand === "international" ? "rotate-180 text-[#02a8fc]" : ""}`} />
                   </button>
                   {mobileExpand === "international" && (
-                    <div className="mb-2 ml-4 space-y-1 border-l border-[#F5B94C]/30 pl-3">
-                      <Link to="/tours?region=international" className="block py-1.5 text-sm text-[#F5B94C]">All International Tours</Link>
+                    <div className="mb-2 ml-4 space-y-1 border-l border-[#02a8fc]/30 pl-3">
+                      <Link to="/tours?region=international" className="block py-1.5 text-sm text-[#02a8fc]">All International Tours</Link>
                       {intlDests.map((d) => (
                         <Link key={d.id} to={`/destinations/${d.slug}`} className="block py-1.5 text-sm text-white/80 hover:text-white">
                           {d.name}
@@ -402,33 +402,33 @@ export function Navbar() {
                     className="flex w-full items-center justify-between rounded-xl px-4 py-3 text-base font-medium hover:bg-white/8 cursor-pointer"
                   >
                     <span>Tours</span>
-                    <ChevronDown className={`h-4 w-4 transition ${mobileExpand === "tours" ? "rotate-180 text-[#F5B94C]" : ""}`} />
+                    <ChevronDown className={`h-4 w-4 transition ${mobileExpand === "tours" ? "rotate-180 text-[#02a8fc]" : ""}`} />
                   </button>
                   {mobileExpand === "tours" && (
-                    <div className="mb-2 ml-4 space-y-1 border-l border-[#F5B94C]/30 pl-3">
+                    <div className="mb-2 ml-4 space-y-1 border-l border-[#02a8fc]/30 pl-3">
                       <Link to="/tours" className="block py-1.5 text-sm text-white/85">All Tour Packages</Link>
                       <Link to="/group-tours" className="block py-1.5 text-sm text-white/85">Group Tours</Link>
                       <Link to="/custom-holidays" className="block py-1.5 text-sm text-white/85">Custom Holidays</Link>
-                      <Link to="/budget-planner" className="block py-1.5 text-sm text-[#F5B94C]">Smart Budget Planner</Link>
+                      <Link to="/budget-planner" className="block py-1.5 text-sm text-[#02a8fc]">Smart Budget Planner</Link>
                     </div>
                   )}
                 </div>
 
-                <Link to="/explorer" className="flex items-center gap-2 rounded-xl px-4 py-3 text-base font-medium hover:bg-white/8 hover:text-[#F5B94C]">
-                  <Compass className="h-4 w-4 text-[#F5B94C]" />
+                <Link to="/explorer" className="flex items-center gap-2 rounded-xl px-4 py-3 text-base font-medium hover:bg-white/8 hover:text-[#02a8fc]">
+                  <Compass className="h-4 w-4 text-[#02a8fc]" />
                   World Map
                 </Link>
-                <Link to="/about" className="rounded-xl px-4 py-3 text-base font-medium hover:bg-white/8 hover:text-[#F5B94C]">
+                <Link to="/about" className="rounded-xl px-4 py-3 text-base font-medium hover:bg-white/8 hover:text-[#02a8fc]">
                   About Us
                 </Link>
-                <Link to="/contact" className="rounded-xl px-4 py-3 text-base font-medium hover:bg-white/8 hover:text-[#F5B94C]">
+                <Link to="/contact" className="rounded-xl px-4 py-3 text-base font-medium hover:bg-white/8 hover:text-[#02a8fc]">
                   Contact
                 </Link>
               </nav>
               <div className="space-y-3 border-t border-white/10 pt-5">
                 <a
                   href={`tel:${settings.phone.replace(/\s+/g, "")}`}
-                  className="block text-center text-sm font-semibold text-[#F5B94C]"
+                  className="block text-center text-sm font-semibold text-[#02a8fc]"
                 >
                   {settings.phone}
                 </a>
@@ -445,7 +445,7 @@ export function Navbar() {
                   rel="noreferrer"
                   className="btn-outline-light w-full"
                 >
-                  <MessageCircle className="h-4 w-4 text-[#F5B94C]" />
+                  <MessageCircle className="h-4 w-4 text-[#02a8fc]" />
                   Chat on WhatsApp
                 </a>
               </div>
@@ -461,7 +461,7 @@ export function Navbar() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[60] flex items-start justify-center bg-[#071B35]/78 px-4 pt-20 backdrop-blur-md"
+            className="fixed inset-0 z-[60] flex items-start justify-center bg-[#0A2E6D]/78 px-4 pt-20 backdrop-blur-md"
             onClick={() => setSearchOpen(false)}
           >
             <motion.div
@@ -469,10 +469,10 @@ export function Navbar() {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -12, scale: 0.98 }}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-2xl overflow-hidden rounded-3xl border border-[#F5B94C]/35 bg-[#0B2545] text-white shadow-2xl"
+              className="w-full max-w-2xl overflow-hidden rounded-3xl border border-[#02a8fc]/35 bg-[#0A2E6D] text-white shadow-2xl"
             >
               <form onSubmit={handleSearchSubmit} className="flex items-center gap-3 border-b border-white/12 px-5 py-4">
-                <Search className="h-5 w-5 text-[#F5B94C]" />
+                <Search className="h-5 w-5 text-[#02a8fc]" />
                 <input
                   autoFocus
                   type="text"
@@ -501,9 +501,9 @@ export function Navbar() {
                           key={d.id}
                           to={`/destinations/${d.slug}`}
                           onClick={() => setSearchOpen(false)}
-                          className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/8 px-3.5 py-1.5 text-xs font-medium text-white transition hover:border-[#F5B94C] hover:bg-[#F5B94C]/15"
+                          className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/8 px-3.5 py-1.5 text-xs font-medium text-white transition hover:border-[#02a8fc] hover:bg-[#02a8fc]/15"
                         >
-                          <MapPin className="h-3 w-3 text-[#F5B94C]" />
+                          <MapPin className="h-3 w-3 text-[#02a8fc]" />
                           {d.name}
                         </Link>
                       ))}
@@ -520,14 +520,14 @@ export function Navbar() {
                           key={t.id}
                           to={`/tours/${t.slug}`}
                           onClick={() => setSearchOpen(false)}
-                          className="flex items-center gap-3.5 rounded-2xl border border-white/12 bg-[#071B35]/65 p-2.5 transition hover:border-[#F5B94C]/60"
+                          className="flex items-center gap-3.5 rounded-2xl border border-white/12 bg-[#0A2E6D]/65 p-2.5 transition hover:border-[#02a8fc]/60"
                         >
                           <img src={t.hero_image} alt={t.title} className="h-12 w-16 rounded-xl object-cover" />
                           <div className="min-w-0 flex-1">
                             <p className="truncate font-serif text-base font-semibold text-white">{t.title}</p>
-                            <p className="text-xs text-[#F5B94C]/85">{t.duration_label}</p>
+                            <p className="text-xs text-[#02a8fc]/85">{t.duration_label}</p>
                           </div>
-                          <ArrowRight className="mr-1 h-4 w-4 text-[#F5B94C]" />
+                          <ArrowRight className="mr-1 h-4 w-4 text-[#02a8fc]" />
                         </Link>
                       ))}
                     </div>
@@ -552,7 +552,7 @@ export function Navbar() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[70] flex items-center justify-center bg-[#071B35]/78 p-4 backdrop-blur-sm"
+            className="fixed inset-0 z-[70] flex items-center justify-center bg-[#0A2E6D]/78 p-4 backdrop-blur-sm"
             onClick={closeEnquiryModal}
           >
             <motion.div
@@ -560,21 +560,21 @@ export function Navbar() {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: 12 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative max-h-[92vh] w-full max-w-lg overflow-y-auto rounded-3xl border border-[#F5B94C]/35 bg-[#F8F9FC] p-6 shadow-2xl sm:p-7"
+              className="relative max-h-[92vh] w-full max-w-lg overflow-y-auto rounded-3xl border border-[#02a8fc]/35 bg-[#FFFFFF] p-6 shadow-2xl sm:p-7"
             >
               <button
                 type="button"
                 onClick={closeEnquiryModal}
                 aria-label="Close enquiry dialog"
-                className="absolute right-4 top-4 rounded-full p-2 text-[#526179] hover:bg-[#E6EAF2] cursor-pointer"
+                className="absolute right-4 top-4 rounded-full p-2 text-[#2D4A6F] hover:bg-[#E3F1FC] cursor-pointer"
               >
                 <X className="h-4 w-4" />
               </button>
               <p className="eyebrow">Request a Quote</p>
-              <h3 className="mt-1 font-serif text-3xl font-semibold text-[#071B35]">
+              <h3 className="mt-1 font-serif text-3xl font-semibold text-[#0A2E6D]">
                 {enquiryModal.tourTitle || "Plan Your Holiday"}
               </h3>
-              <p className="mb-5 mt-1 text-sm text-[#526179]">
+              <p className="mb-5 mt-1 text-sm text-[#2D4A6F]">
                 Share your dates and group size. Our Latur specialists will send a customized quote with no obligation.
               </p>
               <EnquiryForm

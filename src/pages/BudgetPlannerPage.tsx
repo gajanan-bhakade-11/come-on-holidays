@@ -82,26 +82,26 @@ function CounterControl({
   onChange: (n: number) => void;
 }) {
   return (
-    <div className="flex items-center justify-between rounded-xl border border-[#E6DFD2] bg-[#FAF8F4] px-3.5 py-2.5">
+    <div className="flex items-center justify-between rounded-xl border border-[#D2E7FA] bg-[#FFFFFF] px-3.5 py-2.5">
       <div>
-        <p className="text-xs font-semibold text-[#0B1B32]">{label}</p>
-        {sub && <p className="text-[0.65rem] text-[#5A6577]">{sub}</p>}
+        <p className="text-xs font-semibold text-[#0A2E6D]">{label}</p>
+        {sub && <p className="text-[0.65rem] text-[#2D4A6F]">{sub}</p>}
       </div>
       <div className="flex items-center gap-2">
         <button
           type="button"
           onClick={() => onChange(Math.max(min, value - 1))}
           aria-label={`Decrease ${label}`}
-          className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-[#D8CEBC] bg-white text-[#0B1B32] hover:border-[#0B1B32] cursor-pointer"
+          className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-[#D8CEBC] bg-white text-[#0A2E6D] hover:border-[#0A2E6D] cursor-pointer"
         >
           <Minus className="h-3 w-3" />
         </button>
-        <span className="w-6 text-center text-sm font-bold text-[#0B1B32]">{value}</span>
+        <span className="w-6 text-center text-sm font-bold text-[#0A2E6D]">{value}</span>
         <button
           type="button"
           onClick={() => onChange(Math.min(max, value + 1))}
           aria-label={`Increase ${label}`}
-          className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-[#D8CEBC] bg-white text-[#0B1B32] hover:border-[#0B1B32] cursor-pointer"
+          className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-[#D8CEBC] bg-white text-[#0A2E6D] hover:border-[#0A2E6D] cursor-pointer"
         >
           <Plus className="h-3 w-3" />
         </button>
@@ -127,7 +127,7 @@ function DonutChart({
   return (
     <div className="relative mx-auto flex h-48 w-48 items-center justify-center">
       <svg viewBox="0 0 180 180" className="h-full w-full -rotate-90">
-        <circle cx="90" cy="90" r={radius} fill="none" stroke="#EFEAE0" strokeWidth={stroke} />
+        <circle cx="90" cy="90" r={radius} fill="none" stroke="#E3F1FC" strokeWidth={stroke} />
         {items.map((item) => {
           const dash = Math.max(0, (item.percent / 100) * circumference);
           const curOffset = offset;
@@ -149,10 +149,10 @@ function DonutChart({
         })}
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center px-6 text-center">
-        <span className="text-[0.6rem] font-bold uppercase tracking-[0.16em] text-[#9A7734]">
+        <span className="text-[0.6rem] font-bold uppercase tracking-[0.16em] text-[#02a8fc]">
           {centerSub}
         </span>
-        <span className="mt-0.5 font-serif text-xl font-bold text-[#0B1B32] leading-tight">
+        <span className="mt-0.5 font-serif text-xl font-bold text-[#0A2E6D] leading-tight">
           {centerLabel}
         </span>
       </div>
@@ -357,37 +357,37 @@ export function BudgetPlannerPage() {
 
   const whatsappMessage = `Hello COME ON HOLIDAYS! I created a holiday budget plan on your website:\n• Plan: ${input.planName}\n• Destination: ${input.destination} (${input.region === "india" ? "India" : "International"})\n• Duration: ${input.days} Days / ${estimate.nights} Nights\n• Travellers: ${input.adults} Adults${input.childrenWithBed + input.childrenNoBed > 0 ? `, ${input.childrenWithBed + input.childrenNoBed} Children` : ""}\n• Tier: ${input.tier.toUpperCase()} (${estimate.effectiveRooms} room${estimate.effectiveRooms > 1 ? "s" : ""})\n• Est. Planning Budget: ${formatMoney(estimate.expectedTotal, currency)} (${formatMoney(estimate.perPerson, currency)}/person)\nPlease share an official quote & live availability!`;
 
-  const selCls = "w-full rounded-xl border border-[#DED6C6] bg-white px-3.5 py-2.5 text-sm font-medium text-[#0B1B32] focus:border-[#0B1B32] focus:outline-none focus:ring-2 focus:ring-[#C8A45D]/25";
-  const lblCls = "mb-1.5 block text-[0.68rem] font-bold uppercase tracking-[0.16em] text-[#9A7734]";
+  const selCls = "w-full rounded-xl border border-[#C5E1F8] bg-white px-3.5 py-2.5 text-sm font-medium text-[#0A2E6D] focus:border-[#0A2E6D] focus:outline-none focus:ring-2 focus:ring-[#02a8fc]/25";
+  const lblCls = "mb-1.5 block text-[0.68rem] font-bold uppercase tracking-[0.16em] text-[#02a8fc]";
 
   return (
-    <div className="min-h-screen bg-[#FAF8F4] pt-24 pb-24">
+    <div className="min-h-screen bg-[#FFFFFF] pt-24 pb-24">
       {toast && (
-        <div className="fixed bottom-6 left-1/2 z-[100] flex -translate-x-1/2 items-center gap-2 rounded-full bg-[#0B1B32] px-5 py-3 text-xs font-semibold text-[#FAF8F4] shadow-2xl">
-          <CheckCircle2 className="h-4 w-4 text-[#C8A45D]" />
+        <div className="fixed bottom-6 left-1/2 z-[100] flex -translate-x-1/2 items-center gap-2 rounded-full bg-[#0A2E6D] px-5 py-3 text-xs font-semibold text-[#FFFFFF] shadow-2xl">
+          <CheckCircle2 className="h-4 w-4 text-[#02a8fc]" />
           {toast}
         </div>
       )}
 
       {/* Hero Header */}
-      <section className="border-b border-[#E6DFD2] bg-[#0B1B32] py-14 text-[#FAF8F4]">
+      <section className="border-b border-[#D2E7FA] bg-[#0A2E6D] py-14 text-[#FFFFFF]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div>
               <p className="eyebrow-light inline-flex items-center gap-2">
-                <Calculator className="h-3.5 w-3.5 text-[#C8A45D]" />
+                <Calculator className="h-3.5 w-3.5 text-[#02a8fc]" />
                 Smart Holiday Planning Tool
               </p>
               <h1 className="mt-2 font-serif text-4xl font-medium sm:text-5xl lg:text-6xl">
                 Advanced Budget Planner
               </h1>
-              <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#FAF8F4]/78 sm:text-base">
+              <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#FFFFFF]/78 sm:text-base">
                 Model stays, flights, meals, visa &amp; insurance, seasonal shifts, and monthly savings goals in real time—then download a branded PDF report or send it directly to our Latur desk for an official quote.
               </p>
             </div>
 
             <div className="flex flex-col items-start gap-2 md:items-end">
-              <span className="text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-[#C8A45D]">
+              <span className="text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-[#02a8fc]">
                 Display Currency
               </span>
               <div className="inline-flex rounded-full border border-white/20 bg-white/10 p-1 backdrop-blur-sm">
@@ -397,7 +397,7 @@ export function BudgetPlannerPage() {
                     type="button"
                     onClick={() => setCurrency(cur)}
                     className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition cursor-pointer ${
-                      currency === cur ? "bg-[#C8A45D] text-[#0B1B32]" : "text-[#FAF8F4]/80 hover:text-white"
+                      currency === cur ? "bg-[#02a8fc] text-white" : "text-[#FFFFFF]/80 hover:text-white"
                     }`}
                   >
                     {CURRENCY_RATES[cur].label}
@@ -407,8 +407,8 @@ export function BudgetPlannerPage() {
             </div>
           </div>
 
-          <p className="mt-5 inline-flex items-center gap-2 rounded-full border border-[#C8A45D]/35 bg-[#C8A45D]/12 px-4 py-1.5 text-[0.72rem] text-[#E6D3A7]">
-            <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#C8A45D]" />
+          <p className="mt-5 inline-flex items-center gap-2 rounded-full border border-[#02a8fc]/35 bg-[#02a8fc]/12 px-4 py-1.5 text-[0.72rem] text-[#87CEEB]">
+            <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#02a8fc]" />
             Indicative self-planning estimator only — live flight fares, hotel tariffs &amp; final quotes are confirmed by COME ON HOLIDAYS.
           </p>
         </div>
@@ -419,10 +419,10 @@ export function BudgetPlannerPage() {
           {/* LEFT: INTERACTIVE CONTROLS */}
           <div className="space-y-6 lg:col-span-7">
             {/* 1. Destination & Region */}
-            <section className="rounded-3xl border border-[#E6DFD2] bg-white p-6 shadow-sm">
+            <section className="rounded-3xl border border-[#D2E7FA] bg-white p-6 shadow-sm">
               <div className="mb-4 flex items-center gap-2">
-                <Compass className="h-4 w-4 text-[#9A7734]" />
-                <h2 className="font-serif text-2xl font-semibold text-[#0B1B32]">1. Destination &amp; Trip Identity</h2>
+                <Compass className="h-4 w-4 text-[#02a8fc]" />
+                <h2 className="font-serif text-2xl font-semibold text-[#0A2E6D]">1. Destination &amp; Trip Identity</h2>
               </div>
 
               <div className="mb-4 flex flex-wrap gap-1.5">
@@ -435,8 +435,8 @@ export function BudgetPlannerPage() {
                       onClick={() => selectDestination(chip.name, chip.region)}
                       className={`rounded-full px-3 py-1.5 text-xs font-semibold transition cursor-pointer ${
                         active
-                          ? "bg-[#0B1B32] text-[#FAF8F4]"
-                          : "border border-[#E6DFD2] bg-[#FAF8F4] text-[#1C2431] hover:border-[#C8A45D]"
+                          ? "bg-[#0A2E6D] text-[#FFFFFF]"
+                          : "border border-[#D2E7FA] bg-[#FFFFFF] text-[#000000] hover:border-[#02a8fc]"
                       }`}
                     >
                       {chip.name}
@@ -504,13 +504,13 @@ export function BudgetPlannerPage() {
             </section>
 
             {/* 2. Travellers & Rooms */}
-            <section className="rounded-3xl border border-[#E6DFD2] bg-white p-6 shadow-sm">
+            <section className="rounded-3xl border border-[#D2E7FA] bg-white p-6 shadow-sm">
               <div className="mb-4 flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
-                  <Users className="h-4 w-4 text-[#9A7734]" />
-                  <h2 className="font-serif text-2xl font-semibold text-[#0B1B32]">2. Travellers &amp; Rooms</h2>
+                  <Users className="h-4 w-4 text-[#02a8fc]" />
+                  <h2 className="font-serif text-2xl font-semibold text-[#0A2E6D]">2. Travellers &amp; Rooms</h2>
                 </div>
-                <span className="rounded-full bg-[#F2EDE3] px-3 py-1 text-[0.7rem] font-semibold text-[#0B1B32]">
+                <span className="rounded-full bg-[#F0F7FE] px-3 py-1 text-[0.7rem] font-semibold text-[#0A2E6D]">
                   {estimate.effectiveRooms} Room{estimate.effectiveRooms > 1 ? "s" : ""} {input.rooms === 0 ? "(Auto)" : "(Custom)"}
                 </span>
               </div>
@@ -522,8 +522,8 @@ export function BudgetPlannerPage() {
                 <CounterControl label="Infants" sub="Under 2 years" value={input.infants} max={10} onChange={(v) => setInput((p) => ({ ...p, infants: v }))} />
               </div>
 
-              <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#EFEAE0] bg-[#FAF8F4] px-4 py-3 text-xs">
-                <span className="font-medium text-[#5A6577]">
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#E3F1FC] bg-[#FFFFFF] px-4 py-3 text-xs">
+                <span className="font-medium text-[#2D4A6F]">
                   Override Rooms <span className="text-[0.68rem]">(0 = auto double/triple sharing)</span>
                 </span>
                 <div className="flex items-center gap-2">
@@ -534,7 +534,7 @@ export function BudgetPlannerPage() {
                   >
                     −
                   </button>
-                  <span className="w-12 text-center font-bold text-[#0B1B32]">
+                  <span className="w-12 text-center font-bold text-[#0A2E6D]">
                     {input.rooms === 0 ? "Auto" : input.rooms}
                   </span>
                   <button
@@ -549,16 +549,16 @@ export function BudgetPlannerPage() {
             </section>
 
             {/* 3. Duration, Season & Tier */}
-            <section className="rounded-3xl border border-[#E6DFD2] bg-white p-6 shadow-sm">
+            <section className="rounded-3xl border border-[#D2E7FA] bg-white p-6 shadow-sm">
               <div className="mb-4 flex items-center gap-2">
-                <Calendar className="h-4 w-4 text-[#9A7734]" />
-                <h2 className="font-serif text-2xl font-semibold text-[#0B1B32]">3. Duration, Season &amp; Stay Tier</h2>
+                <Calendar className="h-4 w-4 text-[#02a8fc]" />
+                <h2 className="font-serif text-2xl font-semibold text-[#0A2E6D]">3. Duration, Season &amp; Stay Tier</h2>
               </div>
 
               <div className="mb-5">
                 <div className="mb-2 flex items-center justify-between">
                   <label className={lblCls}>Trip Duration</label>
-                  <span className="font-serif text-xl font-semibold text-[#0B1B32]">
+                  <span className="font-serif text-xl font-semibold text-[#0A2E6D]">
                     {input.days} Days / {estimate.nights} Nights
                   </span>
                 </div>
@@ -568,9 +568,9 @@ export function BudgetPlannerPage() {
                   max={21}
                   value={input.days}
                   onChange={(e) => setInput((p) => ({ ...p, days: Number(e.target.value) }))}
-                  className="h-2 w-full cursor-pointer appearance-none rounded-lg bg-[#E6DFD2] accent-[#C8A45D]"
+                  className="h-2 w-full cursor-pointer appearance-none rounded-lg bg-[#D2E7FA] accent-[#02a8fc]"
                 />
-                <div className="mt-1 flex justify-between text-[0.65rem] text-[#5A6577]">
+                <div className="mt-1 flex justify-between text-[0.65rem] text-[#2D4A6F]">
                   <span>2 Days</span>
                   <span>7 Days</span>
                   <span>14 Days</span>
@@ -590,12 +590,12 @@ export function BudgetPlannerPage() {
                     onClick={() => setInput((p) => ({ ...p, tier: t.id }))}
                     className={`rounded-2xl border p-4 text-left transition cursor-pointer ${
                       input.tier === t.id
-                        ? "border-[#C8A45D] bg-[#0B1B32] text-[#FAF8F4] shadow-md"
-                        : "border-[#E6DFD2] bg-[#FAF8F4] text-[#0B1B32] hover:border-[#C8A45D]"
+                        ? "border-[#02a8fc] bg-[#0A2E6D] text-[#FFFFFF] shadow-md"
+                        : "border-[#D2E7FA] bg-[#FFFFFF] text-[#0A2E6D] hover:border-[#02a8fc]"
                     }`}
                   >
                     <p className="font-serif text-lg font-semibold">{t.label}</p>
-                    <p className={`mt-0.5 text-[0.68rem] ${input.tier === t.id ? "text-[#E6D3A7]" : "text-[#5A6577]"}`}>{t.desc}</p>
+                    <p className={`mt-0.5 text-[0.68rem] ${input.tier === t.id ? "text-[#87CEEB]" : "text-[#2D4A6F]"}`}>{t.desc}</p>
                   </button>
                 ))}
               </div>
@@ -614,12 +614,12 @@ export function BudgetPlannerPage() {
                       onClick={() => setInput((p) => ({ ...p, season: s.id }))}
                       className={`rounded-xl border px-3 py-2.5 text-center transition cursor-pointer ${
                         input.season === s.id
-                          ? "border-[#0B1B32] bg-[#0B1B32] text-[#FAF8F4]"
-                          : "border-[#E6DFD2] bg-[#FAF8F4] text-[#1C2431] hover:border-[#C8A45D]"
+                          ? "border-[#0A2E6D] bg-[#0A2E6D] text-[#FFFFFF]"
+                          : "border-[#D2E7FA] bg-[#FFFFFF] text-[#000000] hover:border-[#02a8fc]"
                       }`}
                     >
                       <p className="text-xs font-semibold">{s.label}</p>
-                      <p className={`text-[0.64rem] ${input.season === s.id ? "text-[#C8A45D]" : "text-[#5A6577]"}`}>{s.sub}</p>
+                      <p className={`text-[0.64rem] ${input.season === s.id ? "text-[#02a8fc]" : "text-[#2D4A6F]"}`}>{s.sub}</p>
                     </button>
                   ))}
                 </div>
@@ -627,10 +627,10 @@ export function BudgetPlannerPage() {
             </section>
 
             {/* 4. Transport & Meals */}
-            <section className="rounded-3xl border border-[#E6DFD2] bg-white p-6 shadow-sm">
+            <section className="rounded-3xl border border-[#D2E7FA] bg-white p-6 shadow-sm">
               <div className="mb-4 flex items-center gap-2">
-                <Plane className="h-4 w-4 text-[#9A7734]" />
-                <h2 className="font-serif text-2xl font-semibold text-[#0B1B32]">4. Transport, Hub &amp; Meals</h2>
+                <Plane className="h-4 w-4 text-[#02a8fc]" />
+                <h2 className="font-serif text-2xl font-semibold text-[#0A2E6D]">4. Transport, Hub &amp; Meals</h2>
               </div>
 
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -679,8 +679,8 @@ export function BudgetPlannerPage() {
                         onClick={() => setInput((p) => ({ ...p, mealPlan: m.id }))}
                         className={`rounded-xl border px-3 py-2.5 text-xs font-semibold transition cursor-pointer ${
                           input.mealPlan === m.id
-                            ? "border-[#0B1B32] bg-[#0B1B32] text-[#FAF8F4]"
-                            : "border-[#E6DFD2] bg-[#FAF8F4] text-[#1C2431] hover:border-[#C8A45D]"
+                            ? "border-[#0A2E6D] bg-[#0A2E6D] text-[#FFFFFF]"
+                            : "border-[#D2E7FA] bg-[#FFFFFF] text-[#000000] hover:border-[#02a8fc]"
                         }`}
                       >
                         {m.label}
@@ -692,10 +692,10 @@ export function BudgetPlannerPage() {
             </section>
 
             {/* 5. Add-ons, Buffer & Goal */}
-            <section className="rounded-3xl border border-[#E6DFD2] bg-white p-6 shadow-sm">
+            <section className="rounded-3xl border border-[#D2E7FA] bg-white p-6 shadow-sm">
               <div className="mb-4 flex items-center gap-2">
-                <Shield className="h-4 w-4 text-[#9A7734]" />
-                <h2 className="font-serif text-2xl font-semibold text-[#0B1B32]">5. Add-Ons, Buffer &amp; Savings Goal</h2>
+                <Shield className="h-4 w-4 text-[#02a8fc]" />
+                <h2 className="font-serif text-2xl font-semibold text-[#0A2E6D]">5. Add-Ons, Buffer &amp; Savings Goal</h2>
               </div>
 
               <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
@@ -721,13 +721,13 @@ export function BudgetPlannerPage() {
                         }
                         className={`flex items-center gap-3 rounded-xl border px-3.5 py-3 text-left text-xs font-semibold transition cursor-pointer ${
                           checked
-                            ? "border-[#C8A45D] bg-[#C8A45D]/12 text-[#0B1B32]"
-                            : "border-[#E6DFD2] bg-[#FAF8F4] text-[#5A6577]"
+                            ? "border-[#02a8fc] bg-[#02a8fc]/12 text-white"
+                            : "border-[#D2E7FA] bg-[#FFFFFF] text-[#2D4A6F]"
                         }`}
                       >
                         <span
                           className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-md border ${
-                            checked ? "border-[#0B1B32] bg-[#0B1B32] text-[#C8A45D]" : "border-[#C9BFA9] bg-white"
+                            checked ? "border-[#0A2E6D] bg-[#0A2E6D] text-[#02a8fc]" : "border-[#C9BFA9] bg-white"
                           }`}
                         >
                           {checked && <Check className="h-3.5 w-3.5" />}
@@ -741,7 +741,7 @@ export function BudgetPlannerPage() {
               <div className="mt-5">
                 <div className="mb-1.5 flex items-center justify-between">
                   <label className={lblCls}>Shopping &amp; Contingency Buffer</label>
-                  <span className="text-sm font-bold text-[#0B1B32]">{input.bufferPercent}%</span>
+                  <span className="text-sm font-bold text-[#0A2E6D]">{input.bufferPercent}%</span>
                 </div>
                 <input
                   type="range"
@@ -749,11 +749,11 @@ export function BudgetPlannerPage() {
                   max={25}
                   value={input.bufferPercent}
                   onChange={(e) => setInput((p) => ({ ...p, bufferPercent: Number(e.target.value) }))}
-                  className="h-2 w-full cursor-pointer appearance-none rounded-lg bg-[#E6DFD2] accent-[#0B1B32]"
+                  className="h-2 w-full cursor-pointer appearance-none rounded-lg bg-[#D2E7FA] accent-[#0A2E6D]"
                 />
               </div>
 
-              <div className="mt-5 grid grid-cols-1 gap-4 border-t border-[#EFEAE0] pt-5 sm:grid-cols-2">
+              <div className="mt-5 grid grid-cols-1 gap-4 border-t border-[#E3F1FC] pt-5 sm:grid-cols-2">
                 <div>
                   <label className={`${lblCls} flex items-center gap-1.5`}>
                     <Wallet className="h-3 w-3" /> Target Max Budget (₹ INR)
@@ -792,7 +792,7 @@ export function BudgetPlannerPage() {
           <aside className="lg:col-span-5">
             <div className="sticky top-24 space-y-5">
               {/* Total Budget Card */}
-              <div className="overflow-hidden rounded-3xl bg-[#0B1B32] p-6 text-[#FAF8F4] shadow-2xl">
+              <div className="overflow-hidden rounded-3xl bg-[#0A2E6D] p-6 text-[#FFFFFF] shadow-2xl">
                 <div className="flex items-start justify-between gap-2">
                   <div>
                     <p className="eyebrow-light">Estimated Total Budget</p>
@@ -800,30 +800,30 @@ export function BudgetPlannerPage() {
                       {formatMoney(estimate.expectedTotal, currency)}
                     </p>
                   </div>
-                  <span className="rounded-full border border-[#C8A45D]/40 bg-[#C8A45D]/15 px-3 py-1 text-[0.65rem] font-bold uppercase tracking-wider text-[#C8A45D]">
+                  <span className="rounded-full border border-[#02a8fc]/40 bg-[#02a8fc]/15 px-3 py-1 text-[0.65rem] font-bold uppercase tracking-wider text-[#02a8fc]">
                     {input.days}D / {estimate.nights}N
                   </span>
                 </div>
 
                 {/* Range bar */}
                 <div className="mt-4 rounded-2xl bg-white/8 p-3.5 text-xs">
-                  <div className="flex justify-between text-[#FAF8F4]/75">
+                  <div className="flex justify-between text-[#FFFFFF]/75">
                     <span>Low: {formatMoney(estimate.lowTotal, currency)}</span>
                     <span>Comfort: {formatMoney(estimate.highTotal, currency)}</span>
                   </div>
                   <div className="relative mt-2 h-2 overflow-hidden rounded-full bg-white/15">
-                    <div className="h-full w-full bg-gradient-to-r from-emerald-400/70 via-[#C8A45D] to-amber-400/80" />
+                    <div className="h-full w-full bg-gradient-to-r from-emerald-400/70 via-[#02a8fc] to-amber-400/80" />
                     <div className="absolute left-1/2 top-0 h-full w-1 -translate-x-1/2 bg-white shadow" />
                   </div>
                 </div>
 
                 <div className="mt-4 grid grid-cols-2 gap-3 text-center">
                   <div className="rounded-2xl bg-white/8 p-3">
-                    <p className="text-[0.64rem] font-bold uppercase tracking-wider text-[#C8A45D]">Per Person</p>
+                    <p className="text-[0.64rem] font-bold uppercase tracking-wider text-[#02a8fc]">Per Person</p>
                     <p className="mt-0.5 text-lg font-bold">{formatMoney(estimate.perPerson, currency)}</p>
                   </div>
                   <div className="rounded-2xl bg-white/8 p-3">
-                    <p className="text-[0.64rem] font-bold uppercase tracking-wider text-[#C8A45D]">Per Day (Group)</p>
+                    <p className="text-[0.64rem] font-bold uppercase tracking-wider text-[#02a8fc]">Per Day (Group)</p>
                     <p className="mt-0.5 text-lg font-bold">{formatMoney(estimate.perDay, currency)}</p>
                   </div>
                 </div>
@@ -857,11 +857,11 @@ export function BudgetPlannerPage() {
 
                 {/* Savings Goal */}
                 {estimate.savings && (
-                  <div className="mt-4 flex items-center justify-between rounded-2xl border border-[#C8A45D]/40 bg-[#C8A45D]/12 px-4 py-3">
+                  <div className="mt-4 flex items-center justify-between rounded-2xl border border-[#02a8fc]/40 bg-[#02a8fc]/12 px-4 py-3">
                     <div className="flex items-center gap-2.5">
-                      <PiggyBank className="h-5 w-5 text-[#C8A45D]" />
+                      <PiggyBank className="h-5 w-5 text-[#02a8fc]" />
                       <div>
-                        <p className="text-[0.65rem] font-bold uppercase tracking-wider text-[#C8A45D]">
+                        <p className="text-[0.65rem] font-bold uppercase tracking-wider text-[#02a8fc]">
                           Monthly Savings Goal ({estimate.savings.monthsRemaining} mo left)
                         </p>
                         <p className="text-base font-bold text-white">
@@ -910,14 +910,14 @@ export function BudgetPlannerPage() {
                     <button
                       type="button"
                       onClick={handleSavePlan}
-                      className="inline-flex items-center justify-center gap-1.5 rounded-full border border-white/15 px-3 py-2 text-[0.72rem] font-semibold text-[#FAF8F4]/85 hover:border-[#C8A45D] hover:text-[#C8A45D] cursor-pointer"
+                      className="inline-flex items-center justify-center gap-1.5 rounded-full border border-white/15 px-3 py-2 text-[0.72rem] font-semibold text-[#FFFFFF]/85 hover:border-[#02a8fc] hover:text-[#02a8fc] cursor-pointer"
                     >
                       <Bookmark className="h-3.5 w-3.5" /> Save Locally
                     </button>
                     <button
                       type="button"
                       onClick={handleCopyLink}
-                      className="inline-flex items-center justify-center gap-1.5 rounded-full border border-white/15 px-3 py-2 text-[0.72rem] font-semibold text-[#FAF8F4]/85 hover:border-[#C8A45D] hover:text-[#C8A45D] cursor-pointer"
+                      className="inline-flex items-center justify-center gap-1.5 rounded-full border border-white/15 px-3 py-2 text-[0.72rem] font-semibold text-[#FFFFFF]/85 hover:border-[#02a8fc] hover:text-[#02a8fc] cursor-pointer"
                     >
                       <Link2 className="h-3.5 w-3.5" /> Copy Share Link
                     </button>
@@ -926,15 +926,15 @@ export function BudgetPlannerPage() {
 
                 {/* Inline Send to Come On Holidays Form */}
                 {showSendForm && (
-                  <div className="mt-4 rounded-2xl border border-white/15 bg-[#13294B] p-4">
+                  <div className="mt-4 rounded-2xl border border-white/15 bg-[#0E3982] p-4">
                     {leadSent ? (
                       <div className="py-2 text-center text-xs text-emerald-200">
-                        <CheckCircle2 className="mx-auto mb-1.5 h-6 w-6 text-[#C8A45D]" />
+                        <CheckCircle2 className="mx-auto mb-1.5 h-6 w-6 text-[#02a8fc]" />
                         Saved! Our Latur team received your itemized budget estimate and will contact you shortly.
                       </div>
                     ) : (
                       <form onSubmit={handleSendBudgetEnquiry} className="space-y-2.5">
-                        <p className="text-[0.7rem] font-bold uppercase tracking-wider text-[#C8A45D]">
+                        <p className="text-[0.7rem] font-bold uppercase tracking-wider text-[#02a8fc]">
                           Request Official Quote For This Plan
                         </p>
                         {leadError && <p className="text-[0.7rem] text-rose-300">{leadError}</p>}
@@ -943,7 +943,7 @@ export function BudgetPlannerPage() {
                           placeholder="Full Name *"
                           value={leadName}
                           onChange={(e) => setLeadName(e.target.value)}
-                          className="w-full rounded-xl border border-white/20 bg-white/10 px-3 py-2 text-xs text-white placeholder-white/50 focus:border-[#C8A45D] focus:outline-none"
+                          className="w-full rounded-xl border border-white/20 bg-white/10 px-3 py-2 text-xs text-white placeholder-white/50 focus:border-[#02a8fc] focus:outline-none"
                         />
                         <input
                           required
@@ -951,14 +951,14 @@ export function BudgetPlannerPage() {
                           placeholder="Phone / WhatsApp (+91...) *"
                           value={leadPhone}
                           onChange={(e) => setLeadPhone(e.target.value)}
-                          className="w-full rounded-xl border border-white/20 bg-white/10 px-3 py-2 text-xs text-white placeholder-white/50 focus:border-[#C8A45D] focus:outline-none"
+                          className="w-full rounded-xl border border-white/20 bg-white/10 px-3 py-2 text-xs text-white placeholder-white/50 focus:border-[#02a8fc] focus:outline-none"
                         />
                         <input
                           type="email"
                           placeholder="Email (optional)"
                           value={leadEmail}
                           onChange={(e) => setLeadEmail(e.target.value)}
-                          className="w-full rounded-xl border border-white/20 bg-white/10 px-3 py-2 text-xs text-white placeholder-white/50 focus:border-[#C8A45D] focus:outline-none"
+                          className="w-full rounded-xl border border-white/20 bg-white/10 px-3 py-2 text-xs text-white placeholder-white/50 focus:border-[#02a8fc] focus:outline-none"
                         />
                         <button type="submit" disabled={sendingLead} className="btn-gold w-full py-2.5 text-xs">
                           {sendingLead && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
@@ -971,8 +971,8 @@ export function BudgetPlannerPage() {
               </div>
 
               {/* Donut Chart Breakdown */}
-              <div className="rounded-3xl border border-[#E6DFD2] bg-white p-6 shadow-sm">
-                <h3 className="font-serif text-2xl font-semibold text-[#0B1B32]">Cost Breakdown</h3>
+              <div className="rounded-3xl border border-[#D2E7FA] bg-white p-6 shadow-sm">
+                <h3 className="font-serif text-2xl font-semibold text-[#0A2E6D]">Cost Breakdown</h3>
                 <div className="mt-4">
                   <DonutChart
                     items={estimate.breakdown}
@@ -984,34 +984,34 @@ export function BudgetPlannerPage() {
                   {estimate.breakdown.map((item) => (
                     <div key={item.key}>
                       <div className="flex items-center justify-between text-xs">
-                        <span className="flex items-center gap-2 font-medium text-[#1C2431]">
+                        <span className="flex items-center gap-2 font-medium text-[#000000]">
                           <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: item.color }} />
                           {item.label}
                         </span>
-                        <span className="font-bold text-[#0B1B32]">
-                          {formatMoney(item.amount, currency)} <span className="font-normal text-[#5A6577]">({item.percent}%)</span>
+                        <span className="font-bold text-[#0A2E6D]">
+                          {formatMoney(item.amount, currency)} <span className="font-normal text-[#2D4A6F]">({item.percent}%)</span>
                         </span>
                       </div>
-                      <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-[#EFEAE0]">
+                      <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-[#E3F1FC]">
                         <div className="h-full rounded-full transition-all duration-500" style={{ width: `${item.percent}%`, backgroundColor: item.color }} />
                       </div>
                     </div>
                   ))}
                 </div>
-                <p className="mt-4 text-[0.68rem] text-[#5A6577]">
+                <p className="mt-4 text-[0.68rem] text-[#2D4A6F]">
                   Includes approx. 5% tax planning buffer &amp; {input.bufferPercent}% contingency. Currency conversions (if USD/EUR selected) are approximate reference rates.
                 </p>
               </div>
 
               {/* Optimization Tips */}
-              <div className="rounded-3xl border border-[#E6DFD2] bg-[#F2EDE3]/70 p-6">
-                <h3 className="flex items-center gap-2 font-serif text-xl font-semibold text-[#0B1B32]">
-                  <Lightbulb className="h-4 w-4 text-[#9A7734]" /> Smart Optimization Tips
+              <div className="rounded-3xl border border-[#D2E7FA] bg-[#F0F7FE]/70 p-6">
+                <h3 className="flex items-center gap-2 font-serif text-xl font-semibold text-[#0A2E6D]">
+                  <Lightbulb className="h-4 w-4 text-[#02a8fc]" /> Smart Optimization Tips
                 </h3>
-                <ul className="mt-3 space-y-2 text-xs leading-relaxed text-[#5A6577]">
+                <ul className="mt-3 space-y-2 text-xs leading-relaxed text-[#2D4A6F]">
                   {estimate.tips.map((tip, i) => (
                     <li key={i} className="flex items-start gap-2">
-                      <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#C8A45D]" />
+                      <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#02a8fc]" />
                       {tip}
                     </li>
                   ))}
@@ -1022,15 +1022,15 @@ export function BudgetPlannerPage() {
         </div>
 
         {/* Tier Comparison Matrix */}
-        <section className="mt-12 rounded-3xl border border-[#E6DFD2] bg-white p-6 shadow-sm sm:p-8">
+        <section className="mt-12 rounded-3xl border border-[#D2E7FA] bg-white p-6 shadow-sm sm:p-8">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <p className="eyebrow">Compare Comfort Levels</p>
-              <h2 className="mt-1 font-serif text-3xl font-semibold text-[#0B1B32]">
+              <h2 className="mt-1 font-serif text-3xl font-semibold text-[#0A2E6D]">
                 Side-by-Side Tier Comparison for {input.destination}
               </h2>
             </div>
-            <Link to={`/tours?q=${encodeURIComponent(input.destination)}`} className="text-xs font-semibold text-[#9A7734] hover:underline">
+            <Link to={`/tours?q=${encodeURIComponent(input.destination)}`} className="text-xs font-semibold text-[#02a8fc] hover:underline">
               Browse Matching Tour Packages →
             </Link>
           </div>
@@ -1045,22 +1045,22 @@ export function BudgetPlannerPage() {
                   onClick={() => setInput((p) => ({ ...p, tier: tc.tier }))}
                   className={`rounded-2xl border p-5 text-left transition cursor-pointer ${
                     active
-                      ? "border-[#C8A45D] bg-[#0B1B32] text-[#FAF8F4] shadow-lg"
-                      : "border-[#E6DFD2] bg-[#FAF8F4] text-[#0B1B32] hover:border-[#C8A45D]"
+                      ? "border-[#02a8fc] bg-[#0A2E6D] text-[#FFFFFF] shadow-lg"
+                      : "border-[#D2E7FA] bg-[#FFFFFF] text-[#0A2E6D] hover:border-[#02a8fc]"
                   }`}
                 >
                   <div className="flex items-center justify-between">
-                    <span className={`text-xs font-bold uppercase tracking-wider ${active ? "text-[#C8A45D]" : "text-[#9A7734]"}`}>
+                    <span className={`text-xs font-bold uppercase tracking-wider ${active ? "text-[#02a8fc]" : "text-[#02a8fc]"}`}>
                       {tc.label}
                     </span>
                     {active && (
-                      <span className="rounded-full bg-[#C8A45D] px-2.5 py-0.5 text-[0.62rem] font-bold text-[#0B1B32]">
+                      <span className="rounded-full bg-[#02a8fc] px-2.5 py-0.5 text-[0.62rem] font-bold text-white">
                         SELECTED
                       </span>
                     )}
                   </div>
                   <p className="mt-2 font-serif text-3xl font-semibold">{formatMoney(tc.total, currency)}</p>
-                  <p className={`mt-1 text-xs ${active ? "text-[#FAF8F4]/75" : "text-[#5A6577]"}`}>
+                  <p className={`mt-1 text-xs ${active ? "text-[#FFFFFF]/75" : "text-[#2D4A6F]"}`}>
                     {formatMoney(tc.perPerson, currency)} per person · {tc.subtitle}
                   </p>
                 </button>
@@ -1071,20 +1071,20 @@ export function BudgetPlannerPage() {
 
         {/* Saved Budget Plans Comparison */}
         {savedPlans.length > 0 && (
-          <section className="mt-8 rounded-3xl border border-[#E6DFD2] bg-white p-6 shadow-sm sm:p-8">
+          <section className="mt-8 rounded-3xl border border-[#D2E7FA] bg-white p-6 shadow-sm sm:p-8">
             <div className="flex items-center gap-2">
-              <BookmarkCheck className="h-5 w-5 text-[#9A7734]" />
-              <h2 className="font-serif text-3xl font-semibold text-[#0B1B32]">Your Saved Budget Plans</h2>
+              <BookmarkCheck className="h-5 w-5 text-[#02a8fc]" />
+              <h2 className="font-serif text-3xl font-semibold text-[#0A2E6D]">Your Saved Budget Plans</h2>
             </div>
-            <p className="mt-1 text-xs text-[#5A6577]">Stored privately in your browser so you can revisit and compare destinations anytime.</p>
+            <p className="mt-1 text-xs text-[#2D4A6F]">Stored privately in your browser so you can revisit and compare destinations anytime.</p>
 
             <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {savedPlans.map((sp) => (
-                <div key={sp.id} className="rounded-2xl border border-[#E6DFD2] bg-[#FAF8F4] p-4">
+                <div key={sp.id} className="rounded-2xl border border-[#D2E7FA] bg-[#FFFFFF] p-4">
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0">
-                      <p className="truncate font-serif text-xl font-semibold text-[#0B1B32]">{sp.input.planName}</p>
-                      <p className="text-[0.7rem] text-[#5A6577]">
+                      <p className="truncate font-serif text-xl font-semibold text-[#0A2E6D]">{sp.input.planName}</p>
+                      <p className="text-[0.7rem] text-[#2D4A6F]">
                         {sp.input.destination} · {sp.input.days}D · {sp.input.tier} · Saved {sp.savedAt}
                       </p>
                     </div>
@@ -1097,9 +1097,9 @@ export function BudgetPlannerPage() {
                       <Trash2 className="h-3.5 w-3.5" />
                     </button>
                   </div>
-                  <p className="mt-3 text-lg font-bold text-[#0B1B32]">
+                  <p className="mt-3 text-lg font-bold text-[#0A2E6D]">
                     {formatMoney(sp.expectedTotal, currency)}{" "}
-                    <span className="text-xs font-normal text-[#5A6577]">({formatMoney(sp.perPerson, currency)}/person)</span>
+                    <span className="text-xs font-normal text-[#2D4A6F]">({formatMoney(sp.perPerson, currency)}/person)</span>
                   </p>
                   <button
                     type="button"
@@ -1108,7 +1108,7 @@ export function BudgetPlannerPage() {
                       window.scrollTo({ top: 0, behavior: "smooth" });
                       showToast(`Loaded "${sp.input.planName}".`);
                     }}
-                    className="mt-3 w-full rounded-full border border-[#0B1B32] py-1.5 text-xs font-semibold text-[#0B1B32] transition hover:bg-[#0B1B32] hover:text-white cursor-pointer"
+                    className="mt-3 w-full rounded-full border border-[#0A2E6D] py-1.5 text-xs font-semibold text-[#0A2E6D] transition hover:bg-[#0A2E6D] hover:text-white cursor-pointer"
                   >
                     Load Into Planner
                   </button>

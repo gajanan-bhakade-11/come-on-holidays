@@ -19,7 +19,7 @@ export interface HeroBeacon {
 const LATUR_HUB: [number, number] = [76.56, 18.4];
 
 export const HERO_BEACONS: HeroBeacon[] = [
-  { id: "latur", name: "Latur HQ", country: "India", coords: LATUR_HUB, to: "/contact", color: "#FF9B54" },
+  { id: "latur", name: "Latur HQ", country: "India", coords: LATUR_HUB, to: "/contact", color: "#fc0202" },
   { id: "kashmir", name: "Kashmir", country: "India", coords: [74.79, 34.08], to: "/destinations/kashmir" },
   { id: "goa", name: "Goa", country: "India", coords: [73.83, 15.49], to: "/destinations/goa" },
   { id: "dubai", name: "Dubai", country: "UAE", coords: [55.27, 25.2], to: "/destinations/dubai" },
@@ -131,10 +131,10 @@ export function HeroGlobe3D({ onSelectBeacon, focusCoords }: HeroGlobe3DProps) {
 
     // Cinematic lighting
     scene.add(new THREE.AmbientLight(0x9ec0f0, 0.72));
-    const sunKey = new THREE.DirectionalLight(0xffe1a6, 1.55);
+    const sunKey = new THREE.DirectionalLight(0x87ceeb, 1.55);
     sunKey.position.set(6, 3.6, 5);
     scene.add(sunKey);
-    const sunsetRim = new THREE.DirectionalLight(0xff9b54, 0.85);
+    const sunsetRim = new THREE.DirectionalLight(0xfc0202, 0.85);
     sunsetRim.position.set(-5.5, 1.5, -3.5);
     scene.add(sunsetRim);
     const oceanFill = new THREE.DirectionalLight(0x3f82c4, 0.65);
@@ -156,11 +156,11 @@ export function HeroGlobe3D({ onSelectBeacon, focusCoords }: HeroGlobe3DProps) {
 
     if (ectx) {
       const ocean = ectx.createLinearGradient(0, 0, 0, TEX_H);
-      ocean.addColorStop(0, "#051428");
+      ocean.addColorStop(0, "#061C42");
       ocean.addColorStop(0.28, "#0A2342");
-      ocean.addColorStop(0.5, "#0E3159");
+      ocean.addColorStop(0.5, "#0E3982");
       ocean.addColorStop(0.72, "#0A2342");
-      ocean.addColorStop(1, "#040F1F");
+      ocean.addColorStop(1, "#061C42");
       ectx.fillStyle = ocean;
       ectx.fillRect(0, 0, TEX_W, TEX_H);
 
@@ -170,7 +170,7 @@ export function HeroGlobe3D({ onSelectBeacon, focusCoords }: HeroGlobe3DProps) {
       // Graticule grid
       ectx.beginPath();
       path(geoGraticule10());
-      ectx.strokeStyle = "rgba(245, 185, 76, 0.09)";
+      ectx.strokeStyle = "rgba(2,168,252, 0.09)";
       ectx.lineWidth = isMobile ? 0.6 : 0.9;
       ectx.stroke();
 
@@ -182,7 +182,7 @@ export function HeroGlobe3D({ onSelectBeacon, focusCoords }: HeroGlobe3DProps) {
         const isIndia = idStr === "356";
         ectx.fillStyle = isIndia ? "#284B7A" : "#153257";
         ectx.fill();
-        ectx.strokeStyle = isIndia ? "rgba(245, 185, 76, 0.9)" : "rgba(245, 185, 76, 0.32)";
+        ectx.strokeStyle = isIndia ? "rgba(2,168,252, 0.9)" : "rgba(2,168,252, 0.32)";
         ectx.lineWidth = isIndia ? 2.1 : 1.05;
         ectx.stroke();
       }
@@ -201,9 +201,9 @@ export function HeroGlobe3D({ onSelectBeacon, focusCoords }: HeroGlobe3DProps) {
           if (!pt) continue;
           const r = (isMobile ? 1.1 : 1.8) + rand() * (isMobile ? 1.6 : 2.6);
           const g = ectx.createRadialGradient(pt[0], pt[1], 0, pt[0], pt[1], r * 2.4);
-          g.addColorStop(0, "rgba(255, 224, 150, 0.95)");
-          g.addColorStop(0.45, "rgba(245, 185, 76, 0.42)");
-          g.addColorStop(1, "rgba(255, 155, 84, 0)");
+          g.addColorStop(0, "rgba(135,206,235, 0.95)");
+          g.addColorStop(0.45, "rgba(2,168,252, 0.42)");
+          g.addColorStop(1, "rgba(252,2,2, 0)");
           ectx.fillStyle = g;
           ectx.beginPath();
           ectx.arc(pt[0], pt[1], r * 2.4, 0, Math.PI * 2);
@@ -219,9 +219,9 @@ export function HeroGlobe3D({ onSelectBeacon, focusCoords }: HeroGlobe3DProps) {
     const earthGeo = new THREE.SphereGeometry(GLOBE_R, isMobile ? 48 : 72, isMobile ? 36 : 52);
     const earthMat = new THREE.MeshPhongMaterial({
       map: earthTex,
-      specular: new THREE.Color(0x3a6fa8),
+      specular: new THREE.Color(0x02a8fc),
       shininess: 22,
-      emissive: new THREE.Color(0x040d1b),
+      emissive: new THREE.Color(0x0a2e6d),
       emissiveIntensity: 0.45,
     });
     const earthMesh = new THREE.Mesh(earthGeo, earthMat);
@@ -277,8 +277,8 @@ export function HeroGlobe3D({ onSelectBeacon, focusCoords }: HeroGlobe3DProps) {
         varying vec3 vNormal;
         void main() {
           float fresnel = pow(0.66 - dot(vNormal, vec3(0.0, 0.0, 1.0)), 3.0);
-          vec3 blueRim = vec3(0.28, 0.62, 0.98);
-          vec3 goldRim = vec3(0.96, 0.72, 0.30);
+          vec3 blueRim = vec3(0.01, 0.66, 0.99);
+          vec3 goldRim = vec3(0.53, 0.81, 0.92);
           float mixVal = smoothstep(-0.3, 0.85, vNormal.x + vNormal.y * 0.4);
           vec3 color = mix(blueRim, goldRim, mixVal * 0.75);
           gl_FragColor = vec4(color, 1.0) * fresnel * 0.9;
@@ -295,7 +295,7 @@ export function HeroGlobe3D({ onSelectBeacon, focusCoords }: HeroGlobe3DProps) {
     const orbitGroup = new THREE.Group();
     const orbitRing1 = new THREE.Mesh(
       new THREE.TorusGeometry(GLOBE_R * 1.24, 0.0042, 8, 128),
-      new THREE.MeshBasicMaterial({ color: 0xf5b94c, transparent: true, opacity: 0.32 })
+      new THREE.MeshBasicMaterial({ color: 0x02a8fc, transparent: true, opacity: 0.32 })
     );
     orbitRing1.rotation.x = Math.PI * 0.42;
     orbitRing1.rotation.y = Math.PI * 0.12;
@@ -303,7 +303,7 @@ export function HeroGlobe3D({ onSelectBeacon, focusCoords }: HeroGlobe3DProps) {
 
     const orbitRing2 = new THREE.Mesh(
       new THREE.TorusGeometry(GLOBE_R * 1.36, 0.003, 8, 128),
-      new THREE.MeshBasicMaterial({ color: 0xff9b54, transparent: true, opacity: 0.22 })
+      new THREE.MeshBasicMaterial({ color: 0xfc0202, transparent: true, opacity: 0.22 })
     );
     orbitRing2.rotation.x = Math.PI * 0.62;
     orbitRing2.rotation.y = -Math.PI * 0.18;
@@ -312,7 +312,7 @@ export function HeroGlobe3D({ onSelectBeacon, focusCoords }: HeroGlobe3DProps) {
 
     // Subtle orbiting satellite spark on ring 1
     const satGeo = new THREE.SphereGeometry(0.028, 12, 12);
-    const satMat = new THREE.MeshBasicMaterial({ color: 0xffe4a0 });
+    const satMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
     const satMesh = new THREE.Mesh(satGeo, satMat);
     orbitRing1.add(satMesh);
 
@@ -329,7 +329,7 @@ export function HeroGlobe3D({ onSelectBeacon, focusCoords }: HeroGlobe3DProps) {
       starPos[i * 3 + 2] = r * Math.sin(ph) * Math.sin(th);
     }
     starGeo.setAttribute("position", new THREE.BufferAttribute(starPos, 3));
-    const starMat = new THREE.PointsMaterial({ color: 0xf5dfb0, size: 0.036, transparent: true, opacity: 0.6 });
+    const starMat = new THREE.PointsMaterial({ color: 0x87ceeb, size: 0.036, transparent: true, opacity: 0.6 });
     scene.add(new THREE.Points(starGeo, starMat));
 
     // 6. Curved Great-Circle Flight Arcs from Latur HQ + Animated Pulses
@@ -347,7 +347,7 @@ export function HeroGlobe3D({ onSelectBeacon, focusCoords }: HeroGlobe3DProps) {
       const points = curve.getPoints(44);
       const lineGeo = new THREE.BufferGeometry().setFromPoints(points);
       const lineMat = new THREE.LineBasicMaterial({
-        color: idx % 3 === 0 ? 0xff9b54 : 0xf5b94c,
+        color: idx % 3 === 0 ? 0xfc0202 : 0x02a8fc,
         transparent: true,
         opacity: 0.42,
       });
@@ -356,7 +356,7 @@ export function HeroGlobe3D({ onSelectBeacon, focusCoords }: HeroGlobe3DProps) {
       // Traveling light pulse along arc
       const pulseMesh = new THREE.Mesh(
         new THREE.SphereGeometry(0.02, 8, 8),
-        new THREE.MeshBasicMaterial({ color: 0xfff3c9 })
+        new THREE.MeshBasicMaterial({ color: 0xffffff })
       );
       globeGroup.add(pulseMesh);
       arcPulses.push({ curve, mesh: pulseMesh, speed: 0.22 + (idx % 4) * 0.045, offset: (idx * 0.17) % 1 });
@@ -374,7 +374,7 @@ export function HeroGlobe3D({ onSelectBeacon, focusCoords }: HeroGlobe3DProps) {
       markerGroup.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), normal);
 
       const isHub = b.id === "latur";
-      const colorHex = isHub ? 0xff9b54 : 0xf5b94c;
+      const colorHex = isHub ? 0xfc0202 : 0x02a8fc;
 
       // Glowing core dot
       const dot = new THREE.Mesh(
@@ -544,11 +544,11 @@ export function HeroGlobe3D({ onSelectBeacon, focusCoords }: HeroGlobe3DProps) {
 
   if (webglError) {
     return (
-      <div className="relative mx-auto flex aspect-square max-w-[440px] items-center justify-center rounded-full border border-[#F5B94C]/35 bg-[radial-gradient(circle_at_35%_35%,#133A6D_0%,#071B35_72%)] shadow-[0_0_80px_rgba(245,185,76,0.25)]">
+      <div className="relative mx-auto flex aspect-square max-w-[440px] items-center justify-center rounded-full border border-[#02a8fc]/35 bg-[radial-gradient(circle_at_35%_35%,#0E3982_0%,#0A2E6D_72%)] shadow-[0_0_80px_rgba(2,168,252,0.25)]">
         <div className="text-center">
-          <Globe2 className="mx-auto h-20 w-20 text-[#F5B94C]" />
+          <Globe2 className="mx-auto h-20 w-20 text-[#02a8fc]" />
           <p className="mt-3 font-serif text-2xl text-white">Global Journeys</p>
-          <p className="mt-1 text-xs uppercase tracking-[0.2em] text-[#F5B94C]">23+ Curated Destinations</p>
+          <p className="mt-1 text-xs uppercase tracking-[0.2em] text-[#02a8fc]">23+ Curated Destinations</p>
         </div>
       </div>
     );
@@ -558,7 +558,7 @@ export function HeroGlobe3D({ onSelectBeacon, focusCoords }: HeroGlobe3DProps) {
     <div className="relative h-[340px] w-full sm:h-[460px] lg:h-[560px]">
       {!ready && (
         <div className="absolute inset-0 flex items-center justify-center">
-          <div className="h-12 w-12 animate-spin rounded-full border-2 border-[#F5B94C] border-t-transparent" />
+          <div className="h-12 w-12 animate-spin rounded-full border-2 border-[#02a8fc] border-t-transparent" />
         </div>
       )}
       <div ref={containerRef} className="h-full w-full cursor-grab active:cursor-grabbing" />
@@ -566,10 +566,10 @@ export function HeroGlobe3D({ onSelectBeacon, focusCoords }: HeroGlobe3DProps) {
       {tooltip && (
         <div
           style={{ left: Math.min(tooltip.x + 14, 340), top: Math.max(tooltip.y - 52, 10) }}
-          className="pointer-events-none absolute z-30 rounded-xl border border-[#F5B94C]/55 bg-[#071B35]/94 px-3.5 py-2 shadow-2xl backdrop-blur-md"
+          className="pointer-events-none absolute z-30 rounded-xl border border-[#02a8fc]/55 bg-[#0A2E6D]/94 px-3.5 py-2 shadow-2xl backdrop-blur-md"
         >
           <p className="font-serif text-base font-semibold leading-none text-white">{tooltip.beacon.name}</p>
-          <p className="mt-1 text-[0.62rem] font-bold uppercase tracking-[0.16em] text-[#F5B94C]">
+          <p className="mt-1 text-[0.62rem] font-bold uppercase tracking-[0.16em] text-[#02a8fc]">
             {tooltip.beacon.country} · Explore →
           </p>
         </div>

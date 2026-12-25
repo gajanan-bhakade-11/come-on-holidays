@@ -50,7 +50,7 @@ function renderFormattedText(text: string, onNavigate: () => void) {
         {parts.map((part, pi) => {
           if (part.startsWith("**") && part.endsWith("**")) {
             return (
-              <strong key={pi} className="font-semibold text-[#0B1B32]">
+              <strong key={pi} className="font-semibold text-[#0A2E6D]">
                 {part.slice(2, -2)}
               </strong>
             );
@@ -64,7 +64,7 @@ function renderFormattedText(text: string, onNavigate: () => void) {
                 key={pi}
                 to={part}
                 onClick={onNavigate}
-                className="font-semibold text-[#9A7734] underline decoration-[#C8A45D]/60 underline-offset-2 hover:text-[#0B1B32]"
+                className="font-semibold text-[#02a8fc] underline decoration-[#02a8fc]/60 underline-offset-2 hover:text-[#0A2E6D]"
               >
                 {part}
               </Link>
@@ -378,7 +378,7 @@ export function TravelAssistant() {
             className={`group fixed z-50 ${launcherPos}`}
           >
             {/* Hover Tooltip */}
-            <div className="pointer-events-none absolute right-[calc(100%+12px)] top-1/2 hidden -translate-y-1/2 whitespace-nowrap rounded-full border border-[#C8A45D]/40 bg-[#0B1B32] px-3.5 py-1.5 text-[0.72rem] font-semibold text-[#FAF8F4] opacity-0 shadow-lg transition-opacity duration-200 group-hover:opacity-100 sm:block">
+            <div className="pointer-events-none absolute right-[calc(100%+12px)] top-1/2 hidden -translate-y-1/2 whitespace-nowrap rounded-full border border-[#02a8fc]/40 bg-[#0A2E6D] px-3.5 py-1.5 text-[0.72rem] font-semibold text-[#FFFFFF] opacity-0 shadow-lg transition-opacity duration-200 group-hover:opacity-100 sm:block">
               Ask Our AI Travel Assistant
             </div>
 
@@ -389,13 +389,13 @@ export function TravelAssistant() {
                 setMinimized(false);
               }}
               aria-label="Ask Our AI Travel Assistant"
-              className="relative flex h-14 w-14 items-center justify-center rounded-full border border-[#C8A45D]/60 bg-[#0B1B32] text-[#C8A45D] shadow-[0_14px_34px_-8px_rgba(11,27,50,0.65)] transition hover:scale-105 hover:bg-[#13294B] cursor-pointer"
+              className="relative flex h-14 w-14 items-center justify-center rounded-full border border-[#02a8fc]/60 bg-[#0A2E6D] text-[#02a8fc] shadow-[0_14px_34px_-8px_rgba(10,46,109,0.65)] transition hover:scale-105 hover:bg-[#0E3982] cursor-pointer"
             >
               {/* Subtle pulsing champagne-gold aura */}
-              <span className="pointer-events-none absolute inset-0 rounded-full border-2 border-[#C8A45D]/60 animate-ping opacity-25 motion-reduce:hidden" />
+              <span className="pointer-events-none absolute inset-0 rounded-full border-2 border-[#02a8fc]/60 animate-ping opacity-25 motion-reduce:hidden" />
               <Sparkles className="relative h-6 w-6" />
               {minimized && (
-                <span className="absolute -right-0.5 -top-0.5 h-3.5 w-3.5 rounded-full border-2 border-[#FAF8F4] bg-[#C8A45D]" />
+                <span className="absolute -right-0.5 -top-0.5 h-3.5 w-3.5 rounded-full border-2 border-[#FFFFFF] bg-[#02a8fc]" />
               )}
             </button>
           </motion.div>
@@ -412,19 +412,19 @@ export function TravelAssistant() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 16, scale: 0.96 }}
             transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed bottom-3 right-3 z-[65] flex h-[min(630px,calc(100dvh-1.5rem))] w-[calc(100vw-1.5rem)] max-w-[400px] flex-col overflow-hidden rounded-3xl border border-[#C8A45D]/35 bg-[#FAF8F4] shadow-[0_28px_70px_-18px_rgba(11,27,50,0.45)] sm:bottom-5 sm:right-5"
+            className="fixed bottom-3 right-3 z-[65] flex h-[min(630px,calc(100dvh-1.5rem))] w-[calc(100vw-1.5rem)] max-w-[400px] flex-col overflow-hidden rounded-3xl border border-[#02a8fc]/35 bg-[#FFFFFF] shadow-[0_28px_70px_-18px_rgba(10,46,109,0.45)] sm:bottom-5 sm:right-5"
           >
             {/* Header */}
-            <header className="flex shrink-0 items-center justify-between gap-3 bg-[#0B1B32] px-4 py-3.5 text-[#FAF8F4]">
+            <header className="flex shrink-0 items-center justify-between gap-3 bg-[#0A2E6D] px-4 py-3.5 text-[#FFFFFF]">
               <div className="flex items-center gap-3 min-w-0">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-[#C8A45D]/45 bg-[#C8A45D]/15 text-[#C8A45D]">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-[#02a8fc]/45 bg-[#02a8fc]/15 text-[#02a8fc]">
                   <Sparkles className="h-5 w-5" />
                 </div>
                 <div className="min-w-0">
-                  <h2 className="truncate font-serif text-xl font-semibold leading-tight text-[#FAF8F4]">
+                  <h2 className="truncate font-serif text-xl font-semibold leading-tight text-[#FFFFFF]">
                     Your Travel Assistant
                   </h2>
-                  <p className="truncate text-[0.7rem] text-[#E6D3A7]">
+                  <p className="truncate text-[0.7rem] text-[#87CEEB]">
                     Let&apos;s plan your next adventure.
                   </p>
                 </div>
@@ -434,7 +434,7 @@ export function TravelAssistant() {
                   type="button"
                   onClick={() => setMinimized(true)}
                   aria-label="Minimize chat"
-                  className="rounded-full p-2 text-[#FAF8F4]/75 transition hover:bg-white/10 hover:text-white cursor-pointer"
+                  className="rounded-full p-2 text-[#FFFFFF]/75 transition hover:bg-white/10 hover:text-white cursor-pointer"
                 >
                   <Minus className="h-4 w-4" />
                 </button>
@@ -442,14 +442,14 @@ export function TravelAssistant() {
                   type="button"
                   onClick={() => setOpen(false)}
                   aria-label="Close chat"
-                  className="rounded-full p-2 text-[#FAF8F4]/75 transition hover:bg-white/10 hover:text-white cursor-pointer"
+                  className="rounded-full p-2 text-[#FFFFFF]/75 transition hover:bg-white/10 hover:text-white cursor-pointer"
                 >
                   <X className="h-4 w-4" />
                 </button>
               </div>
             </header>
 
-            <div className="h-[2px] shrink-0 bg-gradient-to-r from-[#0B1B32] via-[#C8A45D] to-[#0B1B32]" />
+            <div className="h-[2px] shrink-0 bg-gradient-to-r from-[#0A2E6D] via-[#02a8fc] to-[#0A2E6D]" />
 
             {/* Honest AI Key Notice when unconfigured */}
             {status && !status.configured && (
@@ -473,12 +473,12 @@ export function TravelAssistant() {
                   <div
                     className={`max-w-[88%] rounded-2xl px-3.5 py-2.5 text-[0.82rem] leading-relaxed shadow-xs ${
                       m.role === "user"
-                        ? "rounded-br-md bg-[#0B1B32] text-[#FAF8F4]"
+                        ? "rounded-br-md bg-[#0A2E6D] text-[#FFFFFF]"
                         : m.kind === "lead_confirmed"
                         ? "rounded-bl-md border border-emerald-200 bg-emerald-50 text-emerald-950"
                         : m.kind === "error"
                         ? "rounded-bl-md border border-amber-200 bg-amber-50 text-amber-950"
-                        : "rounded-bl-md border border-[#E6DFD2] bg-white text-[#1C2431]"
+                        : "rounded-bl-md border border-[#D2E7FA] bg-white text-[#000000]"
                     }`}
                   >
                     {m.kind === "lead_confirmed" && (
@@ -497,16 +497,16 @@ export function TravelAssistant() {
                             key={d.id}
                             to={`/destinations/${d.slug}`}
                             onClick={closeOnNav}
-                            className="inline-flex items-center gap-1 rounded-full border border-[#DED6C6] bg-[#FAF8F4] px-2.5 py-1 text-[0.68rem] font-semibold text-[#0B1B32] hover:border-[#C8A45D]"
+                            className="inline-flex items-center gap-1 rounded-full border border-[#C5E1F8] bg-[#FFFFFF] px-2.5 py-1 text-[0.68rem] font-semibold text-[#0A2E6D] hover:border-[#02a8fc]"
                           >
-                            <MapPin className="h-2.5 w-2.5 text-[#9A7734]" />
+                            <MapPin className="h-2.5 w-2.5 text-[#02a8fc]" />
                             {d.name}
                           </Link>
                         ))}
                         <Link
                           to="/explorer"
                           onClick={closeOnNav}
-                          className="inline-flex items-center gap-1 rounded-full bg-[#0B1B32] px-2.5 py-1 text-[0.68rem] font-semibold text-[#C8A45D]"
+                          className="inline-flex items-center gap-1 rounded-full bg-[#0A2E6D] px-2.5 py-1 text-[0.68rem] font-semibold text-[#02a8fc]"
                         >
                           Open World Map <ArrowUpRight className="h-2.5 w-2.5" />
                         </Link>
@@ -521,16 +521,16 @@ export function TravelAssistant() {
                             key={t.id}
                             to={`/tours/${t.slug}`}
                             onClick={closeOnNav}
-                            className="flex items-center gap-2.5 rounded-xl border border-[#EFEAE0] bg-[#FAF8F4] p-2 transition hover:border-[#C8A45D]"
+                            className="flex items-center gap-2.5 rounded-xl border border-[#E3F1FC] bg-[#FFFFFF] p-2 transition hover:border-[#02a8fc]"
                           >
                             <img src={t.hero_image} alt={t.title} className="h-11 w-14 shrink-0 rounded-lg object-cover" />
                             <div className="min-w-0 flex-1">
-                              <p className="truncate font-serif text-sm font-semibold text-[#0B1B32]">{t.title}</p>
-                              <p className="text-[0.66rem] text-[#5A6577]">
-                                {t.duration_label} · <strong className="text-[#9A7734]">{formatIndianPrice(t.starting_price, t.currency)}</strong>
+                              <p className="truncate font-serif text-sm font-semibold text-[#0A2E6D]">{t.title}</p>
+                              <p className="text-[0.66rem] text-[#2D4A6F]">
+                                {t.duration_label} · <strong className="text-[#02a8fc]">{formatIndianPrice(t.starting_price, t.currency)}</strong>
                               </p>
                             </div>
-                            <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-[#9A7734]" />
+                            <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-[#02a8fc]" />
                           </Link>
                         ))}
                       </div>
@@ -540,7 +540,7 @@ export function TravelAssistant() {
                       <button
                         type="button"
                         onClick={() => setShowLeadForm(true)}
-                        className="mt-2.5 inline-flex items-center gap-1.5 rounded-full border border-[#C8A45D] bg-[#C8A45D]/15 px-3 py-1.5 text-[0.7rem] font-semibold text-[#0B1B32] hover:bg-[#C8A45D] cursor-pointer"
+                        className="mt-2.5 inline-flex items-center gap-1.5 rounded-full border border-[#87CEEB]/55 bg-[#02a8fc]/15 px-3 py-1.5 text-[0.7rem] font-semibold text-white hover:bg-[#02a8fc] cursor-pointer"
                       >
                         <ClipboardList className="h-3 w-3" />
                         Submit Booking Enquiry
@@ -553,7 +553,7 @@ export function TravelAssistant() {
               {/* Quick Actions shown near start */}
               {messages.length <= 2 && !showLeadForm && (
                 <div className="pt-1">
-                  <p className="mb-2 text-[0.64rem] font-bold uppercase tracking-[0.16em] text-[#9A7734]">
+                  <p className="mb-2 text-[0.64rem] font-bold uppercase tracking-[0.16em] text-[#02a8fc]">
                     Quick Actions
                   </p>
                   <div className="flex flex-wrap gap-1.5">
@@ -569,9 +569,9 @@ export function TravelAssistant() {
                         key={qa.id}
                         type="button"
                         onClick={() => handleQuickAction(qa.id)}
-                        className="inline-flex items-center gap-1.5 rounded-full border border-[#DED6C6] bg-white px-3 py-1.5 text-[0.71rem] font-semibold text-[#0B1B32] transition hover:border-[#C8A45D] hover:bg-[#C8A45D]/12 cursor-pointer"
+                        className="inline-flex items-center gap-1.5 rounded-full border border-[#C5E1F8] bg-white px-3 py-1.5 text-[0.71rem] font-semibold text-[#0A2E6D] transition hover:border-[#02a8fc] hover:bg-[#02a8fc]/12 cursor-pointer"
                       >
-                        <qa.icon className="h-3 w-3 text-[#9A7734]" />
+                        <qa.icon className="h-3 w-3 text-[#02a8fc]" />
                         {qa.label}
                       </button>
                     ))}
@@ -583,16 +583,16 @@ export function TravelAssistant() {
               {showLeadForm && (
                 <form
                   onSubmit={handleLeadSubmit}
-                  className="space-y-2.5 rounded-2xl border border-[#C8A45D]/45 bg-white p-4 shadow-sm"
+                  className="space-y-2.5 rounded-2xl border border-[#02a8fc]/45 bg-white p-4 shadow-sm"
                 >
                   <div className="flex items-center justify-between">
-                    <p className="text-xs font-bold uppercase tracking-wider text-[#0B1B32]">
+                    <p className="text-xs font-bold uppercase tracking-wider text-[#0A2E6D]">
                       Submit Booking Enquiry
                     </p>
                     <button
                       type="button"
                       onClick={() => setShowLeadForm(false)}
-                      className="text-xs text-[#5A6577] hover:text-[#0B1B32] cursor-pointer"
+                      className="text-xs text-[#2D4A6F] hover:text-[#0A2E6D] cursor-pointer"
                     >
                       Cancel
                     </button>
@@ -603,7 +603,7 @@ export function TravelAssistant() {
                     placeholder="Full Name *"
                     value={lead.full_name}
                     onChange={(e) => setLead({ ...lead, full_name: e.target.value })}
-                    className="w-full rounded-xl border border-[#DED6C6] px-3 py-2 text-xs focus:border-[#0B1B32] focus:outline-none"
+                    className="w-full rounded-xl border border-[#C5E1F8] px-3 py-2 text-xs focus:border-[#0A2E6D] focus:outline-none"
                   />
                   <div className="grid grid-cols-2 gap-2">
                     <input
@@ -612,13 +612,13 @@ export function TravelAssistant() {
                       placeholder="Mobile / WhatsApp *"
                       value={lead.phone}
                       onChange={(e) => setLead({ ...lead, phone: e.target.value })}
-                      className="w-full rounded-xl border border-[#DED6C6] px-3 py-2 text-xs focus:border-[#0B1B32] focus:outline-none"
+                      className="w-full rounded-xl border border-[#C5E1F8] px-3 py-2 text-xs focus:border-[#0A2E6D] focus:outline-none"
                     />
                     <input
                       placeholder="Departure City"
                       value={lead.departure_city}
                       onChange={(e) => setLead({ ...lead, departure_city: e.target.value })}
-                      className="w-full rounded-xl border border-[#DED6C6] px-3 py-2 text-xs focus:border-[#0B1B32] focus:outline-none"
+                      className="w-full rounded-xl border border-[#C5E1F8] px-3 py-2 text-xs focus:border-[#0A2E6D] focus:outline-none"
                     />
                   </div>
                   <div className="grid grid-cols-2 gap-2">
@@ -627,13 +627,13 @@ export function TravelAssistant() {
                       placeholder="Destination *"
                       value={lead.destination}
                       onChange={(e) => setLead({ ...lead, destination: e.target.value })}
-                      className="w-full rounded-xl border border-[#DED6C6] px-3 py-2 text-xs focus:border-[#0B1B32] focus:outline-none"
+                      className="w-full rounded-xl border border-[#C5E1F8] px-3 py-2 text-xs focus:border-[#0A2E6D] focus:outline-none"
                     />
                     <input
                       type="date"
                       value={lead.travel_date}
                       onChange={(e) => setLead({ ...lead, travel_date: e.target.value })}
-                      className="w-full rounded-xl border border-[#DED6C6] px-3 py-2 text-xs focus:border-[#0B1B32] focus:outline-none"
+                      className="w-full rounded-xl border border-[#C5E1F8] px-3 py-2 text-xs focus:border-[#0A2E6D] focus:outline-none"
                     />
                   </div>
                   <div className="grid grid-cols-2 gap-2">
@@ -644,13 +644,13 @@ export function TravelAssistant() {
                       placeholder="Travellers"
                       value={lead.travellers}
                       onChange={(e) => setLead({ ...lead, travellers: e.target.value })}
-                      className="w-full rounded-xl border border-[#DED6C6] px-3 py-2 text-xs focus:border-[#0B1B32] focus:outline-none"
+                      className="w-full rounded-xl border border-[#C5E1F8] px-3 py-2 text-xs focus:border-[#0A2E6D] focus:outline-none"
                     />
                     <input
                       placeholder="Approx. Budget (₹)"
                       value={lead.budget_preference}
                       onChange={(e) => setLead({ ...lead, budget_preference: e.target.value })}
-                      className="w-full rounded-xl border border-[#DED6C6] px-3 py-2 text-xs focus:border-[#0B1B32] focus:outline-none"
+                      className="w-full rounded-xl border border-[#C5E1F8] px-3 py-2 text-xs focus:border-[#0A2E6D] focus:outline-none"
                     />
                   </div>
                   <textarea
@@ -658,7 +658,7 @@ export function TravelAssistant() {
                     placeholder="Special requirements (Jain meals, hotel tier, etc.)"
                     value={lead.requirements}
                     onChange={(e) => setLead({ ...lead, requirements: e.target.value })}
-                    className="w-full rounded-xl border border-[#DED6C6] px-3 py-2 text-xs focus:border-[#0B1B32] focus:outline-none"
+                    className="w-full rounded-xl border border-[#C5E1F8] px-3 py-2 text-xs focus:border-[#0A2E6D] focus:outline-none"
                   />
                   <button
                     type="submit"
@@ -674,10 +674,10 @@ export function TravelAssistant() {
               {/* Typing Indicator */}
               {sending && (
                 <div className="flex justify-start">
-                  <div className="inline-flex items-center gap-1.5 rounded-2xl rounded-bl-md border border-[#E6DFD2] bg-white px-4 py-3">
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#C8A45D] animate-bounce [animation-delay:-0.2s]" />
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#C8A45D] animate-bounce [animation-delay:-0.1s]" />
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#C8A45D] animate-bounce" />
+                  <div className="inline-flex items-center gap-1.5 rounded-2xl rounded-bl-md border border-[#D2E7FA] bg-white px-4 py-3">
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#02a8fc] animate-bounce [animation-delay:-0.2s]" />
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#02a8fc] animate-bounce [animation-delay:-0.1s]" />
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#02a8fc] animate-bounce" />
                   </div>
                 </div>
               )}
@@ -686,7 +686,7 @@ export function TravelAssistant() {
             </div>
 
             {/* Footer: Expert WhatsApp + Enquiry Toggle + Input */}
-            <div className="shrink-0 border-t border-[#E6DFD2] bg-white px-3 pb-3 pt-2">
+            <div className="shrink-0 border-t border-[#D2E7FA] bg-white px-3 pb-3 pt-2">
               <div className="mb-2 flex items-center justify-between gap-2 px-1">
                 <a
                   href={expertWhatsAppUrl}
@@ -700,7 +700,7 @@ export function TravelAssistant() {
                 <button
                   type="button"
                   onClick={() => setShowLeadForm((v) => !v)}
-                  className="inline-flex items-center gap-1 text-[0.68rem] font-semibold text-[#9A7734] hover:text-[#0B1B32] cursor-pointer"
+                  className="inline-flex items-center gap-1 text-[0.68rem] font-semibold text-[#02a8fc] hover:text-[#0A2E6D] cursor-pointer"
                 >
                   <ClipboardList className="h-3 w-3" />
                   {showLeadForm ? "Hide Form" : "Booking Enquiry"}
@@ -712,7 +712,7 @@ export function TravelAssistant() {
                   e.preventDefault();
                   sendToAI(input);
                 }}
-                className="flex items-center gap-2 rounded-full border border-[#DED6C6] bg-[#FAF8F4] px-3 py-1.5 focus-within:border-[#0B1B32]"
+                className="flex items-center gap-2 rounded-full border border-[#C5E1F8] bg-[#FFFFFF] px-3 py-1.5 focus-within:border-[#0A2E6D]"
               >
                 <input
                   ref={inputRef}
@@ -720,13 +720,13 @@ export function TravelAssistant() {
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
                   placeholder="Ask about destinations, itineraries, budgets..."
-                  className="flex-1 bg-transparent px-1 py-1.5 text-xs text-[#0B1B32] placeholder-[#8A94A3] focus:outline-none"
+                  className="flex-1 bg-transparent px-1 py-1.5 text-xs text-[#0A2E6D] placeholder-[#4E6B8F] focus:outline-none"
                 />
                 <button
                   type="submit"
                   disabled={!input.trim() || sending}
                   aria-label="Send message"
-                  className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#0B1B32] text-[#C8A45D] transition hover:bg-[#162F54] disabled:opacity-40 cursor-pointer"
+                  className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#0A2E6D] text-[#02a8fc] transition hover:bg-[#0E3982] disabled:opacity-40 cursor-pointer"
                 >
                   <Send className="h-3.5 w-3.5" />
                 </button>

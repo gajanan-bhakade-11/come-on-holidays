@@ -143,8 +143,8 @@ export function AdminPage() {
 
   if (authChecking) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#0B1B32]">
-        <Loader2 className="h-8 w-8 animate-spin text-[#C8A45D]" />
+      <div className="flex min-h-screen items-center justify-center bg-[#0A2E6D]">
+        <Loader2 className="h-8 w-8 animate-spin text-[#02a8fc]" />
       </div>
     );
   }
@@ -152,15 +152,15 @@ export function AdminPage() {
   // Protected Login Gate
   if (!user) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#0B1B32] px-4 py-12">
-        <div className="w-full max-w-md rounded-3xl border border-white/15 bg-[#FAF8F4] p-8 shadow-2xl">
+      <div className="flex min-h-screen items-center justify-center bg-[#0A2E6D] px-4 py-12">
+        <div className="w-full max-w-md rounded-3xl border border-white/15 bg-[#FFFFFF] p-8 shadow-2xl">
           <div className="flex justify-center">
             <BrandLogo />
           </div>
-          <h1 className="mt-6 text-center font-serif text-3xl font-semibold text-[#0B1B32]">
+          <h1 className="mt-6 text-center font-serif text-3xl font-semibold text-[#0A2E6D]">
             Admin Portal Sign In
           </h1>
-          <p className="mt-1 text-center text-xs text-[#5A6577]">
+          <p className="mt-1 text-center text-xs text-[#2D4A6F]">
             Protected area for authorized COME ON HOLIDAYS team members.
           </p>
 
@@ -172,7 +172,7 @@ export function AdminPage() {
 
           <form onSubmit={handleLogin} className="mt-6 space-y-4">
             <div>
-              <label className="mb-1 block text-xs font-semibold uppercase tracking-wider text-[#0B1B32]/80">
+              <label className="mb-1 block text-xs font-semibold uppercase tracking-wider text-[#0A2E6D]/80">
                 Admin Email
               </label>
               <input
@@ -181,11 +181,11 @@ export function AdminPage() {
                 value={loginEmail}
                 onChange={(e) => setLoginEmail(e.target.value)}
                 placeholder="admin@comeonholidays.local"
-                className="w-full rounded-xl border border-[#DED6C6] bg-white px-4 py-3 text-sm focus:border-[#0B1B32] focus:outline-none"
+                className="w-full rounded-xl border border-[#C5E1F8] bg-white px-4 py-3 text-sm focus:border-[#0A2E6D] focus:outline-none"
               />
             </div>
             <div>
-              <label className="mb-1 block text-xs font-semibold uppercase tracking-wider text-[#0B1B32]/80">
+              <label className="mb-1 block text-xs font-semibold uppercase tracking-wider text-[#0A2E6D]/80">
                 Password
               </label>
               <input
@@ -194,7 +194,7 @@ export function AdminPage() {
                 value={loginPassword}
                 onChange={(e) => setLoginPassword(e.target.value)}
                 placeholder="Enter password"
-                className="w-full rounded-xl border border-[#DED6C6] bg-white px-4 py-3 text-sm focus:border-[#0B1B32] focus:outline-none"
+                className="w-full rounded-xl border border-[#C5E1F8] bg-white px-4 py-3 text-sm focus:border-[#0A2E6D] focus:outline-none"
               />
             </div>
             <button type="submit" disabled={loginLoading} className="btn-primary w-full py-3.5">
@@ -204,7 +204,7 @@ export function AdminPage() {
           </form>
 
           <div className="mt-6 text-center">
-            <Link to="/" className="text-xs font-semibold text-[#9A7734] hover:underline">
+            <Link to="/" className="text-xs font-semibold text-[#02a8fc] hover:underline">
               ← Return to Public Website
             </Link>
           </div>
@@ -223,20 +223,20 @@ export function AdminPage() {
     { id: "settings", label: "Banners & Settings", icon: Settings },
   ];
 
-  const inp = "w-full rounded-xl border border-[#DED6C6] bg-white px-3 py-2 text-sm focus:border-[#0B1B32] focus:outline-none";
+  const inp = "w-full rounded-xl border border-[#C5E1F8] bg-white px-3 py-2 text-sm focus:border-[#0A2E6D] focus:outline-none";
 
   return (
     <div className="flex min-h-screen bg-[#F5F2EB]">
       {/* Toast */}
       {toast && (
-        <div className="fixed bottom-6 right-6 z-[100] flex items-center gap-2 rounded-full bg-[#0B1B32] px-5 py-3 text-xs font-semibold text-[#FAF8F4] shadow-xl">
-          <CheckCircle2 className="h-4 w-4 text-[#C8A45D]" />
+        <div className="fixed bottom-6 right-6 z-[100] flex items-center gap-2 rounded-full bg-[#0A2E6D] px-5 py-3 text-xs font-semibold text-[#FFFFFF] shadow-xl">
+          <CheckCircle2 className="h-4 w-4 text-[#02a8fc]" />
           {toast}
         </div>
       )}
 
       {/* Sidebar */}
-      <aside className="hidden w-64 shrink-0 flex-col bg-[#0B1B32] text-[#FAF8F4] lg:flex">
+      <aside className="hidden w-64 shrink-0 flex-col bg-[#0A2E6D] text-[#FFFFFF] lg:flex">
         <div className="border-b border-white/10 p-5">
           <BrandLogo light />
         </div>
@@ -247,7 +247,7 @@ export function AdminPage() {
               type="button"
               onClick={() => setTab(item.id)}
               className={`flex w-full items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-medium transition cursor-pointer ${
-                tab === item.id ? "bg-[#C8A45D] text-[#0B1B32]" : "text-[#FAF8F4]/78 hover:bg-white/10 hover:text-white"
+                tab === item.id ? "bg-[#02a8fc] text-[#0A2E6D]" : "text-[#FFFFFF]/78 hover:bg-white/10 hover:text-white"
               }`}
             >
               <span className="flex items-center gap-2.5">
@@ -255,7 +255,7 @@ export function AdminPage() {
                 {item.label}
               </span>
               {item.badge ? (
-                <span className={`rounded-full px-2 py-0.5 text-[0.65rem] font-bold ${tab === item.id ? "bg-[#0B1B32] text-[#C8A45D]" : "bg-[#C8A45D] text-[#0B1B32]"}`}>
+                <span className={`rounded-full px-2 py-0.5 text-[0.65rem] font-bold ${tab === item.id ? "bg-[#0A2E6D] text-[#02a8fc]" : "bg-[#02a8fc] text-[#0A2E6D]"}`}>
                   {item.badge}
                 </span>
               ) : null}
@@ -263,7 +263,7 @@ export function AdminPage() {
           ))}
         </nav>
         <div className="border-t border-white/10 p-4 space-y-2">
-          <Link to="/" className="flex items-center gap-2 rounded-xl px-3 py-2 text-xs text-[#FAF8F4]/75 hover:bg-white/10">
+          <Link to="/" className="flex items-center gap-2 rounded-xl px-3 py-2 text-xs text-[#FFFFFF]/75 hover:bg-white/10">
             <ExternalLink className="h-3.5 w-3.5" /> View Live Website
           </Link>
           <button
@@ -279,20 +279,20 @@ export function AdminPage() {
       {/* Main Content */}
       <div className="flex-1 overflow-x-hidden">
         {/* Mobile Tab Bar */}
-        <div className="flex items-center justify-between border-b border-[#E6DFD2] bg-white px-4 py-3 lg:hidden">
-          <span className="font-serif text-xl font-semibold text-[#0B1B32]">Admin Portal</span>
+        <div className="flex items-center justify-between border-b border-[#D2E7FA] bg-white px-4 py-3 lg:hidden">
+          <span className="font-serif text-xl font-semibold text-[#0A2E6D]">Admin Portal</span>
           <button type="button" onClick={handleLogout} className="text-xs font-semibold text-rose-600 cursor-pointer">
             Sign Out
           </button>
         </div>
-        <div className="flex gap-2 overflow-x-auto border-b border-[#E6DFD2] bg-white px-4 py-2 lg:hidden">
+        <div className="flex gap-2 overflow-x-auto border-b border-[#D2E7FA] bg-white px-4 py-2 lg:hidden">
           {navItems.map((item) => (
             <button
               key={item.id}
               type="button"
               onClick={() => setTab(item.id)}
               className={`whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-semibold cursor-pointer ${
-                tab === item.id ? "bg-[#0B1B32] text-white" : "bg-[#F2EDE3] text-[#0B1B32]"
+                tab === item.id ? "bg-[#0A2E6D] text-white" : "bg-[#F0F7FE] text-[#0A2E6D]"
               }`}
             >
               {item.label}
@@ -305,8 +305,8 @@ export function AdminPage() {
           {tab === "overview" && stats && (
             <div className="space-y-8">
               <div>
-                <h1 className="font-serif text-4xl font-semibold text-[#0B1B32]">Dashboard Overview</h1>
-                <p className="text-sm text-[#5A6577]">Manage destinations, holiday packages, customer enquiries &amp; site content.</p>
+                <h1 className="font-serif text-4xl font-semibold text-[#0A2E6D]">Dashboard Overview</h1>
+                <p className="text-sm text-[#2D4A6F]">Manage destinations, holiday packages, customer enquiries &amp; site content.</p>
               </div>
 
               <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
@@ -316,57 +316,57 @@ export function AdminPage() {
                   { label: "Active Packages", val: stats.activePackages },
                   { label: "Total Destinations", val: stats.totalDestinations },
                 ].map((card) => (
-                  <div key={card.label} className={`rounded-2xl border p-5 ${card.accent ? "border-[#C8A45D] bg-[#0B1B32] text-white" : "border-[#E6DFD2] bg-white text-[#0B1B32]"}`}>
-                    <p className={`text-[0.68rem] font-bold uppercase tracking-wider ${card.accent ? "text-[#C8A45D]" : "text-[#5A6577]"}`}>{card.label}</p>
+                  <div key={card.label} className={`rounded-2xl border p-5 ${card.accent ? "border-[#02a8fc] bg-[#0A2E6D] text-white" : "border-[#D2E7FA] bg-white text-[#0A2E6D]"}`}>
+                    <p className={`text-[0.68rem] font-bold uppercase tracking-wider ${card.accent ? "text-[#02a8fc]" : "text-[#2D4A6F]"}`}>{card.label}</p>
                     <p className="mt-2 font-serif text-4xl font-semibold">{card.val}</p>
                   </div>
                 ))}
               </div>
 
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                <div className="rounded-2xl border border-[#E6DFD2] bg-white p-5 text-xs">
-                  <p className="font-bold uppercase tracking-wider text-[#9A7734]">Media Storage</p>
-                  <p className="mt-1 text-sm font-semibold text-[#0B1B32]">
+                <div className="rounded-2xl border border-[#D2E7FA] bg-white p-5 text-xs">
+                  <p className="font-bold uppercase tracking-wider text-[#02a8fc]">Media Storage</p>
+                  <p className="mt-1 text-sm font-semibold text-[#0A2E6D]">
                     {stats.cloudinaryConfigured ? "Cloudinary Connected" : "Local Disk Uploads (/uploads)"}
                   </p>
-                  <p className="mt-1 text-[#5A6577]">
+                  <p className="mt-1 text-[#2D4A6F]">
                     {stats.cloudinaryConfigured ? "Uploaded images are stored on Cloudinary CDN." : "Set CLOUDINARY_* keys in .env to enable cloud CDN storage."}
                   </p>
                 </div>
-                <div className="rounded-2xl border border-[#E6DFD2] bg-white p-5 text-xs">
-                  <p className="font-bold uppercase tracking-wider text-[#9A7734]">Email Alerts</p>
-                  <p className="mt-1 text-sm font-semibold text-[#0B1B32]">
+                <div className="rounded-2xl border border-[#D2E7FA] bg-white p-5 text-xs">
+                  <p className="font-bold uppercase tracking-wider text-[#02a8fc]">Email Alerts</p>
+                  <p className="mt-1 text-sm font-semibold text-[#0A2E6D]">
                     {stats.emailConfigured ? "Resend Email Active" : "Database Logging Active (SMTP/Resend optional)"}
                   </p>
-                  <p className="mt-1 text-[#5A6577]">
+                  <p className="mt-1 text-[#2D4A6F]">
                     {stats.emailConfigured ? "New enquiries email your notification inbox." : "Set RESEND_API_KEY & NOTIFICATION_EMAIL in .env for email alerts."}
                   </p>
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-[#E6DFD2] bg-white p-6">
+              <div className="rounded-2xl border border-[#D2E7FA] bg-white p-6">
                 <div className="mb-4 flex items-center justify-between">
-                  <h2 className="font-serif text-2xl font-semibold text-[#0B1B32]">Recent Enquiries</h2>
-                  <button type="button" onClick={() => setTab("enquiries")} className="text-xs font-semibold text-[#9A7734] hover:underline cursor-pointer">
+                  <h2 className="font-serif text-2xl font-semibold text-[#0A2E6D]">Recent Enquiries</h2>
+                  <button type="button" onClick={() => setTab("enquiries")} className="text-xs font-semibold text-[#02a8fc] hover:underline cursor-pointer">
                     View All →
                   </button>
                 </div>
                 {stats.recentEnquiries.length === 0 ? (
-                  <p className="py-6 text-center text-sm text-[#5A6577]">No enquiries yet. New website submissions will appear here immediately.</p>
+                  <p className="py-6 text-center text-sm text-[#2D4A6F]">No enquiries yet. New website submissions will appear here immediately.</p>
                 ) : (
                   <div className="overflow-x-auto">
                     <table className="w-full text-left text-sm">
-                      <thead className="border-b border-[#EFEAE0] text-[0.68rem] uppercase tracking-wider text-[#5A6577]">
+                      <thead className="border-b border-[#E3F1FC] text-[0.68rem] uppercase tracking-wider text-[#2D4A6F]">
                         <tr><th className="py-2.5 pr-4">Name</th><th className="py-2.5 pr-4">Destination</th><th className="py-2.5 pr-4">Phone</th><th className="py-2.5">Status</th></tr>
                       </thead>
-                      <tbody className="divide-y divide-[#EFEAE0]">
+                      <tbody className="divide-y divide-[#E3F1FC]">
                         {stats.recentEnquiries.map((e) => (
                           <tr key={e.id}>
-                            <td className="py-3 pr-4 font-medium text-[#0B1B32]">{e.full_name}</td>
-                            <td className="py-3 pr-4 text-[#5A6577]">{e.destination}</td>
-                            <td className="py-3 pr-4 text-[#5A6577]">{e.phone}</td>
+                            <td className="py-3 pr-4 font-medium text-[#0A2E6D]">{e.full_name}</td>
+                            <td className="py-3 pr-4 text-[#2D4A6F]">{e.destination}</td>
+                            <td className="py-3 pr-4 text-[#2D4A6F]">{e.phone}</td>
                             <td className="py-3">
-                              <span className="rounded-full bg-[#F2EDE3] px-2.5 py-0.5 text-[0.68rem] font-bold uppercase text-[#0B1B32]">{e.status}</span>
+                              <span className="rounded-full bg-[#F0F7FE] px-2.5 py-0.5 text-[0.68rem] font-bold uppercase text-[#0A2E6D]">{e.status}</span>
                             </td>
                           </tr>
                         ))}
@@ -395,13 +395,13 @@ export function AdminPage() {
             return (
             <div className="space-y-5">
               <div className="flex flex-wrap items-end justify-between gap-4">
-                <h1 className="font-serif text-4xl font-semibold text-[#0B1B32]">Customer Enquiries</h1>
+                <h1 className="font-serif text-4xl font-semibold text-[#0A2E6D]">Customer Enquiries</h1>
                 <input
                   type="text"
                   value={enquirySearch}
                   onChange={(e) => setEnquirySearch(e.target.value)}
                   placeholder="Search name, destination, phone..."
-                  className="w-full rounded-full border border-[#DED6C6] bg-white px-4 py-2 text-xs focus:border-[#0B1B32] focus:outline-none sm:w-64"
+                  className="w-full rounded-full border border-[#C5E1F8] bg-white px-4 py-2 text-xs focus:border-[#0A2E6D] focus:outline-none sm:w-64"
                 />
               </div>
 
@@ -415,8 +415,8 @@ export function AdminPage() {
                       onClick={() => setEnquiryFilter(st)}
                       className={`rounded-full px-3.5 py-1.5 text-xs font-semibold capitalize transition cursor-pointer ${
                         enquiryFilter === st
-                          ? "bg-[#0B1B32] text-[#FAF8F4]"
-                          : "border border-[#DED6C6] bg-white text-[#5A6577] hover:border-[#C8A45D]"
+                          ? "bg-[#0A2E6D] text-[#FFFFFF]"
+                          : "border border-[#C5E1F8] bg-white text-[#2D4A6F] hover:border-[#02a8fc]"
                       }`}
                     >
                       {st} ({count})
@@ -426,28 +426,28 @@ export function AdminPage() {
               </div>
 
               {visibleEnquiries.length === 0 ? (
-                <div className="rounded-2xl border border-[#E6DFD2] bg-white p-12 text-center text-sm text-[#5A6577]">
+                <div className="rounded-2xl border border-[#D2E7FA] bg-white p-12 text-center text-sm text-[#2D4A6F]">
                   No enquiries match the selected filter.
                 </div>
               ) : (
                 <div className="space-y-3">
                   {visibleEnquiries.map((e) => (
-                    <div key={e.id} className="rounded-2xl border border-[#E6DFD2] bg-white p-5 shadow-sm">
+                    <div key={e.id} className="rounded-2xl border border-[#D2E7FA] bg-white p-5 shadow-sm">
                       <div className="flex flex-wrap items-start justify-between gap-4">
                         <div>
                           <div className="flex items-center gap-2.5">
-                            <h3 className="font-serif text-xl font-semibold text-[#0B1B32]">{e.full_name}</h3>
-                            <span className="rounded-full bg-[#F2EDE3] px-2.5 py-0.5 text-[0.65rem] font-bold uppercase text-[#9A7734]">
+                            <h3 className="font-serif text-xl font-semibold text-[#0A2E6D]">{e.full_name}</h3>
+                            <span className="rounded-full bg-[#F0F7FE] px-2.5 py-0.5 text-[0.65rem] font-bold uppercase text-[#02a8fc]">
                               {e.status}
                             </span>
                           </div>
-                          <p className="mt-1 text-xs text-[#5A6577]">
+                          <p className="mt-1 text-xs text-[#2D4A6F]">
                             <strong>{e.destination}</strong> · {e.travellers} travellers · {e.travel_type} · Date: {e.travel_date || "Flexible"}
                           </p>
-                          <p className="mt-0.5 text-xs text-[#5A6577]">
+                          <p className="mt-0.5 text-xs text-[#2D4A6F]">
                             Phone: <strong>{e.phone}</strong> {e.email ? `· ${e.email}` : ""} · Source: {e.source}
                           </p>
-                          {e.requirements && <p className="mt-2 rounded-lg bg-[#FAF8F4] p-2.5 text-xs text-[#1C2431]">{e.requirements}</p>}
+                          {e.requirements && <p className="mt-2 rounded-lg bg-[#FFFFFF] p-2.5 text-xs text-[#000000]">{e.requirements}</p>}
                         </div>
 
                         <div className="flex flex-wrap items-center gap-2">
@@ -458,7 +458,7 @@ export function AdminPage() {
                               await loadAll();
                               showToast("Enquiry status updated.");
                             }}
-                            className="rounded-xl border border-[#DED6C6] bg-[#FAF8F4] px-3 py-1.5 text-xs font-semibold text-[#0B1B32]"
+                            className="rounded-xl border border-[#C5E1F8] bg-[#FFFFFF] px-3 py-1.5 text-xs font-semibold text-[#0A2E6D]"
                           >
                             <option value="new">New</option>
                             <option value="contacted">Contacted</option>
@@ -477,7 +477,7 @@ export function AdminPage() {
                           <button
                             type="button"
                             onClick={() => setSelectedEnquiry(e)}
-                            className="rounded-full border border-[#DED6C6] px-3 py-1.5 text-xs font-semibold text-[#0B1B32] cursor-pointer"
+                            className="rounded-full border border-[#C5E1F8] px-3 py-1.5 text-xs font-semibold text-[#0A2E6D] cursor-pointer"
                           >
                             Notes
                           </button>
@@ -507,28 +507,28 @@ export function AdminPage() {
           {tab === "tours" && (
             <div className="space-y-5">
               <div className="flex flex-wrap items-center justify-between gap-4">
-                <h1 className="font-serif text-4xl font-semibold text-[#0B1B32]">Tour Packages</h1>
+                <h1 className="font-serif text-4xl font-semibold text-[#0A2E6D]">Tour Packages</h1>
                 <button type="button" onClick={() => setEditingTour("new")} className="btn-primary">
                   <Plus className="h-4 w-4" /> Add Tour Package
                 </button>
               </div>
               <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                 {tours.map((t) => (
-                  <div key={t.id} className="flex gap-4 rounded-2xl border border-[#E6DFD2] bg-white p-4 shadow-sm">
+                  <div key={t.id} className="flex gap-4 rounded-2xl border border-[#D2E7FA] bg-white p-4 shadow-sm">
                     <img src={t.hero_image} alt={t.title} className="h-24 w-28 shrink-0 rounded-xl object-cover" />
                     <div className="min-w-0 flex-1">
                       <div className="flex items-start justify-between gap-2">
-                        <h3 className="truncate font-serif text-xl font-semibold text-[#0B1B32]">{t.title}</h3>
+                        <h3 className="truncate font-serif text-xl font-semibold text-[#0A2E6D]">{t.title}</h3>
                         <span className={`rounded-full px-2 py-0.5 text-[0.62rem] font-bold uppercase ${t.is_active ? "bg-emerald-50 text-emerald-700" : "bg-stone-100 text-stone-500"}`}>
                           {t.is_active ? "Active" : "Hidden"}
                         </span>
                       </div>
-                      <p className="text-xs text-[#5A6577]">{t.duration_label} · {t.region} · {formatIndianPrice(t.starting_price, t.currency)}</p>
+                      <p className="text-xs text-[#2D4A6F]">{t.duration_label} · {t.region} · {formatIndianPrice(t.starting_price, t.currency)}</p>
                       <div className="mt-3 flex gap-2">
-                        <button type="button" onClick={() => setEditingTour(t)} className="inline-flex items-center gap-1 rounded-full border border-[#DED6C6] px-3 py-1 text-xs font-semibold text-[#0B1B32] hover:bg-[#F2EDE3] cursor-pointer">
+                        <button type="button" onClick={() => setEditingTour(t)} className="inline-flex items-center gap-1 rounded-full border border-[#C5E1F8] px-3 py-1 text-xs font-semibold text-[#0A2E6D] hover:bg-[#F0F7FE] cursor-pointer">
                           <Pencil className="h-3 w-3" /> Edit
                         </button>
-                        <Link to={`/tours/${t.slug}`} target="_blank" className="inline-flex items-center gap-1 rounded-full border border-[#DED6C6] px-3 py-1 text-xs font-semibold text-[#5A6577]">
+                        <Link to={`/tours/${t.slug}`} target="_blank" className="inline-flex items-center gap-1 rounded-full border border-[#C5E1F8] px-3 py-1 text-xs font-semibold text-[#2D4A6F]">
                           <ExternalLink className="h-3 w-3" /> View
                         </Link>
                         <button
@@ -555,7 +555,7 @@ export function AdminPage() {
           {/* DESTINATIONS */}
           {tab === "destinations" && (
             <div className="space-y-6">
-              <h1 className="font-serif text-4xl font-semibold text-[#0B1B32]">Destinations</h1>
+              <h1 className="font-serif text-4xl font-semibold text-[#0A2E6D]">Destinations</h1>
               <form
                 onSubmit={async (e) => {
                   e.preventDefault();
@@ -571,7 +571,7 @@ export function AdminPage() {
                   await refreshPublicData();
                   showToast("Destination added.");
                 }}
-                className="grid grid-cols-1 gap-3 rounded-2xl border border-[#E6DFD2] bg-white p-5 sm:grid-cols-3"
+                className="grid grid-cols-1 gap-3 rounded-2xl border border-[#D2E7FA] bg-white p-5 sm:grid-cols-3"
               >
                 <input required placeholder="Destination name" className={inp} value={destForm.name} onChange={(e) => setDestForm({ ...destForm, name: e.target.value })} />
                 <select className={inp} value={destForm.region} onChange={(e) => setDestForm({ ...destForm, region: e.target.value })}>
@@ -582,7 +582,7 @@ export function AdminPage() {
                 <input required placeholder="Tagline" className={`${inp} sm:col-span-2`} value={destForm.tagline} onChange={(e) => setDestForm({ ...destForm, tagline: e.target.value })} />
                 <div className="flex gap-2">
                   <input required placeholder="Image URL" className={inp} value={destForm.image_url} onChange={(e) => setDestForm({ ...destForm, image_url: e.target.value })} />
-                  <label className="inline-flex cursor-pointer items-center rounded-xl border border-[#DED6C6] px-3 hover:bg-[#F2EDE3]">
+                  <label className="inline-flex cursor-pointer items-center rounded-xl border border-[#C5E1F8] px-3 hover:bg-[#F0F7FE]">
                     <Upload className="h-4 w-4" />
                     <input type="file" accept="image/*" className="hidden" onChange={(e) => e.target.files?.[0] && uploadToField(e.target.files[0], (url) => setDestForm((p) => ({ ...p, image_url: url })))} />
                   </label>
@@ -592,18 +592,18 @@ export function AdminPage() {
 
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
                 {destinations.map((d) => (
-                  <div key={d.id} className="overflow-hidden rounded-2xl border border-[#E6DFD2] bg-white">
+                  <div key={d.id} className="overflow-hidden rounded-2xl border border-[#D2E7FA] bg-white">
                     <img src={d.image_url} alt={d.name} className="h-28 w-full object-cover" />
                     <div className="flex items-center justify-between p-3">
                       <div>
-                        <p className="font-serif text-lg font-semibold text-[#0B1B32]">{d.name}</p>
-                        <p className="text-[0.65rem] uppercase text-[#9A7734]">{d.region}</p>
+                        <p className="font-serif text-lg font-semibold text-[#0A2E6D]">{d.name}</p>
+                        <p className="text-[0.65rem] uppercase text-[#02a8fc]">{d.region}</p>
                       </div>
                       <div className="flex items-center gap-1">
                         <button
                           type="button"
                           onClick={() => setEditingDestination(d)}
-                          className="rounded-lg p-1.5 text-[#0B1B32] hover:bg-[#F2EDE3] cursor-pointer"
+                          className="rounded-lg p-1.5 text-[#0A2E6D] hover:bg-[#F0F7FE] cursor-pointer"
                           aria-label={`Edit ${d.name}`}
                         >
                           <Pencil className="h-3.5 w-3.5" />
@@ -633,7 +633,7 @@ export function AdminPage() {
           {/* REVIEWS */}
           {tab === "reviews" && (
             <div className="space-y-6">
-              <h1 className="font-serif text-4xl font-semibold text-[#0B1B32]">Verified Reviews</h1>
+              <h1 className="font-serif text-4xl font-semibold text-[#0A2E6D]">Verified Reviews</h1>
               <form
                 onSubmit={async (e) => {
                   e.preventDefault();
@@ -642,7 +642,7 @@ export function AdminPage() {
                   await loadAll();
                   showToast("Review saved.");
                 }}
-                className="grid grid-cols-1 gap-3 rounded-2xl border border-[#E6DFD2] bg-white p-5 sm:grid-cols-3"
+                className="grid grid-cols-1 gap-3 rounded-2xl border border-[#D2E7FA] bg-white p-5 sm:grid-cols-3"
               >
                 <input required placeholder="Customer Name" className={inp} value={reviewForm.customer_name} onChange={(e) => setReviewForm({ ...reviewForm, customer_name: e.target.value })} />
                 <input placeholder="Trip Label (e.g. Family Trip)" className={inp} value={reviewForm.trip_label} onChange={(e) => setReviewForm({ ...reviewForm, trip_label: e.target.value })} />
@@ -655,17 +655,17 @@ export function AdminPage() {
 
               <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                 {reviews.map((r) => (
-                  <div key={r.id} className="rounded-2xl border border-[#E6DFD2] bg-white p-5">
+                  <div key={r.id} className="rounded-2xl border border-[#D2E7FA] bg-white p-5">
                     <div className="flex items-start justify-between">
                       <div>
-                        <p className="font-serif text-xl font-semibold text-[#0B1B32]">{r.customer_name}</p>
-                        <p className="text-xs text-[#9A7734]">{r.rating}/5 · {r.source} · {r.review_date}</p>
+                        <p className="font-serif text-xl font-semibold text-[#0A2E6D]">{r.customer_name}</p>
+                        <p className="text-xs text-[#02a8fc]">{r.rating}/5 · {r.source} · {r.review_date}</p>
                       </div>
                       <div className="flex items-center gap-1">
                         <button
                           type="button"
                           onClick={() => setEditingReview(r)}
-                          className="rounded-lg p-1.5 text-[#0B1B32] hover:bg-[#F2EDE3] cursor-pointer"
+                          className="rounded-lg p-1.5 text-[#0A2E6D] hover:bg-[#F0F7FE] cursor-pointer"
                           aria-label={`Edit review by ${r.customer_name}`}
                         >
                           <Pencil className="h-3.5 w-3.5" />
@@ -685,7 +685,7 @@ export function AdminPage() {
                         </button>
                       </div>
                     </div>
-                    <p className="mt-2 text-xs leading-relaxed text-[#5A6577]">“{r.comment}”</p>
+                    <p className="mt-2 text-xs leading-relaxed text-[#2D4A6F]">“{r.comment}”</p>
                   </div>
                 ))}
               </div>
@@ -695,7 +695,7 @@ export function AdminPage() {
           {/* GALLERY */}
           {tab === "gallery" && (
             <div className="space-y-6">
-              <h1 className="font-serif text-4xl font-semibold text-[#0B1B32]">Travel Gallery</h1>
+              <h1 className="font-serif text-4xl font-semibold text-[#0A2E6D]">Travel Gallery</h1>
               <form
                 onSubmit={async (e) => {
                   e.preventDefault();
@@ -704,7 +704,7 @@ export function AdminPage() {
                   await loadAll();
                   showToast("Photo added to gallery.");
                 }}
-                className="grid grid-cols-1 gap-3 rounded-2xl border border-[#E6DFD2] bg-white p-5 sm:grid-cols-4"
+                className="grid grid-cols-1 gap-3 rounded-2xl border border-[#D2E7FA] bg-white p-5 sm:grid-cols-4"
               >
                 <input required placeholder="Title" className={inp} value={galleryForm.title} onChange={(e) => setGalleryForm({ ...galleryForm, title: e.target.value })} />
                 <select className={inp} value={galleryForm.category} onChange={(e) => setGalleryForm({ ...galleryForm, category: e.target.value })}>
@@ -717,7 +717,7 @@ export function AdminPage() {
                 <input placeholder="Location" className={inp} value={galleryForm.location} onChange={(e) => setGalleryForm({ ...galleryForm, location: e.target.value })} />
                 <div className="flex gap-2">
                   <input required placeholder="Image URL" className={inp} value={galleryForm.image_url} onChange={(e) => setGalleryForm({ ...galleryForm, image_url: e.target.value })} />
-                  <label className="inline-flex cursor-pointer items-center rounded-xl border border-[#DED6C6] px-3 hover:bg-[#F2EDE3]">
+                  <label className="inline-flex cursor-pointer items-center rounded-xl border border-[#C5E1F8] px-3 hover:bg-[#F0F7FE]">
                     <Upload className="h-4 w-4" />
                     <input type="file" accept="image/*" className="hidden" onChange={(e) => e.target.files?.[0] && uploadToField(e.target.files[0], (url) => setGalleryForm((p) => ({ ...p, image_url: url })))} />
                   </label>
@@ -727,12 +727,12 @@ export function AdminPage() {
 
               <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
                 {gallery.map((g) => (
-                  <div key={g.id} className="overflow-hidden rounded-2xl border border-[#E6DFD2] bg-white">
+                  <div key={g.id} className="overflow-hidden rounded-2xl border border-[#D2E7FA] bg-white">
                     <img src={g.image_url} alt={g.title} className="aspect-[4/3] w-full object-cover" />
                     <div className="flex items-center justify-between p-3">
                       <div className="min-w-0">
-                        <p className="truncate text-sm font-semibold text-[#0B1B32]">{g.title}</p>
-                        <p className="text-[0.65rem] uppercase text-[#9A7734]">{g.category}</p>
+                        <p className="truncate text-sm font-semibold text-[#0A2E6D]">{g.title}</p>
+                        <p className="text-[0.65rem] uppercase text-[#02a8fc]">{g.category}</p>
                       </div>
                       <button
                         type="button"
@@ -755,7 +755,7 @@ export function AdminPage() {
           {/* SETTINGS */}
           {tab === "settings" && (
             <div className="space-y-6">
-              <h1 className="font-serif text-4xl font-semibold text-[#0B1B32]">Homepage Banners &amp; Site Settings</h1>
+              <h1 className="font-serif text-4xl font-semibold text-[#0A2E6D]">Homepage Banners &amp; Site Settings</h1>
               <form
                 onSubmit={async (e) => {
                   e.preventDefault();
@@ -763,53 +763,53 @@ export function AdminPage() {
                   await refreshPublicData();
                   showToast("Site settings saved successfully.");
                 }}
-                className="space-y-5 rounded-3xl border border-[#E6DFD2] bg-white p-6 shadow-sm sm:p-8"
+                className="space-y-5 rounded-3xl border border-[#D2E7FA] bg-white p-6 shadow-sm sm:p-8"
               >
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div>
-                    <label className="mb-1 block text-xs font-bold uppercase tracking-wider text-[#5A6577]">Hero Headline</label>
+                    <label className="mb-1 block text-xs font-bold uppercase tracking-wider text-[#2D4A6F]">Hero Headline</label>
                     <input className={inp} value={settingsForm.hero_headline || ""} onChange={(e) => setSettingsForm({ ...settingsForm, hero_headline: e.target.value })} />
                   </div>
                   <div>
-                    <label className="mb-1 block text-xs font-bold uppercase tracking-wider text-[#5A6577]">Hero Banner Image</label>
+                    <label className="mb-1 block text-xs font-bold uppercase tracking-wider text-[#2D4A6F]">Hero Banner Image</label>
                     <div className="flex gap-2">
                       <input className={inp} value={settingsForm.hero_image_url || ""} onChange={(e) => setSettingsForm({ ...settingsForm, hero_image_url: e.target.value })} />
-                      <label className="inline-flex cursor-pointer items-center rounded-xl border border-[#DED6C6] px-3 hover:bg-[#F2EDE3]">
+                      <label className="inline-flex cursor-pointer items-center rounded-xl border border-[#C5E1F8] px-3 hover:bg-[#F0F7FE]">
                         <Upload className="h-4 w-4" />
                         <input type="file" accept="image/*" className="hidden" onChange={(e) => e.target.files?.[0] && uploadToField(e.target.files[0], (url) => setSettingsForm((p) => ({ ...p, hero_image_url: url })))} />
                       </label>
                     </div>
                   </div>
                   <div className="sm:col-span-2">
-                    <label className="mb-1 block text-xs font-bold uppercase tracking-wider text-[#5A6577]">Hero Supporting Copy</label>
+                    <label className="mb-1 block text-xs font-bold uppercase tracking-wider text-[#2D4A6F]">Hero Supporting Copy</label>
                     <textarea rows={2} className={inp} value={settingsForm.hero_subheadline || ""} onChange={(e) => setSettingsForm({ ...settingsForm, hero_subheadline: e.target.value })} />
                   </div>
                   <div>
-                    <label className="mb-1 block text-xs font-bold uppercase tracking-wider text-[#5A6577]">Phone Number</label>
+                    <label className="mb-1 block text-xs font-bold uppercase tracking-wider text-[#2D4A6F]">Phone Number</label>
                     <input className={inp} value={settingsForm.phone || ""} onChange={(e) => setSettingsForm({ ...settingsForm, phone: e.target.value })} />
                   </div>
                   <div>
-                    <label className="mb-1 block text-xs font-bold uppercase tracking-wider text-[#5A6577]">WhatsApp Digits (e.g. 919970349995)</label>
+                    <label className="mb-1 block text-xs font-bold uppercase tracking-wider text-[#2D4A6F]">WhatsApp Digits (e.g. 919970349995)</label>
                     <input className={inp} value={settingsForm.whatsapp_number || ""} onChange={(e) => setSettingsForm({ ...settingsForm, whatsapp_number: e.target.value })} />
                   </div>
                   <div>
-                    <label className="mb-1 block text-xs font-bold uppercase tracking-wider text-[#5A6577]">Public Email (Optional)</label>
+                    <label className="mb-1 block text-xs font-bold uppercase tracking-wider text-[#2D4A6F]">Public Email (Optional)</label>
                     <input className={inp} value={settingsForm.email || ""} onChange={(e) => setSettingsForm({ ...settingsForm, email: e.target.value })} />
                   </div>
                   <div>
-                    <label className="mb-1 block text-xs font-bold uppercase tracking-wider text-[#5A6577]">Google Maps URL</label>
+                    <label className="mb-1 block text-xs font-bold uppercase tracking-wider text-[#2D4A6F]">Google Maps URL</label>
                     <input className={inp} value={settingsForm.google_maps_url || ""} onChange={(e) => setSettingsForm({ ...settingsForm, google_maps_url: e.target.value })} />
                   </div>
                   <div className="sm:col-span-2">
-                    <label className="mb-1 block text-xs font-bold uppercase tracking-wider text-[#5A6577]">Office Address</label>
+                    <label className="mb-1 block text-xs font-bold uppercase tracking-wider text-[#2D4A6F]">Office Address</label>
                     <input className={inp} value={settingsForm.address || ""} onChange={(e) => setSettingsForm({ ...settingsForm, address: e.target.value })} />
                   </div>
                   <div>
-                    <label className="mb-1 block text-xs font-bold uppercase tracking-wider text-[#5A6577]">Years of Experience</label>
+                    <label className="mb-1 block text-xs font-bold uppercase tracking-wider text-[#2D4A6F]">Years of Experience</label>
                     <input className={inp} value={settingsForm.years_experience || ""} onChange={(e) => setSettingsForm({ ...settingsForm, years_experience: e.target.value })} />
                   </div>
                   <div>
-                    <label className="mb-1 block text-xs font-bold uppercase tracking-wider text-[#5A6577]">Google Rating / Reviews</label>
+                    <label className="mb-1 block text-xs font-bold uppercase tracking-wider text-[#2D4A6F]">Google Rating / Reviews</label>
                     <div className="flex gap-2">
                       <input className={inp} value={settingsForm.google_rating || ""} onChange={(e) => setSettingsForm({ ...settingsForm, google_rating: e.target.value })} />
                       <input className={inp} value={settingsForm.google_review_count || ""} onChange={(e) => setSettingsForm({ ...settingsForm, google_review_count: e.target.value })} />
@@ -854,7 +854,7 @@ export function AdminPage() {
 
       {/* Edit Review Modal */}
       {editingReview && (
-        <div className="fixed inset-0 z-[90] flex items-center justify-center bg-[#0B1B32]/70 p-4 backdrop-blur-sm">
+        <div className="fixed inset-0 z-[90] flex items-center justify-center bg-[#0A2E6D]/70 p-4 backdrop-blur-sm">
           <form
             onSubmit={async (e) => {
               e.preventDefault();
@@ -874,7 +874,7 @@ export function AdminPage() {
             }}
             className="w-full max-w-md space-y-3 rounded-3xl bg-white p-6 shadow-2xl"
           >
-            <h3 className="font-serif text-2xl font-semibold text-[#0B1B32]">Edit Review</h3>
+            <h3 className="font-serif text-2xl font-semibold text-[#0A2E6D]">Edit Review</h3>
             <input required className={inp} placeholder="Customer Name" value={editingReview.customer_name} onChange={(e) => setEditingReview({ ...editingReview, customer_name: e.target.value })} />
             <div className="grid grid-cols-2 gap-3">
               <select className={inp} value={editingReview.rating} onChange={(e) => setEditingReview({ ...editingReview, rating: Number(e.target.value) })}>
@@ -907,9 +907,9 @@ export function AdminPage() {
 
       {/* Enquiry Notes Modal */}
       {selectedEnquiry && (
-        <div className="fixed inset-0 z-[90] flex items-center justify-center bg-[#0B1B32]/70 p-4 backdrop-blur-sm">
+        <div className="fixed inset-0 z-[90] flex items-center justify-center bg-[#0A2E6D]/70 p-4 backdrop-blur-sm">
           <div className="w-full max-w-md rounded-3xl bg-white p-6 shadow-2xl">
-            <h3 className="font-serif text-2xl font-semibold text-[#0B1B32]">Notes: {selectedEnquiry.full_name}</h3>
+            <h3 className="font-serif text-2xl font-semibold text-[#0A2E6D]">Notes: {selectedEnquiry.full_name}</h3>
             <textarea
               rows={4}
               className={`${inp} mt-4`}

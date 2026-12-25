@@ -130,11 +130,11 @@ export function InteractiveGlobe3D({
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    // Deep luxury navy ocean backdrop (#071B35 -> #0B2545)
+    // Deep luxury navy ocean backdrop (#0A2E6D -> #0A2E6D)
     const oceanGrad = ctx.createLinearGradient(0, 0, 0, TEX_H);
-    oceanGrad.addColorStop(0, "#051428");
-    oceanGrad.addColorStop(0.5, "#0B2545");
-    oceanGrad.addColorStop(1, "#040F1F");
+    oceanGrad.addColorStop(0, "#061C42");
+    oceanGrad.addColorStop(0.5, "#0A2E6D");
+    oceanGrad.addColorStop(1, "#061C42");
     ctx.fillStyle = oceanGrad;
     ctx.fillRect(0, 0, TEX_W, TEX_H);
 
@@ -144,7 +144,7 @@ export function InteractiveGlobe3D({
     // Subtle gold graticule lines
     ctx.beginPath();
     path(geoGraticule10());
-    ctx.strokeStyle = "rgba(245, 185, 76, 0.11)";
+    ctx.strokeStyle = "rgba(2,168,252, 0.11)";
     ctx.lineWidth = 0.85;
     ctx.stroke();
 
@@ -167,16 +167,16 @@ export function InteractiveGlobe3D({
       path(feat);
 
       if (isSelected) {
-        ctx.fillStyle = "#F5B94C";
+        ctx.fillStyle = "#02a8fc";
         ctx.strokeStyle = "#FFFFFF";
         ctx.lineWidth = 2.0;
       } else if (isActive) {
-        ctx.fillStyle = filter === "all" ? "#A37B2C" : "#D49B34";
+        ctx.fillStyle = filter === "all" ? "#02a8fc" : "#02a8fc";
         ctx.strokeStyle = "rgba(255, 255, 255, 0.42)";
         ctx.lineWidth = 1.05;
       } else {
         ctx.fillStyle = filter === "all" ? "#16335A" : "#0F2442";
-        ctx.strokeStyle = "rgba(245, 185, 76, 0.16)";
+        ctx.strokeStyle = "rgba(2,168,252, 0.16)";
         ctx.lineWidth = 0.7;
       }
       ctx.fill();
@@ -189,11 +189,11 @@ export function InteractiveGlobe3D({
     for (const lbl of LABEL_ANCHORS) {
       const pt = proj(lbl.coords);
       if (!pt) continue;
-      ctx.font = `600 ${lbl.size || 13}px "Plus Jakarta Sans", system-ui, sans-serif`;
+      ctx.font = `600 ${lbl.size || 13}px "Questrial", system-ui, sans-serif`;
       ctx.lineWidth = 3;
       ctx.strokeStyle = "rgba(6, 17, 32, 0.85)";
       ctx.strokeText(lbl.name, pt[0], pt[1]);
-      ctx.fillStyle = "rgba(250, 248, 244, 0.78)";
+      ctx.fillStyle = "rgba(255,255,255, 0.78)";
       ctx.fillText(lbl.name, pt[0], pt[1]);
     }
 
@@ -256,7 +256,7 @@ export function InteractiveGlobe3D({
 
     // Luxury Studio Lighting
     scene.add(new THREE.AmbientLight(0xf6f0e4, 0.95));
-    const sun = new THREE.DirectionalLight(0xffe9be, 1.35);
+    const sun = new THREE.DirectionalLight(0xffffff, 1.35);
     sun.position.set(6, 4, 5);
     scene.add(sun);
     const rim = new THREE.DirectionalLight(0x6391c9, 0.7);
@@ -276,7 +276,7 @@ export function InteractiveGlobe3D({
       starPositions[i * 3 + 2] = r * Math.sin(phi) * Math.sin(theta);
     }
     starGeo.setAttribute("position", new THREE.BufferAttribute(starPositions, 3));
-    const starMat = new THREE.PointsMaterial({ color: 0xe6d3a7, size: 0.045, transparent: true, opacity: 0.45 });
+    const starMat = new THREE.PointsMaterial({ color: 0x87ceeb, size: 0.045, transparent: true, opacity: 0.45 });
     scene.add(new THREE.Points(starGeo, starMat));
 
     // Offscreen Canvas Equirectangular World Texture
@@ -294,7 +294,7 @@ export function InteractiveGlobe3D({
     const globeGeo = new THREE.SphereGeometry(GLOBE_RADIUS, 72, 48);
     const globeMat = new THREE.MeshPhongMaterial({
       map: texture,
-      specular: new THREE.Color(0x284366),
+      specular: new THREE.Color(0x02a8fc),
       shininess: 18,
     });
     const globeMesh = new THREE.Mesh(globeGeo, globeMat);
@@ -314,8 +314,8 @@ export function InteractiveGlobe3D({
         varying vec3 vNormal;
         void main() {
           float intensity = pow(0.65 - dot(vNormal, vec3(0.0, 0.0, 1.0)), 3.0);
-          vec3 blueRim = vec3(0.28, 0.62, 0.98);
-          vec3 goldRim = vec3(0.96, 0.72, 0.30);
+          vec3 blueRim = vec3(0.01, 0.66, 0.99);
+          vec3 goldRim = vec3(0.53, 0.81, 0.92);
           float mixVal = smoothstep(-0.2, 0.85, vNormal.x + vNormal.y * 0.4);
           gl_FragColor = vec4(mix(blueRim, goldRim, mixVal * 0.75), 0.78) * intensity;
         }
@@ -330,7 +330,7 @@ export function InteractiveGlobe3D({
     // Elegant Orbital Rings around the 3D Explorer Globe
     const ring1 = new THREE.Mesh(
       new THREE.TorusGeometry(GLOBE_RADIUS * 1.24, 0.0038, 8, 128),
-      new THREE.MeshBasicMaterial({ color: 0xf5b94c, transparent: true, opacity: 0.25 })
+      new THREE.MeshBasicMaterial({ color: 0x02a8fc, transparent: true, opacity: 0.25 })
     );
     ring1.rotation.x = Math.PI * 0.44;
     ring1.rotation.y = Math.PI * 0.1;
@@ -338,7 +338,7 @@ export function InteractiveGlobe3D({
 
     const ring2 = new THREE.Mesh(
       new THREE.TorusGeometry(GLOBE_RADIUS * 1.36, 0.0026, 8, 128),
-      new THREE.MeshBasicMaterial({ color: 0xff9b54, transparent: true, opacity: 0.17 })
+      new THREE.MeshBasicMaterial({ color: 0xfc0202, transparent: true, opacity: 0.17 })
     );
     ring2.rotation.x = Math.PI * 0.64;
     ring2.rotation.y = -Math.PI * 0.18;
@@ -365,7 +365,7 @@ export function InteractiveGlobe3D({
         new THREE.Line(
           geo,
           new THREE.LineBasicMaterial({
-            color: i % 2 === 0 ? 0xf5b94c : 0xff9b54,
+            color: i % 2 === 0 ? 0x02a8fc : 0xfc0202,
             transparent: true,
             opacity: 0.34,
           })
@@ -582,7 +582,7 @@ export function InteractiveGlobe3D({
       stemGeo.rotateX(Math.PI / 2);
       stemGeo.translate(0, 0, stemH / 2);
       const stemMat = new THREE.MeshBasicMaterial({
-        color: isSelected ? 0xfaf8f4 : 0xc8a45d,
+        color: isSelected ? 0xffffff : 0x02a8fc,
         transparent: true,
         opacity: matchesFilter ? 0.95 : 0.25,
       });
@@ -593,8 +593,8 @@ export function InteractiveGlobe3D({
       const headGeo = new THREE.SphereGeometry(headR, 14, 14);
       headGeo.translate(0, 0, stemH);
       const headMat = new THREE.MeshStandardMaterial({
-        color: isSelected ? 0xfaf8f4 : 0xd8b566,
-        emissive: isSelected ? 0xc8a45d : 0x7c5e24,
+        color: isSelected ? 0xffffff : 0x02a8fc,
+        emissive: isSelected ? 0x02a8fc : 0x0a2e6d,
         emissiveIntensity: isSelected ? 0.9 : 0.45,
         metalness: 0.5,
         roughness: 0.25,
@@ -606,7 +606,7 @@ export function InteractiveGlobe3D({
       // Pulsing ring halo for selected pin
       const ringGeo = new THREE.RingGeometry(0.028, 0.042, 24);
       const ringMat = new THREE.MeshBasicMaterial({
-        color: 0xe6c67a,
+        color: 0x87ceeb,
         side: THREE.DoubleSide,
         transparent: true,
         opacity: 0.85,
@@ -662,11 +662,11 @@ export function InteractiveGlobe3D({
   }, [zoomCommand]);
 
   return (
-    <div className="relative h-[460px] w-full overflow-hidden rounded-3xl border border-[#F5B94C]/28 bg-[radial-gradient(circle_at_50%_45%,#0F2C52_0%,#071B35_65%,#040F1F_100%)] shadow-[0_24px_70px_-20px_rgba(0,0,0,0.65)] sm:h-[560px] lg:h-[620px]">
+    <div className="relative h-[460px] w-full overflow-hidden rounded-3xl border border-[#02a8fc]/28 bg-[radial-gradient(circle_at_50%_45%,#0E3982_0%,#0A2E6D_65%,#061C42_100%)] shadow-[0_24px_70px_-20px_rgba(0,0,0,0.65)] sm:h-[560px] lg:h-[620px]">
       {!ready && (
-        <div className="absolute inset-0 z-20 flex flex-col items-center justify-center bg-[#071B35] text-white">
-          <div className="h-10 w-10 animate-spin rounded-full border-2 border-[#F5B94C] border-t-transparent" />
-          <p className="mt-3 text-xs uppercase tracking-[0.2em] text-[#F5B94C]">Rendering 3D World Atlas</p>
+        <div className="absolute inset-0 z-20 flex flex-col items-center justify-center bg-[#0A2E6D] text-white">
+          <div className="h-10 w-10 animate-spin rounded-full border-2 border-[#02a8fc] border-t-transparent" />
+          <p className="mt-3 text-xs uppercase tracking-[0.2em] text-[#02a8fc]">Rendering 3D World Atlas</p>
         </div>
       )}
 
@@ -675,10 +675,10 @@ export function InteractiveGlobe3D({
       {tooltip && (
         <div
           style={{ left: Math.min(tooltip.x + 14, 480), top: Math.max(tooltip.y - 48, 12) }}
-          className="pointer-events-none absolute z-30 rounded-xl border border-[#F5B94C]/55 bg-[#071B35]/95 px-3.5 py-1.5 text-xs text-white shadow-xl backdrop-blur-md"
+          className="pointer-events-none absolute z-30 rounded-xl border border-[#02a8fc]/55 bg-[#0A2E6D]/95 px-3.5 py-1.5 text-xs text-white shadow-xl backdrop-blur-md"
         >
           <p className="font-serif text-sm font-semibold text-white">{tooltip.label}</p>
-          <p className="text-[0.62rem] font-semibold uppercase tracking-wider text-[#F5B94C]">{tooltip.sub}</p>
+          <p className="text-[0.62rem] font-semibold uppercase tracking-wider text-[#02a8fc]">{tooltip.sub}</p>
         </div>
       )}
     </div>

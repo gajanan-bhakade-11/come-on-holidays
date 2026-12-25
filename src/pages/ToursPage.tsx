@@ -83,8 +83,8 @@ export function ToursPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FAF8F4] pt-24 pb-20">
-      <div className="border-b border-[#E6DFD2] bg-[#0B1B32] py-14 text-[#FAF8F4]">
+    <div className="min-h-screen bg-[#FFFFFF] pt-24 pb-20">
+      <div className="border-b border-[#D2E7FA] bg-[#0A2E6D] py-14 text-[#FFFFFF]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <p className="eyebrow-light">Curated Collection</p>
           <h1 className="mt-2 font-serif text-4xl font-medium sm:text-5xl">
@@ -96,19 +96,19 @@ export function ToursPage() {
               ? `Search Results for "${q}"`
               : "Explore All Holiday Packages"}
           </h1>
-          <p className="mt-3 max-w-2xl text-sm text-[#FAF8F4]/78">
+          <p className="mt-3 max-w-2xl text-sm text-[#FFFFFF]/78">
             Filter by region, travel style, or duration. Every package is customizable from Latur, Pune, Mumbai, or Hyderabad.
           </p>
 
           <form onSubmit={handleSearch} className="mt-6 flex max-w-xl gap-2">
             <div className="relative flex-1">
-              <Search className="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#9A7734]" />
+              <Search className="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#02a8fc]" />
               <input
                 type="text"
                 value={localSearch}
                 onChange={(e) => setLocalSearch(e.target.value)}
                 placeholder="Search destination or package..."
-                className="w-full rounded-full bg-white py-3 pl-10 pr-4 text-sm text-[#0B1B32] focus:outline-none focus:ring-2 focus:ring-[#C8A45D]"
+                className="w-full rounded-full bg-white py-3 pl-10 pr-4 text-sm text-[#0A2E6D] focus:outline-none focus:ring-2 focus:ring-[#02a8fc]"
               />
             </div>
             <button type="submit" className="btn-gold">Search</button>
@@ -118,16 +118,16 @@ export function ToursPage() {
 
       <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
         {/* Filter Bar */}
-        <div className="flex flex-col gap-4 rounded-2xl border border-[#E6DFD2] bg-white p-4 shadow-sm lg:flex-row lg:items-center lg:justify-between">
+        <div className="flex flex-col gap-4 rounded-2xl border border-[#D2E7FA] bg-white p-4 shadow-sm lg:flex-row lg:items-center lg:justify-between">
           <div className="flex flex-wrap items-center gap-3">
-            <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#9A7734]">
+            <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#02a8fc]">
               <Filter className="h-3.5 w-3.5" /> Filter:
             </span>
 
             <select
               value={region}
               onChange={(e) => updateParam("region", e.target.value)}
-              className="rounded-xl border border-[#DED6C6] bg-[#FAF8F4] px-3 py-2 text-xs font-semibold text-[#0B1B32]"
+              className="rounded-xl border border-[#C5E1F8] bg-[#FFFFFF] px-3 py-2 text-xs font-semibold text-[#0A2E6D]"
             >
               <option value="all">All Regions</option>
               <option value="india">India (Domestic)</option>
@@ -137,7 +137,7 @@ export function ToursPage() {
             <select
               value={category}
               onChange={(e) => updateParam("category", e.target.value)}
-              className="rounded-xl border border-[#DED6C6] bg-[#FAF8F4] px-3 py-2 text-xs font-semibold text-[#0B1B32]"
+              className="rounded-xl border border-[#C5E1F8] bg-[#FFFFFF] px-3 py-2 text-xs font-semibold text-[#0A2E6D]"
             >
               {CATEGORIES.map((c) => (
                 <option key={c.id} value={c.id}>{c.label}</option>
@@ -147,7 +147,7 @@ export function ToursPage() {
             <select
               value={destination}
               onChange={(e) => updateParam("destination", e.target.value)}
-              className="rounded-xl border border-[#DED6C6] bg-[#FAF8F4] px-3 py-2 text-xs font-semibold text-[#0B1B32]"
+              className="rounded-xl border border-[#C5E1F8] bg-[#FFFFFF] px-3 py-2 text-xs font-semibold text-[#0A2E6D]"
             >
               <option value="">All Destinations</option>
               {destinations.map((d) => (
@@ -158,7 +158,7 @@ export function ToursPage() {
             <select
               value={maxDays}
               onChange={(e) => updateParam("maxDays", e.target.value)}
-              className="rounded-xl border border-[#DED6C6] bg-[#FAF8F4] px-3 py-2 text-xs font-semibold text-[#0B1B32]"
+              className="rounded-xl border border-[#C5E1F8] bg-[#FFFFFF] px-3 py-2 text-xs font-semibold text-[#0A2E6D]"
             >
               <option value="">Any Duration</option>
               <option value="5">Up to 5 Days</option>
@@ -171,7 +171,7 @@ export function ToursPage() {
             <select
               value={sort}
               onChange={(e) => updateParam("sort", e.target.value)}
-              className="rounded-xl border border-[#DED6C6] bg-[#FAF8F4] px-3 py-2 text-xs font-semibold text-[#0B1B32]"
+              className="rounded-xl border border-[#C5E1F8] bg-[#FFFFFF] px-3 py-2 text-xs font-semibold text-[#0A2E6D]"
             >
               <option value="featured">Sort: Featured</option>
               <option value="duration_asc">Duration: Short to Long</option>
@@ -181,7 +181,7 @@ export function ToursPage() {
               <button
                 type="button"
                 onClick={clearAll}
-                className="inline-flex items-center gap-1 rounded-full border border-[#DED6C6] px-3 py-2 text-xs font-semibold text-[#5A6577] hover:text-[#0B1B32] cursor-pointer"
+                className="inline-flex items-center gap-1 rounded-full border border-[#C5E1F8] px-3 py-2 text-xs font-semibold text-[#2D4A6F] hover:text-[#0A2E6D] cursor-pointer"
               >
                 <X className="h-3.5 w-3.5" /> Clear
               </button>
@@ -189,14 +189,14 @@ export function ToursPage() {
           </div>
         </div>
 
-        <p className="mt-6 text-xs font-semibold uppercase tracking-[0.14em] text-[#5A6577]">
+        <p className="mt-6 text-xs font-semibold uppercase tracking-[0.14em] text-[#2D4A6F]">
           {loading ? "Loading packages..." : `${tours.length} Holiday ${tours.length === 1 ? "Package" : "Packages"} Found`}
         </p>
 
         {loading ? (
           <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
             {[1, 2, 3, 4, 5, 6].map((n) => (
-              <div key={n} className="h-96 animate-pulse rounded-2xl bg-[#EAE3D5]" />
+              <div key={n} className="h-96 animate-pulse rounded-2xl bg-[#E3F1FC]" />
             ))}
           </div>
         ) : tours.length > 0 ? (
@@ -206,9 +206,9 @@ export function ToursPage() {
             ))}
           </div>
         ) : (
-          <div className="mt-10 rounded-3xl border border-[#E6DFD2] bg-white p-14 text-center">
-            <h2 className="font-serif text-3xl text-[#0B1B32]">Looking for a bespoke route?</h2>
-            <p className="mx-auto mt-2 max-w-md text-sm text-[#5A6577]">
+          <div className="mt-10 rounded-3xl border border-[#D2E7FA] bg-white p-14 text-center">
+            <h2 className="font-serif text-3xl text-[#0A2E6D]">Looking for a bespoke route?</h2>
+            <p className="mx-auto mt-2 max-w-md text-sm text-[#2D4A6F]">
               We didn&apos;t find an exact pre-listed package for your search, but our Latur specialists can design a custom itinerary for any destination worldwide.
             </p>
             <div className="mt-6 flex flex-wrap justify-center gap-3">

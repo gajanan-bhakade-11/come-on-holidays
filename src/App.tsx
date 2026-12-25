@@ -44,8 +44,8 @@ function PublicLayout({ children }: { children: React.ReactNode }) {
 
 function AdminLoader() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[#0B1B32]">
-      <Loader2 className="h-8 w-8 animate-spin text-[#C8A45D]" />
+    <div className="flex min-h-screen items-center justify-center bg-[#0A2E6D]">
+      <Loader2 className="h-8 w-8 animate-spin text-[#02a8fc]" />
     </div>
   );
 }
@@ -82,7 +82,7 @@ export function App() {
             path="/budget-planner"
             element={
               <PublicLayout>
-                <Suspense fallback={<div className="flex min-h-[70vh] items-center justify-center"><Loader2 className="h-8 w-8 animate-spin text-[#C8A45D]" /></div>}>
+                <Suspense fallback={<div className="flex min-h-[70vh] items-center justify-center"><Loader2 className="h-8 w-8 animate-spin text-[#02a8fc]" /></div>}>
                   <BudgetPlannerPage />
                 </Suspense>
               </PublicLayout>
@@ -92,7 +92,7 @@ export function App() {
             path="/explorer"
             element={
               <PublicLayout>
-                <Suspense fallback={<div className="flex min-h-[70vh] items-center justify-center"><Loader2 className="h-8 w-8 animate-spin text-[#C8A45D]" /></div>}>
+                <Suspense fallback={<div className="flex min-h-[70vh] items-center justify-center"><Loader2 className="h-8 w-8 animate-spin text-[#02a8fc]" /></div>}>
                   <DestinationExplorerPage />
                 </Suspense>
               </PublicLayout>

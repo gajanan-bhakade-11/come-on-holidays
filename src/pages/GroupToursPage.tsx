@@ -18,14 +18,14 @@ export function GroupToursPage() {
   }, []);
 
   return (
-    <div className="bg-[#FAF8F4] pt-24 pb-20">
-      <section className="bg-[#0B1B32] py-16 text-[#FAF8F4]">
+    <div className="bg-[#FFFFFF] pt-24 pb-20">
+      <section className="bg-[#0A2E6D] py-16 text-[#FFFFFF]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <p className="eyebrow-light">Travel Together</p>
           <h1 className="mt-2 font-serif text-4xl font-medium sm:text-5xl">
             Curated Group Tours
           </h1>
-          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#FAF8F4]/78 sm:text-base">
+          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#FFFFFF]/78 sm:text-base">
             Whether you&apos;re joining a family group departure, organizing a corporate retreat, or planning a college excursion from Latur, we manage hotels, coaches, meals, and coordination seamlessly.
           </p>
         </div>
@@ -35,7 +35,7 @@ export function GroupToursPage() {
         {loading ? (
           <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
             {[1, 2, 3].map((n) => (
-              <div key={n} className="h-96 animate-pulse rounded-2xl bg-[#EAE3D5]" />
+              <div key={n} className="h-96 animate-pulse rounded-2xl bg-[#E3F1FC]" />
             ))}
           </div>
         ) : (
@@ -46,14 +46,14 @@ export function GroupToursPage() {
           </div>
         )}
 
-        <div className="mt-16 rounded-3xl border border-[#E6DFD2] bg-white p-6 shadow-sm sm:p-10">
+        <div className="mt-16 rounded-3xl border border-[#D2E7FA] bg-white p-6 shadow-sm sm:p-10">
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
             <div className="lg:col-span-5">
               <p className="eyebrow">Private Groups &amp; Corporate</p>
-              <h2 className="mt-2 font-serif text-3xl font-semibold text-[#0B1B32]">
+              <h2 className="mt-2 font-serif text-3xl font-semibold text-[#0A2E6D]">
                 Planning for 10+ Travellers?
               </h2>
-              <p className="mt-3 text-sm leading-relaxed text-[#5A6577]">
+              <p className="mt-3 text-sm leading-relaxed text-[#2D4A6F]">
                 We arrange dedicated AC buses, group flights, conference venues, educational campus tours, and senior citizen friendly departures from Latur. Share your estimated headcount for a special group quotation.
               </p>
             </div>

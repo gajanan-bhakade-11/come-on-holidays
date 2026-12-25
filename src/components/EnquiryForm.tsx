@@ -48,12 +48,12 @@ export function EnquiryForm({
   }, [defaultDestination]);
 
   const inputBase = dark
-    ? "w-full rounded-xl border border-white/15 bg-white/8 px-3.5 py-2.5 text-sm text-[#FAF8F4] placeholder-white/45 focus:border-[#C8A45D] focus:outline-none focus:ring-2 focus:ring-[#C8A45D]/25"
-    : "w-full rounded-xl border border-[#DED6C6] bg-white px-3.5 py-2.5 text-sm text-[#1C2431] placeholder-[#8A94A3] focus:border-[#0B1B32] focus:outline-none focus:ring-2 focus:ring-[#C8A45D]/25";
+    ? "w-full rounded-xl border border-white/15 bg-white/8 px-3.5 py-2.5 text-sm text-[#FFFFFF] placeholder-white/45 focus:border-[#02a8fc] focus:outline-none focus:ring-2 focus:ring-[#02a8fc]/25"
+    : "w-full rounded-xl border border-[#C5E1F8] bg-white px-3.5 py-2.5 text-sm text-[#000000] placeholder-[#4E6B8F] focus:border-[#0A2E6D] focus:outline-none focus:ring-2 focus:ring-[#02a8fc]/25";
 
   const labelBase = dark
-    ? "mb-1.5 block text-[0.72rem] font-semibold uppercase tracking-[0.12em] text-[#E6D3A7]"
-    : "mb-1.5 block text-[0.72rem] font-semibold uppercase tracking-[0.12em] text-[#0B1B32]/75";
+    ? "mb-1.5 block text-[0.72rem] font-semibold uppercase tracking-[0.12em] text-[#87CEEB]"
+    : "mb-1.5 block text-[0.72rem] font-semibold uppercase tracking-[0.12em] text-[#0A2E6D]/75";
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -111,12 +111,12 @@ export function EnquiryForm({
     return (
       <div
         className={`rounded-2xl border p-6 text-center ${
-          dark ? "border-[#C8A45D]/40 bg-[#C8A45D]/10 text-[#FAF8F4]" : "border-[#C8A45D]/40 bg-[#FAF8F4] text-[#0B1B32]"
+          dark ? "border-[#02a8fc]/40 bg-[#02a8fc]/10 text-[#FFFFFF]" : "border-[#02a8fc]/40 bg-[#FFFFFF] text-[#0A2E6D]"
         }`}
       >
-        <CheckCircle2 className="mx-auto h-11 w-11 text-[#C8A45D]" />
+        <CheckCircle2 className="mx-auto h-11 w-11 text-[#02a8fc]" />
         <h4 className="mt-3 font-serif text-2xl font-semibold">Enquiry Received</h4>
-        <p className={`mt-2 text-sm leading-relaxed ${dark ? "text-[#FAF8F4]/80" : "text-[#5A6577]"}`}>
+        <p className={`mt-2 text-sm leading-relaxed ${dark ? "text-[#FFFFFF]/80" : "text-[#2D4A6F]"}`}>
           {successMsg}
         </p>
         <div className="mt-5 flex flex-wrap justify-center gap-3">
@@ -133,7 +133,7 @@ export function EnquiryForm({
             type="button"
             onClick={() => setSuccessMsg("")}
             className={`rounded-full px-5 py-2.5 text-xs font-semibold transition cursor-pointer ${
-              dark ? "border border-white/25 text-white hover:bg-white/10" : "border border-[#0B1B32]/25 text-[#0B1B32] hover:bg-[#0B1B32]/5"
+              dark ? "border border-white/25 text-white hover:bg-white/10" : "border border-[#0A2E6D]/25 text-[#0A2E6D] hover:bg-[#0A2E6D]/5"
             }`}
           >
             Send Another Enquiry
@@ -235,14 +235,14 @@ export function EnquiryForm({
             onChange={(e) => setForm({ ...form, travel_type: e.target.value })}
             className={inputBase}
           >
-            <option value="Family Holiday" className="text-[#1C2431]">Family Holiday</option>
-            <option value="Honeymoon" className="text-[#1C2431]">Honeymoon</option>
-            <option value="Group Tour" className="text-[#1C2431]">Group Tour</option>
-            <option value="Customized Holiday" className="text-[#1C2431]">Customized Holiday</option>
-            <option value="Senior Citizen Tour" className="text-[#1C2431]">Senior Citizen Tour</option>
-            <option value="Corporate Travel" className="text-[#1C2431]">Corporate Travel</option>
-            <option value="Student Tour" className="text-[#1C2431]">Student Tour</option>
-            <option value="Adventure Tour" className="text-[#1C2431]">Adventure Tour</option>
+            <option value="Family Holiday" className="text-[#000000]">Family Holiday</option>
+            <option value="Honeymoon" className="text-[#000000]">Honeymoon</option>
+            <option value="Group Tour" className="text-[#000000]">Group Tour</option>
+            <option value="Customized Holiday" className="text-[#000000]">Customized Holiday</option>
+            <option value="Senior Citizen Tour" className="text-[#000000]">Senior Citizen Tour</option>
+            <option value="Corporate Travel" className="text-[#000000]">Corporate Travel</option>
+            <option value="Student Tour" className="text-[#000000]">Student Tour</option>
+            <option value="Adventure Tour" className="text-[#000000]">Adventure Tour</option>
           </select>
         </div>
       </div>

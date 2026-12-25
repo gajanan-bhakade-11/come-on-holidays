@@ -140,17 +140,17 @@ export function AdminTourEditor({ initial, destinations, onClose, onSaved }: Pro
     }
   };
 
-  const inp = "w-full rounded-xl border border-[#DED6C6] bg-white px-3 py-2 text-sm text-[#1C2431] focus:border-[#0B1B32] focus:outline-none";
-  const lbl = "mb-1 block text-[0.68rem] font-bold uppercase tracking-wider text-[#5A6577]";
+  const inp = "w-full rounded-xl border border-[#C5E1F8] bg-white px-3 py-2 text-sm text-[#000000] focus:border-[#0A2E6D] focus:outline-none";
+  const lbl = "mb-1 block text-[0.68rem] font-bold uppercase tracking-wider text-[#2D4A6F]";
 
   return (
-    <div className="fixed inset-0 z-[90] flex items-center justify-center bg-[#0B1B32]/75 p-4 backdrop-blur-sm">
-      <div className="relative flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-3xl border border-[#E6DFD2] bg-[#FAF8F4] shadow-2xl">
-        <div className="flex items-center justify-between border-b border-[#E6DFD2] bg-white px-6 py-4">
-          <h3 className="font-serif text-2xl font-semibold text-[#0B1B32]">
+    <div className="fixed inset-0 z-[90] flex items-center justify-center bg-[#0A2E6D]/75 p-4 backdrop-blur-sm">
+      <div className="relative flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-3xl border border-[#D2E7FA] bg-[#FFFFFF] shadow-2xl">
+        <div className="flex items-center justify-between border-b border-[#D2E7FA] bg-white px-6 py-4">
+          <h3 className="font-serif text-2xl font-semibold text-[#0A2E6D]">
             {initial ? `Edit: ${initial.title}` : "Add New Tour Package"}
           </h3>
-          <button type="button" onClick={onClose} className="rounded-full p-2 hover:bg-[#F2EDE3] cursor-pointer">
+          <button type="button" onClick={onClose} className="rounded-full p-2 hover:bg-[#F0F7FE] cursor-pointer">
             <X className="h-4 w-4" />
           </button>
         </div>
@@ -208,7 +208,7 @@ export function AdminTourEditor({ initial, destinations, onClose, onSaved }: Pro
             <label className={lbl}>Hero Image URL *</label>
             <div className="flex gap-2">
               <input required className={inp} value={heroImage} onChange={(e) => setHeroImage(e.target.value)} placeholder="https://... or upload" />
-              <label className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-xl border border-[#DED6C6] bg-white px-4 py-2 text-xs font-semibold text-[#0B1B32] hover:bg-[#F2EDE3]">
+              <label className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-xl border border-[#C5E1F8] bg-white px-4 py-2 text-xs font-semibold text-[#0A2E6D] hover:bg-[#F0F7FE]">
                 {uploading ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Upload className="h-3.5 w-3.5" />}
                 Upload
                 <input type="file" accept="image/*" className="hidden" onChange={handleUpload} />
@@ -225,7 +225,7 @@ export function AdminTourEditor({ initial, destinations, onClose, onSaved }: Pro
                   type="button"
                   onClick={() => toggleCategory(c)}
                   className={`rounded-full px-3 py-1.5 text-xs font-semibold transition cursor-pointer ${
-                    categories.includes(c) ? "bg-[#0B1B32] text-[#FAF8F4]" : "border border-[#DED6C6] bg-white text-[#5A6577]"
+                    categories.includes(c) ? "bg-[#0A2E6D] text-[#FFFFFF]" : "border border-[#C5E1F8] bg-white text-[#2D4A6F]"
                   }`}
                 >
                   {CATEGORY_LABELS[c]}
@@ -289,9 +289,9 @@ export function AdminTourEditor({ initial, destinations, onClose, onSaved }: Pro
           </div>
 
           {/* Day-wise Itinerary */}
-          <div className="rounded-2xl border border-[#E6DFD2] bg-white p-4">
+          <div className="rounded-2xl border border-[#D2E7FA] bg-white p-4">
             <div className="mb-3 flex items-center justify-between">
-              <p className="text-xs font-bold uppercase tracking-wider text-[#0B1B32]">Day-wise Itinerary ({itinerary.length} Days)</p>
+              <p className="text-xs font-bold uppercase tracking-wider text-[#0A2E6D]">Day-wise Itinerary ({itinerary.length} Days)</p>
               <button
                 type="button"
                 onClick={() =>
@@ -300,16 +300,16 @@ export function AdminTourEditor({ initial, destinations, onClose, onSaved }: Pro
                     { day_number: prev.length + 1, title: "", description: "", overnight_city: "", meals: [], highlights: [] },
                   ])
                 }
-                className="inline-flex items-center gap-1 rounded-full bg-[#0B1B32] px-3 py-1 text-xs font-semibold text-white cursor-pointer"
+                className="inline-flex items-center gap-1 rounded-full bg-[#0A2E6D] px-3 py-1 text-xs font-semibold text-white cursor-pointer"
               >
                 <Plus className="h-3.5 w-3.5" /> Add Day
               </button>
             </div>
             <div className="space-y-3">
               {itinerary.map((day, idx) => (
-                <div key={idx} className="space-y-2 rounded-xl border border-[#EFEAE0] bg-[#FAF8F4] p-3">
+                <div key={idx} className="space-y-2 rounded-xl border border-[#E3F1FC] bg-[#FFFFFF] p-3">
                   <div className="flex items-center gap-2">
-                    <span className="rounded bg-[#0B1B32] px-2 py-1 text-[0.65rem] font-bold text-[#C8A45D]">
+                    <span className="rounded bg-[#0A2E6D] px-2 py-1 text-[0.65rem] font-bold text-[#02a8fc]">
                       Day {day.day_number}
                     </span>
                     <input
@@ -340,14 +340,14 @@ export function AdminTourEditor({ initial, destinations, onClose, onSaved }: Pro
                     onChange={(e) => updateDay(idx, { description: e.target.value })}
                   />
                   <div className="flex items-center gap-2 text-xs">
-                    <span className="font-semibold text-[#5A6577]">Meals:</span>
+                    <span className="font-semibold text-[#2D4A6F]">Meals:</span>
                     {["B", "L", "D"].map((code) => (
                       <button
                         key={code}
                         type="button"
                         onClick={() => toggleMeal(idx, code)}
                         className={`rounded px-2 py-0.5 font-bold cursor-pointer ${
-                          day.meals?.includes(code) ? "bg-[#C8A45D] text-[#0B1B32]" : "border border-[#DED6C6] bg-white text-[#5A6577]"
+                          day.meals?.includes(code) ? "bg-[#02a8fc] text-[#0A2E6D]" : "border border-[#C5E1F8] bg-white text-[#2D4A6F]"
                         }`}
                       >
                         {code}
@@ -360,9 +360,9 @@ export function AdminTourEditor({ initial, destinations, onClose, onSaved }: Pro
           </div>
 
           {/* Departures */}
-          <div className="rounded-2xl border border-[#E6DFD2] bg-white p-4">
+          <div className="rounded-2xl border border-[#D2E7FA] bg-white p-4">
             <div className="mb-3 flex items-center justify-between">
-              <p className="text-xs font-bold uppercase tracking-wider text-[#0B1B32]">Scheduled Departure Dates (Optional)</p>
+              <p className="text-xs font-bold uppercase tracking-wider text-[#0A2E6D]">Scheduled Departure Dates (Optional)</p>
               <button
                 type="button"
                 onClick={() =>
@@ -371,7 +371,7 @@ export function AdminTourEditor({ initial, destinations, onClose, onSaved }: Pro
                     { departure_date: "", departure_city: departureCity, status: "Enquiry Open", price_override: null, notes: "" },
                   ])
                 }
-                className="inline-flex items-center gap-1 rounded-full border border-[#0B1B32] px-3 py-1 text-xs font-semibold text-[#0B1B32] cursor-pointer"
+                className="inline-flex items-center gap-1 rounded-full border border-[#0A2E6D] px-3 py-1 text-xs font-semibold text-[#0A2E6D] cursor-pointer"
               >
                 <Plus className="h-3.5 w-3.5" /> Add Date
               </button>
@@ -424,7 +424,7 @@ export function AdminTourEditor({ initial, destinations, onClose, onSaved }: Pro
             </label>
           </div>
 
-          <div className="flex justify-end gap-3 border-t border-[#E6DFD2] pt-4">
+          <div className="flex justify-end gap-3 border-t border-[#D2E7FA] pt-4">
             <button type="button" onClick={onClose} className="btn-outline-navy">Cancel</button>
             <button type="submit" disabled={saving} className="btn-primary">
               {saving && <Loader2 className="h-4 w-4 animate-spin" />}

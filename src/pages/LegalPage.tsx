@@ -10,15 +10,15 @@ export function LegalPage({ type }: { type: "privacy" | "terms" }) {
   }, [isPrivacy]);
 
   return (
-    <div className="bg-[#FAF8F4] pt-28 pb-20">
+    <div className="bg-[#FFFFFF] pt-28 pb-20">
       <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
         <p className="eyebrow">Legal Information</p>
-        <h1 className="mt-2 font-serif text-4xl font-medium text-[#0B1B32] sm:text-5xl">
+        <h1 className="mt-2 font-serif text-4xl font-medium text-[#0A2E6D] sm:text-5xl">
           {isPrivacy ? "Privacy Policy" : "Terms & Conditions"}
         </h1>
-        <p className="mt-2 text-xs text-[#5A6577]">Last updated: {new Date().getFullYear()}</p>
+        <p className="mt-2 text-xs text-[#2D4A6F]">Last updated: {new Date().getFullYear()}</p>
 
-        <div className="mt-8 space-y-6 rounded-3xl border border-[#E6DFD2] bg-white p-7 text-sm leading-relaxed text-[#5A6577] shadow-sm sm:p-9">
+        <div className="mt-8 space-y-6 rounded-3xl border border-[#D2E7FA] bg-white p-7 text-sm leading-relaxed text-[#2D4A6F] shadow-sm sm:p-9">
           {isPrivacy ? (
             <>
               <p>
