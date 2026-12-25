@@ -137,7 +137,7 @@ export function DestinationExplorerPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#071426] pt-24 pb-20 text-[#FAF8F4]">
+    <div className="min-h-screen bg-[#071B35] pt-24 pb-20 text-white">
       {/* Subtle Top Atmospheric Gradient */}
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Heading & Controls */}
@@ -218,8 +218,8 @@ export function DestinationExplorerPage() {
                   onClick={() => handleFilterChange(f.id)}
                   className={`whitespace-nowrap rounded-full px-3.5 py-2 text-xs font-semibold transition cursor-pointer ${
                     filter === f.id
-                      ? "bg-[#C8A45D] text-[#0B1B32] shadow-sm"
-                      : "text-[#FAF8F4]/80 hover:text-white"
+                      ? "bg-gradient-to-r from-[#F5B94C] to-[#FF9B54] text-[#071B35] shadow-sm"
+                      : "text-white/80 hover:text-white"
                   }`}
                 >
                   {f.label}

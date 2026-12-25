@@ -16,7 +16,7 @@ export function FadeIn({
     <motion.div
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.15 }}
+      viewport={{ once: true, amount: 0.12 }}
       transition={{ duration: 0.65, delay, ease: [0.22, 1, 0.36, 1] }}
       className={className}
     >
@@ -42,7 +42,7 @@ export function AnimatedCounter({
 
   useEffect(() => {
     if (!inView) return;
-    const duration = 1100;
+    const duration = 1150;
     const start = performance.now();
     let raf = 0;
     const tick = (now: number) => {
@@ -70,31 +70,28 @@ export function BrandLogo({ light = false }: { light?: boolean }) {
   return (
     <div className="flex items-center gap-3 select-none">
       <div
-        className={`flex h-10 w-10 items-center justify-center rounded-xl border ${
+        className={`relative flex h-10 w-10 items-center justify-center rounded-xl border ${
           light
-            ? "border-[#C8A45D]/50 bg-[#C8A45D]/15"
-            : "border-[#C8A45D]/40 bg-[#0B1B32]"
+            ? "border-[#F5B94C]/55 bg-gradient-to-br from-[#F5B94C]/22 to-[#FF9B54]/10 shadow-[0_0_18px_-4px_rgba(245,185,76,0.45)]"
+            : "border-[#F5B94C]/45 bg-[#071B35]"
         }`}
       >
         <svg viewBox="0 0 36 36" className="h-6 w-6" fill="none" aria-hidden="true">
-          <path
-            d="M18 5L29 28H23.2L18 17.5L12.8 28H7L18 5Z"
-            fill="#C8A45D"
-          />
-          <circle cx="18" cy="28" r="2.6" fill={light ? "#FAF8F4" : "#FAF8F4"} />
+          <path d="M18 5L29 28H23.2L18 17.5L12.8 28H7L18 5Z" fill="#F5B94C" />
+          <circle cx="18" cy="28" r="2.6" fill="#FFFFFF" />
         </svg>
       </div>
       <div className="flex flex-col leading-none">
         <span
-          className={`font-serif text-[1.18rem] font-semibold tracking-[0.06em] ${
-            light ? "text-[#FAF8F4]" : "text-[#0B1B32]"
+          className={`font-serif text-[1.16rem] font-semibold tracking-[0.06em] ${
+            light ? "text-white" : "text-[#071B35]"
           }`}
         >
           COME ON HOLIDAYS
         </span>
         <span
-          className={`mt-1 text-[0.58rem] font-semibold uppercase tracking-[0.26em] ${
-            light ? "text-[#C8A45D]" : "text-[#9A7734]"
+          className={`mt-1 text-[0.58rem] font-bold uppercase tracking-[0.26em] ${
+            light ? "text-[#F5B94C]" : "text-[#B07F20]"
           }`}
         >
           Latur · Curated Travel

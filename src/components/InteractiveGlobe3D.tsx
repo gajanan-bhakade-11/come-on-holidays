@@ -130,11 +130,11 @@ export function InteractiveGlobe3D({
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    // Deep luxury navy ocean backdrop
+    // Deep luxury navy ocean backdrop (#071B35 -> #0B2545)
     const oceanGrad = ctx.createLinearGradient(0, 0, 0, TEX_H);
-    oceanGrad.addColorStop(0, "#08172B");
-    oceanGrad.addColorStop(0.5, "#0D2442");
-    oceanGrad.addColorStop(1, "#061120");
+    oceanGrad.addColorStop(0, "#051428");
+    oceanGrad.addColorStop(0.5, "#0B2545");
+    oceanGrad.addColorStop(1, "#040F1F");
     ctx.fillStyle = oceanGrad;
     ctx.fillRect(0, 0, TEX_W, TEX_H);
 
@@ -144,8 +144,8 @@ export function InteractiveGlobe3D({
     // Subtle gold graticule lines
     ctx.beginPath();
     path(geoGraticule10());
-    ctx.strokeStyle = "rgba(200, 164, 93, 0.11)";
-    ctx.lineWidth = 0.8;
+    ctx.strokeStyle = "rgba(245, 185, 76, 0.11)";
+    ctx.lineWidth = 0.85;
     ctx.stroke();
 
     // Determine highlighted atlas IDs based on active filter & selected destination
@@ -167,16 +167,16 @@ export function InteractiveGlobe3D({
       path(feat);
 
       if (isSelected) {
-        ctx.fillStyle = "#E6C67A";
-        ctx.strokeStyle = "#FAF8F4";
-        ctx.lineWidth = 1.8;
+        ctx.fillStyle = "#F5B94C";
+        ctx.strokeStyle = "#FFFFFF";
+        ctx.lineWidth = 2.0;
       } else if (isActive) {
-        ctx.fillStyle = filter === "all" ? "#8E6F36" : "#B59048";
-        ctx.strokeStyle = "rgba(250, 248, 244, 0.35)";
-        ctx.lineWidth = 1.0;
+        ctx.fillStyle = filter === "all" ? "#A37B2C" : "#D49B34";
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.42)";
+        ctx.lineWidth = 1.05;
       } else {
-        ctx.fillStyle = filter === "all" ? "#1A3252" : "#12243B";
-        ctx.strokeStyle = "rgba(200, 164, 93, 0.16)";
+        ctx.fillStyle = filter === "all" ? "#16335A" : "#0F2442";
+        ctx.strokeStyle = "rgba(245, 185, 76, 0.16)";
         ctx.lineWidth = 0.7;
       }
       ctx.fill();
@@ -300,8 +300,8 @@ export function InteractiveGlobe3D({
     const globeMesh = new THREE.Mesh(globeGeo, globeMat);
     scene.add(globeMesh);
 
-    // Atmospheric Fresnel Glow Halo
-    const atmoGeo = new THREE.SphereGeometry(GLOBE_RADIUS * 1.075, 64, 48);
+    // Atmospheric Fresnel Glow Halo (blue + gold sunset rim)
+    const atmoGeo = new THREE.SphereGeometry(GLOBE_RADIUS * 1.09, 64, 48);
     const atmoMat = new THREE.ShaderMaterial({
       vertexShader: `
         varying vec3 vNormal;
@@ -313,8 +313,11 @@ export function InteractiveGlobe3D({
       fragmentShader: `
         varying vec3 vNormal;
         void main() {
-          float intensity = pow(0.62 - dot(vNormal, vec3(0.0, 0.0, 1.0)), 3.2);
-          gl_FragColor = vec4(0.78, 0.64, 0.36, 0.65) * intensity;
+          float intensity = pow(0.65 - dot(vNormal, vec3(0.0, 0.0, 1.0)), 3.0);
+          vec3 blueRim = vec3(0.28, 0.62, 0.98);
+          vec3 goldRim = vec3(0.96, 0.72, 0.30);
+          float mixVal = smoothstep(-0.2, 0.85, vNormal.x + vNormal.y * 0.4);
+          gl_FragColor = vec4(mix(blueRim, goldRim, mixVal * 0.75), 0.78) * intensity;
         }
       `,
       blending: THREE.AdditiveBlending,
@@ -323,6 +326,52 @@ export function InteractiveGlobe3D({
       depthWrite: false,
     });
     scene.add(new THREE.Mesh(atmoGeo, atmoMat));
+
+    // Elegant Orbital Rings around the 3D Explorer Globe
+    const ring1 = new THREE.Mesh(
+      new THREE.TorusGeometry(GLOBE_RADIUS * 1.24, 0.0038, 8, 128),
+      new THREE.MeshBasicMaterial({ color: 0xf5b94c, transparent: true, opacity: 0.25 })
+    );
+    ring1.rotation.x = Math.PI * 0.44;
+    ring1.rotation.y = Math.PI * 0.1;
+    scene.add(ring1);
+
+    const ring2 = new THREE.Mesh(
+      new THREE.TorusGeometry(GLOBE_RADIUS * 1.36, 0.0026, 8, 128),
+      new THREE.MeshBasicMaterial({ color: 0xff9b54, transparent: true, opacity: 0.17 })
+    );
+    ring2.rotation.x = Math.PI * 0.64;
+    ring2.rotation.y = -Math.PI * 0.18;
+    scene.add(ring2);
+
+    // Subtle flight arcs from Latur HQ to major regions
+    const laturHub = latLonToVec3(76.56, 18.4, GLOBE_RADIUS + 0.008);
+    const arcTargets: [number, number][] = [
+      [8.23, 46.82],   // Switzerland
+      [2.35, 48.85],   // Paris
+      [55.27, 25.2],   // Dubai
+      [103.82, 1.35],  // Singapore
+      [115.19, -8.41], // Bali
+      [139.69, 35.69], // Japan
+      [151.21, -33.86], // Australia
+    ];
+    arcTargets.forEach(([lon, lat], i) => {
+      const end = latLonToVec3(lon, lat, GLOBE_RADIUS + 0.008);
+      const mid = laturHub.clone().add(end).multiplyScalar(0.5);
+      mid.normalize().multiplyScalar(GLOBE_RADIUS + 0.1 + laturHub.distanceTo(end) * 0.2);
+      const curve = new THREE.QuadraticBezierCurve3(laturHub, mid, end);
+      const geo = new THREE.BufferGeometry().setFromPoints(curve.getPoints(40));
+      scene.add(
+        new THREE.Line(
+          geo,
+          new THREE.LineBasicMaterial({
+            color: i % 2 === 0 ? 0xf5b94c : 0xff9b54,
+            transparent: true,
+            opacity: 0.34,
+          })
+        )
+      );
+    });
 
     // Pin group
     const pinGroup = new THREE.Group();
@@ -613,11 +662,11 @@ export function InteractiveGlobe3D({
   }, [zoomCommand]);
 
   return (
-    <div className="relative h-[460px] w-full overflow-hidden rounded-3xl border border-[#1E375D] bg-[radial-gradient(circle_at_50%_45%,#102542_0%,#061120_75%)] shadow-2xl sm:h-[560px] lg:h-[620px]">
+    <div className="relative h-[460px] w-full overflow-hidden rounded-3xl border border-[#F5B94C]/28 bg-[radial-gradient(circle_at_50%_45%,#0F2C52_0%,#071B35_65%,#040F1F_100%)] shadow-[0_24px_70px_-20px_rgba(0,0,0,0.65)] sm:h-[560px] lg:h-[620px]">
       {!ready && (
-        <div className="absolute inset-0 z-20 flex flex-col items-center justify-center bg-[#061120] text-[#FAF8F4]">
-          <div className="h-10 w-10 animate-spin rounded-full border-2 border-[#C8A45D] border-t-transparent" />
-          <p className="mt-3 text-xs uppercase tracking-[0.2em] text-[#C8A45D]">Rendering 3D World Atlas</p>
+        <div className="absolute inset-0 z-20 flex flex-col items-center justify-center bg-[#071B35] text-white">
+          <div className="h-10 w-10 animate-spin rounded-full border-2 border-[#F5B94C] border-t-transparent" />
+          <p className="mt-3 text-xs uppercase tracking-[0.2em] text-[#F5B94C]">Rendering 3D World Atlas</p>
         </div>
       )}
 
@@ -626,10 +675,10 @@ export function InteractiveGlobe3D({
       {tooltip && (
         <div
           style={{ left: Math.min(tooltip.x + 14, 480), top: Math.max(tooltip.y - 48, 12) }}
-          className="pointer-events-none absolute z-30 rounded-xl border border-[#C8A45D]/50 bg-[#0B1B32]/95 px-3.5 py-1.5 text-xs text-[#FAF8F4] shadow-xl backdrop-blur-md"
+          className="pointer-events-none absolute z-30 rounded-xl border border-[#F5B94C]/55 bg-[#071B35]/95 px-3.5 py-1.5 text-xs text-white shadow-xl backdrop-blur-md"
         >
           <p className="font-serif text-sm font-semibold text-white">{tooltip.label}</p>
-          <p className="text-[0.62rem] font-semibold uppercase tracking-wider text-[#C8A45D]">{tooltip.sub}</p>
+          <p className="text-[0.62rem] font-semibold uppercase tracking-wider text-[#F5B94C]">{tooltip.sub}</p>
         </div>
       )}
     </div>
